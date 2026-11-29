@@ -5284,7 +5284,7 @@ The [Verdryx room](https://it-rat.com/services/verdryx.html) has the shift, the 
 
 > How Typryx works, its measured runs in full, how to choose a data mode at install, what changed, and its limits.
 
-The [Typryx room](https://it-rat.com/services/typryx.html) keeps the measured replay, the drawings and the widgets, and the common questions. This guide keeps the rest of what the room used to say: how an ask moves and what it holds to, the three data modes, your own model, the speed and calibration runs with their tables, where it plugs into the stack, how to choose a mode at install, what changed, and its limits.
+The [Typryx room](https://it-rat.com/services/typryx.html) keeps the measured replay, the path of one ask, where an ask can stop, where Jev meets the stack, the three data modes, and the common questions. This guide keeps the rest of what the room used to say: how an ask moves and what it holds to, the three data modes, your own model, the speed and calibration runs with their tables, where it plugs into the stack, how to choose a mode at install, what changed, and its limits.
 
 - [At a glance](https://it-rat.com/typryx-guide.html#overview)
 

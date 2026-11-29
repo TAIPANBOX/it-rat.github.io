@@ -225,9 +225,11 @@ true.
    now runs the gate on the UNMUTATED tree first and reports `UNJUDGEABLE`
    rather than a pass. Verified by writing exactly that case and watching it
    refuse.
-   *(gate: `scripts/gates-have-teeth.sh`, 63 cases, counted from the harness's
-   own "OK: 63 cases" in a local run on a clean tree on 2026-11-29, after
-   invariant 17's five cases were added. Before that it was 58, counted from
+   *(gate: `scripts/gates-have-teeth.sh`, 65 cases, counted from the harness's
+   own "OK: 65 cases" in a local run on a clean tree on 2026-11-29, after
+   invariant 12's two schematic cases were added. Before that it was 63,
+   counted from "OK: 63 cases" the same day, after invariant 17's five cases
+   were added. Before that it was 58, counted from
    "OK: 58 cases" on 2026-11-27, after invariant 16's three cases were
    added. Before that it was 55, counted from
    "OK: 55 cases" the same day, after two
@@ -500,9 +502,14 @@ true.
    element with `id="changes"`, a kicker or `<h2>` naming a date range or a
    release date ("1 to 15 October 2026", "released 15 October 2026"), and a
    room over the ceiling. A kicker such as "measured 2026-09-25" is a
-   measurement with a date and passes. It does not judge whether the prose is
-   good, whether a guide holds what left its room, or whether 1000 is the right
-   number.)*
+   measurement with a date and passes. Since 2026-11-29 it also fails a room
+   that draws more than five schematics below its hero (an `<svg>` at least
+   480 by 120 in its viewBox): Typryx was at 984 words, inside the ceiling,
+   while it drew eleven and ran to about thirteen screens against four and a
+   half to six and a half for every other room, and a reader noticed first.
+   Six of its sections moved to `typryx-guide.html` that day. It does not
+   judge whether the prose is good, whether a guide holds what left its room,
+   or whether 1000 words and five schematics are the right numbers.)*
 
 13. **A list item in prose is one block.** Every page styles `.prose li` as a
    flex row, the accent dot a `::before` beside the content, and a flex row

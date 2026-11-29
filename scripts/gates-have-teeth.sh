@@ -435,6 +435,17 @@ run_case "room-budget: a room padded past its ceiling" fail \
      "<section class=\"sec\"><div class=\"wrap\"><p>" + "padding " * 1000 + "</p></div></section>\n<!-- faq:auto -->")')" \
 	"over the ceiling"
 
+run_case "room-budget: a room draws more schematics than its ceiling" fail \
+	'./scripts/room-budget.sh' \
+	"$(py 'edit("services/typryx.html", "<!-- faq:auto -->",
+     "<section class=\"sec\"><div class=\"wrap\"><svg viewBox=\"0 0 960 300\"></svg></div></section>\n<!-- faq:auto -->")')" \
+	"schematics below its hero"
+
+run_case "room-budget: a small icon is not a schematic (non-fault)" pass \
+	'./scripts/room-budget.sh' \
+	"$(py 'edit("services/typryx.html", "<!-- faq:auto -->",
+     "<section class=\"sec\"><div class=\"wrap\"><svg viewBox=\"0 0 24 24\"></svg><svg viewBox=\"0 0 960 40\"></svg></div></section>\n<!-- faq:auto -->")')"
+
 run_case "room-budget: a room loses every link to its guide" fail \
 	'./scripts/room-budget.sh' \
 	"$(py 'import re

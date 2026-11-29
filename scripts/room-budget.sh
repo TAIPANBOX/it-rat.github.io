@@ -25,7 +25,17 @@
 #      names a date range ("1 to 15 October 2026") or a release date
 #      ("released 15 October 2026"). A kicker saying "measured 2026-09-25" is a
 #      measurement with a date, not a release list, and passes;
-#   4. the room's prose is at most CEILING words.
+#   4. the room's prose is at most CEILING words;
+#   5. the room draws at most SCHEMATICS schematics below its hero.
+#
+# WHY THE FIFTH, added 2026-11-29. Since 2026-11-24 a room is drawn rather
+# than written, and words alone stopped measuring its size. Typryx sat at 984
+# words, inside the ceiling, while it drew eleven schematics and ran to about
+# thirteen screens at 1280px; every other room drew one to four and ran four
+# and a half to six and a half. A reader noticed before any gate did. A
+# schematic is an <svg> whose viewBox is at least 480 wide and 120 tall, after
+# the hero's own section, outside scripts and the footer: the size rule keeps
+# icons and inline glyphs out of the count.
 #
 # HOW PROSE IS MEASURED, because a word count is only as good as what it reads.
 # The <body>, without: the visible FAQ (the block between the faq:auto
@@ -55,6 +65,8 @@ import sys
 
 ROOT = pathlib.Path.cwd()
 CEILING = 1000
+SCHEMATICS = 5
+SCHEMATIC = re.compile(r'<svg\b[^>]*viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"')
 
 MONTH = (r"(?:January|February|March|April|May|June|July|August|September|"
          r"October|November|December)")
@@ -83,6 +95,15 @@ def prose_words(page_html):
         body = re.sub(pattern, " ", body, flags=re.S | re.I)
     text = html.unescape(re.sub(r"<[^>]+>", " ", body))
     return sum(1 for t in text.split() if re.search(r"[0-9A-Za-z]", t))
+
+
+def schematics(page_html):
+    body = re.sub(r"<script\b.*?</script>|<footer\b.*?</footer>", " ", page_html, flags=re.S | re.I)
+    hero = re.search(r'class="svc-hero', body)
+    if hero:
+        end = body.find("</section>", hero.end())
+        body = body[end:] if end >= 0 else body
+    return sum(1 for w, h in SCHEMATIC.findall(body) if float(w) >= 480 and float(h) >= 120)
 
 
 def plain(fragment):
@@ -138,9 +159,13 @@ for rid, href in rooms:
     words = prose_words(h)
     slack = CEILING - words
     verdict = f"{slack} to spare" if slack >= 0 else f"{-slack} over"
-    print(f"     {rid:10} {words:5} / {CEILING}, {verdict}")
+    drawn = schematics(h)
+    print(f"     {rid:10} {words:5} / {CEILING}, {verdict}; {drawn} / {SCHEMATICS} schematics")
     if slack < 0:
         problems.append(f"{rid}: {words} words of prose, {-slack} over the ceiling of {CEILING}")
+    if drawn > SCHEMATICS:
+        problems.append(f"{rid}: draws {drawn} schematics below its hero, {drawn - SCHEMATICS} over "
+                        f"the ceiling of {SCHEMATICS}. Move the rest to {guide} and link to it")
 
 if problems:
     print()
@@ -150,6 +175,6 @@ if problems:
     print("a room explains, and its guide holds the rest.")
     sys.exit(1)
 
-print(f"OK: {len(rooms)} rooms, each under {CEILING} words of prose, each linking to its guide,")
+print(f"OK: {len(rooms)} rooms, each under {CEILING} words of prose and {SCHEMATICS} schematics, each linking to its guide,")
 print("    and none carrying a dated release list.")
 PY
