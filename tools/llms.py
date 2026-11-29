@@ -37,7 +37,7 @@ GUIDES = [
     ("mcp-security.html", "MCP security"),
     ("agent-identity.html", "Agent identity and authentication"),
     ("glossary.html", "Glossary of agent-governance terms"),
-    ("ai-observability-vs-governance.html", "AI observability vs governance"),
+    ("ai-observability-vs-governance.html", "The record and the control on one run"),
     ("one-incident-end-to-end.html", "One incident, end to end"),
     ("what-runs-where.html", "What runs where and what it costs"),
     ("first-alert.html", "From zero to your first alert"),
@@ -47,7 +47,7 @@ GUIDES = [
     # being absent. The twin was written on 2026-08-11 and never regenerated,
     # so it went on serving the comparison table and the section of
     # competitors' strengths for a day after both came off the page itself.
-    ("agent-tooling-compared.html", "Three shapes of agent tooling"),
+    ("agent-tooling-compared.html", "What the stack refuses before a call"),
     # Added 2026-10-16 with the guide per room.
     ("security-by-design.html", "Security by design"),
     ("stack-guide.html", "How the numbers were produced"),

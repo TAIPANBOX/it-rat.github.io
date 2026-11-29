@@ -37,7 +37,6 @@ FIELD = {
     "mcp-security.html",
     "agent-identity.html",
     "ai-observability-vs-governance.html",
-    "agent-tooling-compared.html",
 }
 
 # Where the hub states its counts. Each is (label, pattern with three groups:

@@ -10,20 +10,20 @@ Every page below is available as markdown at the same path with a .md extension.
 
 ## Guides
 
-- [Guides index](https://it-rat.com/guides.md): Seventeen guides: seven on the field of AI agent governance, and ten on running this stack, from a first alert to what changed in October and November.
+- [Guides index](https://it-rat.com/guides.md): Seventeen guides: six on the field of AI agent governance, and eleven on running this stack, from a first alert to what changed in October and November.
 - [AI agent governance](https://it-rat.com/ai-agent-governance.md): What AI agent governance means in practice: budgets, policy, identity, delegation, egress, provenance, quality, drills and an auditable record.
 - [FinOps for AI](https://it-rat.com/finops-for-ai.md): FinOps applied to LLM and agent spend: the unit of work, per-run budgets, reserve-then-settle, FOCUS showback and cost per resolved case.
 - [AI agent security](https://it-rat.com/ai-agent-security.md): The failure modes an autonomous agent introduces, the runtime guardrail that answers each one, and how to rehearse them in CI. Defensive practice.
 - [MCP security](https://it-rat.com/mcp-security.md): What changes when tools arrive over the Model Context Protocol: descriptions the model reads, servers nobody sanctioned, tools that change later.
 - [Agent identity and authentication](https://it-rat.com/agent-identity.md): Static keys are not identity. What an AI agent needs to be nameable, attributable, attestable and revocable, and when to demand a signature.
 - [Glossary of agent-governance terms](https://it-rat.com/glossary.md): Plain definitions for this field: agent passport, attestation, delegation chain, blast radius, per-run budget, rug pull, CBOM, FOCUS, drift.
-- [AI observability vs governance](https://it-rat.com/ai-observability-vs-governance.md): The record explains what an agent did, the control decides what it may do next, and both meet on one run id. What each one answers and what it cannot.
+- [The record and the control on one run](https://it-rat.com/ai-observability-vs-governance.md): The record explains what an agent did, the control decides what it may do next, and both meet on one run id. What each one answers and what it cannot.
 - [One incident, end to end](https://it-rat.com/one-incident-end-to-end.md): A single runaway agent followed through spend, policy, identity, memory, mail and evidence: what each plane sees, what it emits, and who is told.
 - [What runs where and what it costs](https://it-rat.com/what-runs-where.md): One machine, a five-node cluster, or three clouds: the measured shapes of this stack, their throughput, and the storage line that changes by 108x.
 - [From zero to your first alert](https://it-rat.com/first-alert.md): One command, one address, one mail: the shortest honest path from nothing to a governed agent that writes to you when it crosses a line.
 - [Two sites, one control plane, no VPN](https://it-rat.com/two-sites.md): Sites reach one hub over outbound HTTPS through one narrow door: every site by name, one policy everywhere, and a quiet site never mistaken for a dead one.
 - [What is proven and how it was measured](https://it-rat.com/what-is-proven.md): How to read a validation claim: what was measured on this stack, on what and with what result, and the conclusions we published and had to withdraw.
-- [Three shapes of agent tooling](https://it-rat.com/agent-tooling-compared.md): The controls that answer before a call: what each one does, what it does not do yet, and how to check it.
+- [What the stack refuses before a call](https://it-rat.com/agent-tooling-compared.md): The controls that answer before a call: what each one does, what it does not do yet, and how to check it.
 - [Security by design](https://it-rat.com/security-by-design.md): An agent can be persuaded, so its controls sit where persuasion cannot reach. Eight design decisions in the stack, and what happened when we broke each one.
 - [How the numbers were produced](https://it-rat.com/stack-guide.md): The eight figures on the home page: how each was measured on real infrastructure, the bugs the live runs caught, and where the rest of the record is.
 - [Install the stack, all of it or one service at a time](https://it-rat.com/install.md): One command for the whole stack on a box you own, a cluster or your laptop, and how each service installs and runs on its own.

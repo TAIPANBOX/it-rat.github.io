@@ -4,7 +4,7 @@
 
 # Guides index
 
-> Seventeen guides: seven on the field of AI agent governance, and ten on running this stack, from a first alert to what changed in October and November.
+> Seventeen guides: six on the field of AI agent governance, and eleven on running this stack, from a first alert to what changed in October and November.
 
 Seventeen guides, grouped by what you came for: how to install it, where to start, how the stack is secured, the practice of running agents, and what changed in October and November. Each service has its own guide too, listed beside its room on [the Stack page](https://it-rat.com/stack.html).
 
@@ -935,7 +935,7 @@ The [twelve guides](https://it-rat.com/guides.html) cover governance, cost, secu
 
 <!-- https://it-rat.com/ai-observability-vs-governance.html -->
 
-# AI observability vs governance
+# The record and the control on one run
 
 > The record explains what an agent did, the control decides what it may do next, and both meet on one run id. What each one answers and what it cannot.
 
@@ -1671,7 +1671,7 @@ Because a repository whose history only records its successes is a repository wh
 
 <!-- https://it-rat.com/agent-tooling-compared.html -->
 
-# Three shapes of agent tooling
+# What the stack refuses before a call
 
 > The controls that answer before a call: what each one does, what it does not do yet, and how to check it.
 
