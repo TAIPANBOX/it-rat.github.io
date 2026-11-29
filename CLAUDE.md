@@ -30,6 +30,7 @@ committed is published.
 ./scripts/room-backdrop.sh        # invariant 14
 ./scripts/security-txt-current.sh  # invariant 15
 ./scripts/no-gap-framing.sh       # invariant 16
+./scripts/room-corridor.sh        # invariant 17
 ./scripts/demo-bundle-current.sh
 ./scripts/deploy-target-current.sh  # invariant 9; needs network
 # demo-bundle-current.sh also runs daily on its own schedule; see invariant 7
@@ -224,9 +225,11 @@ true.
    now runs the gate on the UNMUTATED tree first and reports `UNJUDGEABLE`
    rather than a pass. Verified by writing exactly that case and watching it
    refuse.
-   *(gate: `scripts/gates-have-teeth.sh`, 58 cases, counted from the harness's
-   own "OK: 58 cases" in a local run on a clean tree on 2026-11-27, after
-   invariant 16's three cases were added. Before that it was 55, counted from
+   *(gate: `scripts/gates-have-teeth.sh`, 63 cases, counted from the harness's
+   own "OK: 63 cases" in a local run on a clean tree on 2026-11-29, after
+   invariant 17's five cases were added. Before that it was 58, counted from
+   "OK: 58 cases" on 2026-11-27, after invariant 16's three cases were
+   added. Before that it was 55, counted from
    "OK: 55 cases" the same day, after two
    were added: a version written without its leading v in a hero fact row
    (verdryx said 0.2.0 against v0.4.0 and the gate printed OK), and a page
@@ -577,6 +580,19 @@ true.
    allowed, because "the licence covers the code, not the machines" is a fact
    about the product. Whether a rewritten sentence is still true as worded
    needs a reader.)*
+
+17. **Every room carries its corridor.** Near the foot of every room in
+   `STACK` sit two cards, an arrow back to the previous room and one on to the
+   next, drawn by `assets/site.js` into a single `<div data-edge-nav></div>`.
+   A page without the mount draws nothing and nothing complains, because the
+   dots and the arrow keys still work. Mockryx and Trailryx lost theirs in the
+   rewrite of PR #63 and fifteen rooms drew it while two did not, until a
+   reader walking the stack noticed on 2026-11-29. By convention it sits just
+   before the "go deeper" section.
+   *(gate: `scripts/room-corridor.sh`, in the Pages workflow before the
+   upload, with cases in `scripts/gates-have-teeth.sh`. It checks exactly one
+   mount per room and that the script still fills that attribute; where on the
+   page it sits and how it looks still needs somebody to open it.)*
 
 ## Decisions that have no gate yet
 
