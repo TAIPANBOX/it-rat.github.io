@@ -136,7 +136,7 @@
   .deeper .cta-row{margin-top:16px}
 </style>
 <!-- seo:auto -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Scopyx","url":"https://it-rat.com/services/scopyx.html","description":"Your agents already reach the web and nothing governs it. Scopyx decides every destination before anything leaves, and keeps origins rather than URLs.","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, macOS","publisher":{"@id":"https://it-rat.com/#org"},"isAccessibleForFree":true,"codeRepository":"https://github.com/TAIPANBOX/scopyx","license":"https://www.apache.org/licenses/LICENSE-2.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"IT-RAT","item":"https://it-rat.com/"},{"@type":"ListItem","position":2,"name":"The stack","item":"https://it-rat.com/stack.html"},{"@type":"ListItem","position":3,"name":"Scopyx","item":"https://it-rat.com/services/scopyx.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Scopyx","url":"https://it-rat.com/services/scopyx.html","description":"Your agents already reach the web and nothing governs it. Scopyx decides every destination before anything leaves, and keeps origins rather than URLs.","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, macOS","publisher":{"@id":"https://it-rat.com/#org"},"isAccessibleForFree":true,"codeRepository":"https://github.com/TAIPANBOX/scopyx","license":"https://www.apache.org/licenses/LICENSE-2.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"IT-RAT","item":"https://it-rat.com/"},{"@type":"ListItem","position":2,"name":"The stack","item":"https://it-rat.com/stack.html"},{"@type":"ListItem","position":3,"name":"Scopyx","item":"https://it-rat.com/services/scopyx.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Scopyx a browser or a scraper?","acceptedAnswer":{"@type":"Answer","text":"Neither. It sits between an agent and the fetching tool you already run, and adds a decision before the request, a decision on every redirect, a bound on what comes back and a record. The default fetcher needs no account and runs no JavaScript. There is no stealth, no CAPTCHA solving and no bulk crawl, and a site's robots.txt is honoured."}},{"@type":"Question","name":"Our policy allows a domain. Why was a fetch to it refused?","acceptedAnswer":{"@type":"Answer","text":"Because every address the name resolves to is checked before your policy is asked. A name that points inside your own deployment, or at the cloud metadata endpoint, is refused even when the policy says allow: policy languages talk about domains, and an agent talked into fetching that address reads the credentials of whatever it runs on."}},{"@type":"Question","name":"What stops a redirect to somewhere we never allowed?","acceptedAnswer":{"@type":"Answer","text":"The fetcher hands every redirect back instead of following it, and all five gates run again on the new destination, its name looked up afresh. The checked addresses are pinned, so the socket can only open where a decision looked, and the depth is bounded both by your setting and by a ceiling the plane keeps regardless."}},{"@type":"Question","name":"Does the record keep the addresses our agents visited?","acceptedAnswer":{"@type":"Answer","text":"By default it keeps the origin and a SHA-384, so two fetches can be compared without either record holding the address. The path and the query string are never assembled into the event. Retention is a decision you make with SCOPYX_RETAIN=payload , and the field it writes is called url_unprotected so the warning travels with the data."}}]}]}</script>
 <!-- /seo:auto -->
 </head>
 <body data-service="scopyx" data-root="../">
@@ -561,6 +561,35 @@
     </div>
   </div>
 </section>
+
+<!-- faq:auto -->
+<section class="sec" id="faq" style="padding-top:14px">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">common questions</div>
+      <h2>Deciding where an agent may reach</h2>
+    </div>
+    <div class="faq rv">
+      <details>
+        <summary>Is Scopyx a browser or a scraper?</summary>
+        <div class="a"><p>Neither. It sits between an agent and the fetching tool you already run, and adds a decision before the request, a decision on every redirect, a bound on what comes back and a record. The default fetcher needs no account and runs no JavaScript. There is no stealth, no CAPTCHA solving and no bulk crawl, and a site's <span class="mono">robots.txt</span> is honoured.</p></div>
+      </details>
+      <details>
+        <summary>Our policy allows a domain. Why was a fetch to it refused?</summary>
+        <div class="a"><p>Because every address the name resolves to is checked before your policy is asked. A name that points inside your own deployment, or at the cloud metadata endpoint, is refused even when the policy says allow: policy languages talk about domains, and an agent talked into fetching that address reads the credentials of whatever it runs on.</p></div>
+      </details>
+      <details>
+        <summary>What stops a redirect to somewhere we never allowed?</summary>
+        <div class="a"><p>The fetcher hands every redirect back instead of following it, and all five gates run again on the new destination, its name looked up afresh. The checked addresses are pinned, so the socket can only open where a decision looked, and the depth is bounded both by your setting and by a ceiling the plane keeps regardless.</p></div>
+      </details>
+      <details>
+        <summary>Does the record keep the addresses our agents visited?</summary>
+        <div class="a"><p>By default it keeps the origin and a SHA-384, so two fetches can be compared without either record holding the address. The path and the query string are never assembled into the event. Retention is a decision you make with <span class="mono">SCOPYX_RETAIN=payload</span>, and the field it writes is called <span class="mono">url_unprotected</span> so the warning travels with the data.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+<!-- /faq:auto -->
 
 <footer class="footer">
   <div class="wrap">

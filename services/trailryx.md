@@ -39,3 +39,17 @@ Erasure is a library: the shipped node has no erase command and keeps no payload
 Every launcher signs sealed roots through Keyryx and attaches the witness, which runs on the same machine, so a date an outside party vouches for needs an anchor off it. [In the guide](https://it-rat.com/trailryx-guide.html#limits)
 
 ### The Trailryx guide
+
+## What an auditor can check for themselves
+
+**Q: How is this different from an append-only log with hashes on it?**
+A hash chain tells you whether a record was edited. It cannot tell you whether the rows you were handed are all the rows there are, and that is the question an auditor actually asks. Trailryx answers with a completeness proof on the five ways a record is indexed: by its own id, by time, by agent, by run and by type of event. A question on anything else still gets the right rows, and the answer is marked partial with the reason named, so a partial answer can never be read as a complete one.
+
+**Q: Can one person be erased without breaking the trail?**
+Yes, by design. The plane the proofs are built on holds identifiers, numbers, hashes and timestamps, and any prose sits in a payload encrypted under that subject's own key. Erasing the subject drops the key; the record keeps the payload's hash, size and key id, so the chain around it still verifies and the place where something was removed stays visible. Today that erasure is a library: the shipped node has no erase command and keeps no payload plane, so one subject is not erased through it yet.
+
+**Q: What does somebody who does not trust us need to check a sealed pack?**
+One binary, `trailryx-verify`, which runs offline and carries no third-party code, so it can be read rather than trusted. It is a download on the repository's releases page with a checksum file signed keyless by Sigstore, and there is no Windows build. Its verdict proves the chain was not altered and which key signed it. The launchers sign each sealed root through Keyryx and attach the witness, and that witness runs on the same machine, so a date an outside party vouches for needs an anchor off the box.
+
+**Q: Do I need the rest of the stack to use it?**
+No. It takes plain OTLP, from a collector or straight over the wire, so it is useful to anyone who has traces. Inside the stack it seals the shared agent-event bus on a schedule. There is no console panel for the record plane, so what is sealed is read on the command line.

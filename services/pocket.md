@@ -68,3 +68,17 @@ No production hardening pass, no security review, no App Store.
 The relay it was built against, genaryx-relay, was removed from genaryx on 2026-07-28, so today there is nothing to pair with and none of this runs end to end.
 
 ### The Pocket guide
+
+## What Pocket is today, and what it is for
+
+**Q: Can I install Pocket today?**
+No. Both apps are built, and the iPhone app's repository records every screen as driven against a real control plane on a simulator. There is no App Store build, no production hardening pass and no whole-app security review, and the relay it pairs through was removed from Genaryx on 2026-07-28, so there is nothing to pair with. The console you run today is the Genaryx web app.
+
+**Q: Why a kill switch on a phone when the gateway already enforces budgets?**
+For the night the machine running the gateway, or the one running your console, is itself what has gone wrong. As designed, the kill is signed in the Secure Enclave of a device the agent's host never touches, and the request path and the kill path never share a wire.
+
+**Q: What can a compromised server do to a kill signed on the phone?**
+It cannot forge that order and it cannot change it, because the signature is made on the device and the key never leaves it. It can still refuse to pass the order on, which is why the mail path exists beside it.
+
+**Q: How is it different from the mail Heraldyx sends?**
+Mail cannot act: Heraldyx reads the event log on the box, needs nothing else running, and its links are views. Pocket, as designed, reads a relay and signs the kill on the device, a bigger blast radius that is why it needs a Secure Enclave and a pairing per device. Two paths that fail apart, and while no relay runs, the mail is the one that does.

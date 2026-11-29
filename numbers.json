@@ -1661,7 +1661,7 @@
     {
       "page": "services/heraldyx.html",
       "claim": "twenty-two named keys",
-      "occurrences": 1,
+      "occurrences": 3,
       "repo": "TAIPANBOX/heraldyx",
       "command": "awk '/^var dataAllowlist/,/^}/' over git show origin/main:internal/render/render.go, counting lines that match the allow-list key form: 22 (19 before #95, plus reservation_id, amount_microusd and settled_microusd)",
       "status": "measured",
@@ -2648,16 +2648,16 @@
     },
     {
       "page": "heraldyx-guide.html",
-      "claim": "v0.8.2",
-      "occurrences": 1,
-      "repo": "TAIPANBOX/heraldyx",
-      "command": "gh api repos/TAIPANBOX/heraldyx/releases/tags/v0.8.2 --jq .tag_name",
+      "claim": "v0.10.0",
+      "occurrences": 11,
+      "repo": "TAIPANBOX/stack-single",
+      "command": "git grep -o 'heraldyx:v[0-9.]*@' origin/main -- compose.yaml in stack-single (and the same image in stack-k8s); the version the launchers pin on their main branches, stated once in the five-steps paragraph",
       "status": "measured",
-      "measured_on": "2026-11-04",
-      "repo_dir": "heraldyx",
-      "check": "gh api repos/TAIPANBOX/heraldyx/releases/tags/v0.8.2 --jq .tag_name",
+      "measured_on": "2026-11-29",
+      "repo_dir": "stack-single",
+      "check": "git grep -h -o 'heraldyx:v[0-9.]*@' origin/main -- compose.yaml | head -1 | sed 's/heraldyx://; s/@//'",
       "slow": false,
-      "note": ""
+      "note": "Moved 2026-11-29: the launchers pin heraldyx v0.10.0 (stack-single compose.yaml, stack-k8s, stack-up components.json). Previously v0.8.2, stale since the pins moved. The other occurrences are the November table naming what v0.10.0 shipped, which is history and true as written."
     },
     {
       "page": "heraldyx-guide.md",
@@ -2674,16 +2674,16 @@
     },
     {
       "page": "heraldyx-guide.md",
-      "claim": "v0.8.2",
-      "occurrences": 1,
-      "repo": "TAIPANBOX/heraldyx",
-      "command": "gh api repos/TAIPANBOX/heraldyx/releases/tags/v0.8.2 --jq .tag_name",
+      "claim": "v0.10.0",
+      "occurrences": 8,
+      "repo": "TAIPANBOX/stack-single",
+      "command": "git grep -o 'heraldyx:v[0-9.]*@' origin/main -- compose.yaml in stack-single (and the same image in stack-k8s); the version the launchers pin on their main branches, stated once in the five-steps paragraph",
       "status": "measured",
-      "measured_on": "2026-11-04",
-      "repo_dir": "heraldyx",
-      "check": "gh api repos/TAIPANBOX/heraldyx/releases/tags/v0.8.2 --jq .tag_name",
+      "measured_on": "2026-11-29",
+      "repo_dir": "stack-single",
+      "check": "git grep -h -o 'heraldyx:v[0-9.]*@' origin/main -- compose.yaml | head -1 | sed 's/heraldyx://; s/@//'",
       "slow": false,
-      "note": ""
+      "note": "Moved 2026-11-29: the launchers pin heraldyx v0.10.0 (stack-single compose.yaml, stack-k8s, stack-up components.json). Previously v0.8.2, stale since the pins moved. The other occurrences are the November table naming what v0.10.0 shipped, which is history and true as written."
     },
     {
       "page": "services/heraldyx.html",

@@ -91,7 +91,7 @@
   /* /tp */
 </style>
 <!-- seo:auto -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Trailryx","url":"https://it-rat.com/services/trailryx.html","description":"A record of what your AI agents did that nobody can quietly change or shorten, where every answer says whether it is proved complete.","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, macOS","publisher":{"@id":"https://it-rat.com/#org"},"isAccessibleForFree":true,"codeRepository":"https://github.com/TAIPANBOX/trailryx","license":"https://www.apache.org/licenses/LICENSE-2.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"IT-RAT","item":"https://it-rat.com/"},{"@type":"ListItem","position":2,"name":"The stack","item":"https://it-rat.com/stack.html"},{"@type":"ListItem","position":3,"name":"Trailryx","item":"https://it-rat.com/services/trailryx.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Trailryx","url":"https://it-rat.com/services/trailryx.html","description":"A record of what your AI agents did that nobody can quietly change or shorten, where every answer says whether it is proved complete.","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, macOS","publisher":{"@id":"https://it-rat.com/#org"},"isAccessibleForFree":true,"codeRepository":"https://github.com/TAIPANBOX/trailryx","license":"https://www.apache.org/licenses/LICENSE-2.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"IT-RAT","item":"https://it-rat.com/"},{"@type":"ListItem","position":2,"name":"The stack","item":"https://it-rat.com/stack.html"},{"@type":"ListItem","position":3,"name":"Trailryx","item":"https://it-rat.com/services/trailryx.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is this different from an append-only log with hashes on it?","acceptedAnswer":{"@type":"Answer","text":"A hash chain tells you whether a record was edited. It cannot tell you whether the rows you were handed are all the rows there are, and that is the question an auditor actually asks. Trailryx answers with a completeness proof on the five ways a record is indexed: by its own id, by time, by agent, by run and by type of event. A question on anything else still gets the right rows, and the answer is marked partial with the reason named, so a partial answer can never be read as a complete one."}},{"@type":"Question","name":"Can one person be erased without breaking the trail?","acceptedAnswer":{"@type":"Answer","text":"Yes, by design. The plane the proofs are built on holds identifiers, numbers, hashes and timestamps, and any prose sits in a payload encrypted under that subject's own key. Erasing the subject drops the key; the record keeps the payload's hash, size and key id, so the chain around it still verifies and the place where something was removed stays visible. Today that erasure is a library: the shipped node has no erase command and keeps no payload plane, so one subject is not erased through it yet."}},{"@type":"Question","name":"What does somebody who does not trust us need to check a sealed pack?","acceptedAnswer":{"@type":"Answer","text":"One binary, trailryx-verify , which runs offline and carries no third-party code, so it can be read rather than trusted. It is a download on the repository's releases page with a checksum file signed keyless by Sigstore, and there is no Windows build. Its verdict proves the chain was not altered and which key signed it. The launchers sign each sealed root through Keyryx and attach the witness, and that witness runs on the same machine, so a date an outside party vouches for needs an anchor off the box."}},{"@type":"Question","name":"Do I need the rest of the stack to use it?","acceptedAnswer":{"@type":"Answer","text":"No. It takes plain OTLP, from a collector or straight over the wire, so it is useful to anyone who has traces. Inside the stack it seals the shared agent-event bus on a schedule. There is no console panel for the record plane, so what is sealed is read on the command line."}}]}]}</script>
 <!-- /seo:auto -->
 </head>
 <body data-service="trailryx" data-root="../">
@@ -337,6 +337,35 @@
     </div>
   </div>
 </section>
+
+<!-- faq:auto -->
+<section class="sec" id="faq" style="padding-top:14px">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">common questions</div>
+      <h2>What an auditor can check for themselves</h2>
+    </div>
+    <div class="faq rv">
+      <details>
+        <summary>How is this different from an append-only log with hashes on it?</summary>
+        <div class="a"><p>A hash chain tells you whether a record was edited. It cannot tell you whether the rows you were handed are all the rows there are, and that is the question an auditor actually asks. Trailryx answers with a completeness proof on the five ways a record is indexed: by its own id, by time, by agent, by run and by type of event.</p><p>A question on anything else still gets the right rows, and the answer is marked partial with the reason named, so a partial answer can never be read as a complete one.</p></div>
+      </details>
+      <details>
+        <summary>Can one person be erased without breaking the trail?</summary>
+        <div class="a"><p>Yes, by design. The plane the proofs are built on holds identifiers, numbers, hashes and timestamps, and any prose sits in a payload encrypted under that subject's own key. Erasing the subject drops the key; the record keeps the payload's hash, size and key id, so the chain around it still verifies and the place where something was removed stays visible.</p><p>Today that erasure is a library: the shipped node has no erase command and keeps no payload plane, so one subject is not erased through it yet.</p></div>
+      </details>
+      <details>
+        <summary>What does somebody who does not trust us need to check a sealed pack?</summary>
+        <div class="a"><p>One binary, <span class="mono">trailryx-verify</span>, which runs offline and carries no third-party code, so it can be read rather than trusted. It is a download on the repository's releases page with a checksum file signed keyless by Sigstore, and there is no Windows build.</p><p>Its verdict proves the chain was not altered and which key signed it. The launchers sign each sealed root through Keyryx and attach the witness, and that witness runs on the same machine, so a date an outside party vouches for needs an anchor off the box.</p></div>
+      </details>
+      <details>
+        <summary>Do I need the rest of the stack to use it?</summary>
+        <div class="a"><p>No. It takes plain OTLP, from a collector or straight over the wire, so it is useful to anyone who has traces. Inside the stack it seals the shared agent-event bus on a schedule. There is no console panel for the record plane, so what is sealed is read on the command line.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+<!-- /faq:auto -->
 
 <footer class="footer">
   <div class="wrap">

@@ -47,7 +47,7 @@ Every message leaves one hash-chained record behind it, in the envelope the rest
 
 A message that cannot be delivered is logged, recorded as a refusal and dropped, and quiet hours hold alerts below critical but never a critical. [In the guide](https://it-rat.com/heraldyx-guide.html#limits)
 
-A mail about a Vouchryx delegation event says the box has no description for it yet. [In the guide](https://it-rat.com/heraldyx-guide.html#limits)
+A fact about a whole organisation, such as a spend spike, has no agent to name, so it is never mailed; it lives in the console and in each plane's own API. [In the guide](https://it-rat.com/heraldyx-guide.html#limits)
 
 A process that creates a plane's file first, or a writer forging its own stream, gets past the source check, and the checkpoint gate that narrows this is off by default. [In the guide](https://it-rat.com/heraldyx-guide.html#limits)
 
@@ -56,3 +56,17 @@ A process that creates a plane's file first, or a writer forging its own stream,
 It mails about what other planes wrote, so its reach grows with theirs.
 
 ### The Heraldyx guide
+
+## When the box writes to you, and what it will not put in a mail
+
+**Q: Why does the alert mail have no button that acts?**
+A link that acts is a capability held by anyone who sees or forwards the message, and mail gateways prefetch links, which would fire the action before a person read the sentence beside it. So every link is a view into your own console. You sign in there, and a destructive action asks for your passkey.
+
+**Q: Will it flood me during an outage?**
+No. A severity floor, a ten-minute window that folds repeats together and an hourly ceiling stand between the log and your inbox. A provider that is down repeats on the dependency rather than on each failed call, so a storm is one mail per window. A critical always passes the ceiling, and whatever is held is summarised.
+
+**Q: Can a prompt or a secret end up in my inbox?**
+The mail carries identifiers and numbers, never content. The renderer allows twenty-two named keys from an event and checks the shape of every value on top, because a live secret is perfectly identifier-shaped and mail leaves your perimeter through a server nobody here controls. Nothing in a message is text a model wrote.
+
+**Q: What happens when the mail server is down?**
+The message is logged, written into the dispatch record as a refusal and dropped. There is no retry queue inside the one process allowed out, and the event itself stays in the log. The record says a server accepted a message, never that it was delivered, and a daily pulse mail means a quiet box cannot pass for a dead one.
