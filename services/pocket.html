@@ -106,7 +106,7 @@
   }
 </style>
 <!-- seo:auto -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"TokenFuse Pocket","url":"https://it-rat.com/services/pocket.html","description":"Our iPhone and Apple Watch app for TokenFuse: the fleet's burn live, and a kill signed by the Secure Enclave. Built, and not wired into a running stack yet.","applicationCategory":"DeveloperApplication","operatingSystem":"iOS, watchOS","publisher":{"@id":"https://it-rat.com/#org"},"isAccessibleForFree":true,"codeRepository":"https://github.com/TAIPANBOX/tokenfuse-mobile","license":"https://www.apache.org/licenses/LICENSE-2.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"IT-RAT","item":"https://it-rat.com/"},{"@type":"ListItem","position":2,"name":"The stack","item":"https://it-rat.com/stack.html"},{"@type":"ListItem","position":3,"name":"TokenFuse Pocket","item":"https://it-rat.com/services/pocket.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"TokenFuse Pocket","url":"https://it-rat.com/services/pocket.html","description":"Our iPhone and Apple Watch app for TokenFuse: the fleet's burn live, and a kill signed by the Secure Enclave. Built, and not wired into a running stack yet.","applicationCategory":"DeveloperApplication","operatingSystem":"iOS, watchOS","publisher":{"@id":"https://it-rat.com/#org"},"isAccessibleForFree":true,"codeRepository":"https://github.com/TAIPANBOX/tokenfuse-mobile","license":"https://www.apache.org/licenses/LICENSE-2.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"IT-RAT","item":"https://it-rat.com/"},{"@type":"ListItem","position":2,"name":"The stack","item":"https://it-rat.com/stack.html"},{"@type":"ListItem","position":3,"name":"TokenFuse Pocket","item":"https://it-rat.com/services/pocket.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I install Pocket today?","acceptedAnswer":{"@type":"Answer","text":"No. Both apps are built, and the iPhone app's repository records every screen as driven against a real control plane on a simulator. There is no App Store build, no production hardening pass and no whole-app security review, and the relay it pairs through was removed from Genaryx on 2026-07-28, so there is nothing to pair with. The console you run today is the Genaryx web app."}},{"@type":"Question","name":"Why a kill switch on a phone when the gateway already enforces budgets?","acceptedAnswer":{"@type":"Answer","text":"For the night the machine running the gateway, or the one running your console, is itself what has gone wrong. As designed, the kill is signed in the Secure Enclave of a device the agent's host never touches, and the request path and the kill path never share a wire."}},{"@type":"Question","name":"What can a compromised server do to a kill signed on the phone?","acceptedAnswer":{"@type":"Answer","text":"It cannot forge that order and it cannot change it, because the signature is made on the device and the key never leaves it. It can still refuse to pass the order on, which is why the mail path exists beside it."}},{"@type":"Question","name":"How is it different from the mail Heraldyx sends?","acceptedAnswer":{"@type":"Answer","text":"Mail cannot act: Heraldyx reads the event log on the box, needs nothing else running, and its links are views. Pocket, as designed, reads a relay and signs the kill on the device, a bigger blast radius that is why it needs a Secure Enclave and a pairing per device. Two paths that fail apart, and while no relay runs, the mail is the one that does."}}]}]}</script>
 <!-- /seo:auto -->
 </head>
 <body data-service="pocket" data-root="../">
@@ -345,6 +345,35 @@
     </div>
   </div>
 </section>
+
+<!-- faq:auto -->
+<section class="sec" id="faq" style="padding-top:14px">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">common questions</div>
+      <h2>What Pocket is today, and what it is for</h2>
+    </div>
+    <div class="faq rv">
+      <details>
+        <summary>Can I install Pocket today?</summary>
+        <div class="a"><p>No. Both apps are built, and the iPhone app's repository records every screen as driven against a real control plane on a simulator. There is no App Store build, no production hardening pass and no whole-app security review, and the relay it pairs through was removed from Genaryx on 2026-07-28, so there is nothing to pair with. The console you run today is the Genaryx web app.</p></div>
+      </details>
+      <details>
+        <summary>Why a kill switch on a phone when the gateway already enforces budgets?</summary>
+        <div class="a"><p>For the night the machine running the gateway, or the one running your console, is itself what has gone wrong. As designed, the kill is signed in the Secure Enclave of a device the agent's host never touches, and the request path and the kill path never share a wire.</p></div>
+      </details>
+      <details>
+        <summary>What can a compromised server do to a kill signed on the phone?</summary>
+        <div class="a"><p>It cannot forge that order and it cannot change it, because the signature is made on the device and the key never leaves it. It can still refuse to pass the order on, which is why the mail path exists beside it.</p></div>
+      </details>
+      <details>
+        <summary>How is it different from the mail Heraldyx sends?</summary>
+        <div class="a"><p>Mail cannot act: Heraldyx reads the event log on the box, needs nothing else running, and its links are views. Pocket, as designed, reads a relay and signs the kill on the device, a bigger blast radius that is why it needs a Secure Enclave and a pairing per device. Two paths that fail apart, and while no relay runs, the mail is the one that does.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+<!-- /faq:auto -->
 
 <footer class="footer">
   <div class="wrap">

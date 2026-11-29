@@ -348,6 +348,52 @@ FAQ = {
  ("Can the witness stop a bad write?",
   "<p>No. It reads the record, reports what it finds and countersigns what it sees. Whatever follows from a finding is the operator's decision, and the finding stays in its own log either way.</p>"),
 ]),
+"services/trailryx.html": ("common questions", "What an auditor can check for themselves", [
+ ("How is this different from an append-only log with hashes on it?",
+  "<p>A hash chain tells you whether a record was edited. It cannot tell you whether the rows you were handed are all the rows there are, and that is the question an auditor actually asks. Trailryx answers with a completeness proof on the five ways a record is indexed: by its own id, by time, by agent, by run and by type of event.</p>"
+  "<p>A question on anything else still gets the right rows, and the answer is marked partial with the reason named, so a partial answer can never be read as a complete one.</p>"),
+ ("Can one person be erased without breaking the trail?",
+  "<p>Yes, by design. The plane the proofs are built on holds identifiers, numbers, hashes and timestamps, and any prose sits in a payload encrypted under that subject's own key. Erasing the subject drops the key; the record keeps the payload's hash, size and key id, so the chain around it still verifies and the place where something was removed stays visible.</p>"
+  "<p>Today that erasure is a library: the shipped node has no erase command and keeps no payload plane, so one subject is not erased through it yet.</p>"),
+ ("What does somebody who does not trust us need to check a sealed pack?",
+  "<p>One binary, <span class=\"mono\">trailryx-verify</span>, which runs offline and carries no third-party code, so it can be read rather than trusted. It is a download on the repository's releases page with a checksum file signed keyless by Sigstore, and there is no Windows build.</p>"
+  "<p>Its verdict proves the chain was not altered and which key signed it. The launchers sign each sealed root through Keyryx and attach the witness, and that witness runs on the same machine, so a date an outside party vouches for needs an anchor off the box.</p>"),
+ ("Do I need the rest of the stack to use it?",
+  "<p>No. It takes plain OTLP, from a collector or straight over the wire, so it is useful to anyone who has traces. Inside the stack it seals the shared agent-event bus on a schedule. There is no console panel for the record plane, so what is sealed is read on the command line.</p>"),
+]),
+
+"services/heraldyx.html": ("common questions", "When the box writes to you, and what it will not put in a mail", [
+ ("Why does the alert mail have no button that acts?",
+  "<p>A link that acts is a capability held by anyone who sees or forwards the message, and mail gateways prefetch links, which would fire the action before a person read the sentence beside it. So every link is a view into your own console. You sign in there, and a destructive action asks for your passkey.</p>"),
+ ("Will it flood me during an outage?",
+  "<p>No. A severity floor, a ten-minute window that folds repeats together and an hourly ceiling stand between the log and your inbox. A provider that is down repeats on the dependency rather than on each failed call, so a storm is one mail per window. A critical always passes the ceiling, and whatever is held is summarised.</p>"),
+ ("Can a prompt or a secret end up in my inbox?",
+  "<p>The mail carries identifiers and numbers, never content. The renderer allows twenty-two named keys from an event and checks the shape of every value on top, because a live secret is perfectly identifier-shaped and mail leaves your perimeter through a server nobody here controls. Nothing in a message is text a model wrote.</p>"),
+ ("What happens when the mail server is down?",
+  "<p>The message is logged, written into the dispatch record as a refusal and dropped. There is no retry queue inside the one process allowed out, and the event itself stays in the log. The record says a server accepted a message, never that it was delivered, and a daily pulse mail means a quiet box cannot pass for a dead one.</p>"),
+]),
+
+"services/scopyx.html": ("common questions", "Deciding where an agent may reach", [
+ ("Is Scopyx a browser or a scraper?",
+  "<p>Neither. It sits between an agent and the fetching tool you already run, and adds a decision before the request, a decision on every redirect, a bound on what comes back and a record. The default fetcher needs no account and runs no JavaScript. There is no stealth, no CAPTCHA solving and no bulk crawl, and a site's <span class=\"mono\">robots.txt</span> is honoured.</p>"),
+ ("Our policy allows a domain. Why was a fetch to it refused?",
+  "<p>Because every address the name resolves to is checked before your policy is asked. A name that points inside your own deployment, or at the cloud metadata endpoint, is refused even when the policy says allow: policy languages talk about domains, and an agent talked into fetching that address reads the credentials of whatever it runs on.</p>"),
+ ("What stops a redirect to somewhere we never allowed?",
+  "<p>The fetcher hands every redirect back instead of following it, and all five gates run again on the new destination, its name looked up afresh. The checked addresses are pinned, so the socket can only open where a decision looked, and the depth is bounded both by your setting and by a ceiling the plane keeps regardless.</p>"),
+ ("Does the record keep the addresses our agents visited?",
+  "<p>By default it keeps the origin and a SHA-384, so two fetches can be compared without either record holding the address. The path and the query string are never assembled into the event. Retention is a decision you make with <span class=\"mono\">SCOPYX_RETAIN=payload</span>, and the field it writes is called <span class=\"mono\">url_unprotected</span> so the warning travels with the data.</p>"),
+]),
+
+"services/pocket.html": ("common questions", "What Pocket is today, and what it is for", [
+ ("Can I install Pocket today?",
+  "<p>No. Both apps are built, and the iPhone app's repository records every screen as driven against a real control plane on a simulator. There is no App Store build, no production hardening pass and no whole-app security review, and the relay it pairs through was removed from Genaryx on 2026-07-28, so there is nothing to pair with. The console you run today is the Genaryx web app.</p>"),
+ ("Why a kill switch on a phone when the gateway already enforces budgets?",
+  "<p>For the night the machine running the gateway, or the one running your console, is itself what has gone wrong. As designed, the kill is signed in the Secure Enclave of a device the agent's host never touches, and the request path and the kill path never share a wire.</p>"),
+ ("What can a compromised server do to a kill signed on the phone?",
+  "<p>It cannot forge that order and it cannot change it, because the signature is made on the device and the key never leaves it. It can still refuse to pass the order on, which is why the mail path exists beside it.</p>"),
+ ("How is it different from the mail Heraldyx sends?",
+  "<p>Mail cannot act: Heraldyx reads the event log on the box, needs nothing else running, and its links are views. Pocket, as designed, reads a relay and signs the kill on the device, a bigger blast radius that is why it needs a Secure Enclave and a pairing per device. Two paths that fail apart, and while no relay runs, the mail is the one that does.</p>"),
+]),
 }
 
 

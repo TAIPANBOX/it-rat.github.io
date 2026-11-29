@@ -59,3 +59,17 @@ No stealth, no CAPTCHA solving, no TLS-fingerprint matching, no bulk crawl, no i
 A vendor API needs an adapter in front of it, and this repository ships none.
 
 ### The Scopyx guide
+
+## Deciding where an agent may reach
+
+**Q: Is Scopyx a browser or a scraper?**
+Neither. It sits between an agent and the fetching tool you already run, and adds a decision before the request, a decision on every redirect, a bound on what comes back and a record. The default fetcher needs no account and runs no JavaScript. There is no stealth, no CAPTCHA solving and no bulk crawl, and a site's `robots.txt` is honoured.
+
+**Q: Our policy allows a domain. Why was a fetch to it refused?**
+Because every address the name resolves to is checked before your policy is asked. A name that points inside your own deployment, or at the cloud metadata endpoint, is refused even when the policy says allow: policy languages talk about domains, and an agent talked into fetching that address reads the credentials of whatever it runs on.
+
+**Q: What stops a redirect to somewhere we never allowed?**
+The fetcher hands every redirect back instead of following it, and all five gates run again on the new destination, its name looked up afresh. The checked addresses are pinned, so the socket can only open where a decision looked, and the depth is bounded both by your setting and by a ceiling the plane keeps regardless.
+
+**Q: Does the record keep the addresses our agents visited?**
+By default it keeps the origin and a SHA-384, so two fetches can be compared without either record holding the address. The path and the query string are never assembled into the event. Retention is a decision you make with `SCOPYX_RETAIN=payload`, and the field it writes is called `url_unprotected` so the warning travels with the data.
