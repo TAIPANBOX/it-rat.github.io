@@ -60,11 +60,11 @@ Memory, alerts and one contract under all of it.
 
 - **Platform** contract Agent Passport, shared contract, Terraform. [Room →](https://it-rat.com/services/platform.html)[Guide →](https://it-rat.com/platform-guide.html)
 
-## One passport, one event bus, four planes of control.
+## One passport, one event bus, four rings of control.
 
 Every request carries an Agent Passport, and both ways out of an agent, a model call and an internet fetch, pass a gate in-line. The rest read one event stream off-path. [How it wires, in full](https://it-rat.com/stack-guide.html#wiring)
 
-New to this? [The guides](https://it-rat.com/guides.html) are grouped by what you came for: [where to start](https://it-rat.com/first-alert.html), [how the stack is secured](https://it-rat.com/security-by-design.html), the practice of running agents, from [governance](https://it-rat.com/ai-agent-governance.html) to [FinOps for AI](https://it-rat.com/finops-for-ai.html), each service in depth, and [what changed in October](https://it-rat.com/changes-2026-10.html). Every room above links its own guide, and [the stack in depth](https://it-rat.com/stack-guide.html) holds the rest of this page.
+New to this? [The guides](https://it-rat.com/guides.html) are grouped by what you came for: [where to start](https://it-rat.com/first-alert.html), [how the stack is secured](https://it-rat.com/security-by-design.html), the practice of running agents, from [governance](https://it-rat.com/ai-agent-governance.html) to [FinOps for AI](https://it-rat.com/finops-for-ai.html), each service in depth, and what changed, from [1 to 15 October](https://it-rat.com/changes-2026-10.html) and [16 October to 27 November](https://it-rat.com/changes-2026-11.html). Every room above links its own guide, and [the stack in depth](https://it-rat.com/stack-guide.html) holds the rest of this page.
 
 ## Governance you cannot read is governance you have to trust.
 
@@ -76,7 +76,7 @@ Every part of this stack is Apache-2.0, the console included, and that is not a 
 Governance is the set of controls that decide what an agent is allowed to do while it is running: a budget it cannot exceed, a policy it must ask before acting, an identity that records who it acts for, a memory that can say where a belief came from, and evidence an auditor can verify afterwards.
 
 **Q: Is the stack open source?**
-Yes, all of it. Apache-2.0, source on [GitHub](https://github.com/TAIPANBOX): TokenFuse, CostCrew, TokenFuse Pocket, Wardryx, Idryx, Scopyx, Vouchryx, Qryx, Verdryx, Typryx, Mockryx, Trailryx, Heraldyx and Engram, the shared [contract](https://it-rat.com/services/platform.html) under them, and [Genaryx](https://it-rat.com/genaryx.html), the console over all of them.
+Yes, all of it. Apache-2.0, source on [GitHub](https://github.com/TAIPANBOX): TokenFuse, CostCrew, TokenFuse Pocket, Wardryx, Idryx, Scopyx, Vouchryx, Qryx, Keyryx, Verdryx, Typryx, Mockryx, Trailryx, Heraldyx and Engram, the shared [contract](https://it-rat.com/services/platform.html) under them, and [Genaryx](https://it-rat.com/genaryx.html), the console over all of them.
 
 **Q: Do you host any of this, or see our data?**
 No. Every plane runs on infrastructure you own: AWS, GCP, Hetzner, any cloud or on-prem, and on-prem is measured rather than merely allowed: on 2026-09-17 the whole stack ran on a small box behind a home router, governing agents in AWS and GCP at the same time. We never run your control plane, hold your keys or store your traffic, so there is nothing on our side to subpoena or breach.
