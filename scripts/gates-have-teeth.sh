@@ -713,6 +713,33 @@ run_case "no-gap-framing: a limits heading that says not proven yet" fail \
 
 # A product-scope fact is not a proof gap, and a gate that fired on one would
 # be switched off within the week.
+# invariant 17: every room carries exactly one corridor mount, which
+# assets/site.js fills with the previous and next rooms.
+run_case "room-corridor: a room loses its corridor mount" fail \
+	'./scripts/room-corridor.sh' \
+	"$(py 'edit("services/mockryx.html", "<div data-edge-nav></div>", "")')" \
+	"draws no corridor"
+
+run_case "room-corridor: a room carries the mount twice" fail \
+	'./scripts/room-corridor.sh' \
+	"$(py 'edit("services/trailryx.html", "<div data-edge-nav></div>", "<div data-edge-nav></div><div data-edge-nav></div>")')" \
+	"drawn twice"
+
+run_case "room-corridor: site.js stops filling the mount" fail \
+	'./scripts/room-corridor.sh' \
+	"$(py 'edit("assets/site.js", "querySelector(\"[data-edge-nav]\")", "querySelector(\"[data-edge]\")")')" \
+	"no longer mounts the corridor"
+
+run_case "room-corridor: the corridor moves elsewhere on the page (non-fault)" pass \
+	'./scripts/room-corridor.sh' \
+	"$(py 'edit("services/qryx.html", "    <div data-edge-nav></div>\n", "")
+edit("services/qryx.html", "</footer>", "</footer><div data-edge-nav></div>")')"
+
+run_case "room-corridor: no rooms in the registry" fail \
+	'./scripts/room-corridor.sh' \
+	"$(py 'edit("assets/site.js", "const STACK = [", "const STACK_GONE = [")')" \
+	"measured nothing"
+
 run_case "no-gap-framing: the licence does not cover the machines (non-fault)" pass \
 	'./scripts/no-gap-framing.sh' \
 	"$(py 'edit("services/qryx.html", "</body>", "<p>The licence covers the code. It does not cover the machines the stack runs on.</p></body>")')"

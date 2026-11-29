@@ -132,6 +132,12 @@ jobs:
         ## nothing read it until a person compared two rooms.
         run: ./scripts/room-backdrop.sh
 
+      - name: Fail on a room that draws no corridor to its neighbours
+        ## Invariant 17: every room in STACK carries exactly one data-edge-nav
+        ## mount, which assets/site.js fills with the previous and next rooms.
+        ## Mockryx and Trailryx lost theirs in a rewrite and nothing noticed.
+        run: ./scripts/room-corridor.sh
+
       - name: Fail on a security.txt that is missing, expired or never shipped
         ## Invariant 15: an expired file tells a researcher the contact is dead,
         ## and without include-hidden-files the upload below drops .well-known
