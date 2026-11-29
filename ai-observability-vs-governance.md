@@ -1,6 +1,6 @@
 <!-- https://it-rat.com/ai-observability-vs-governance.html -->
 
-# AI observability vs governance
+# The record and the control on one run
 
 > The record explains what an agent did, the control decides what it may do next, and both meet on one run id. What each one answers and what it cannot.
 

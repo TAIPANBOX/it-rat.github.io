@@ -64,7 +64,7 @@ Memory, alerts and one contract under all of it.
 
 Every request carries an Agent Passport, and both ways out of an agent, a model call and an internet fetch, pass a gate in-line. The rest read one event stream off-path. [How it wires, in full](https://it-rat.com/stack-guide.html#wiring)
 
-New to this? [The guides](https://it-rat.com/guides.html) are grouped by what you came for: [where to start](https://it-rat.com/first-alert.html), [how the stack is secured](https://it-rat.com/security-by-design.html), the practice of running agents, from [governance](https://it-rat.com/ai-agent-governance.html) to [FinOps for AI](https://it-rat.com/finops-for-ai.html), each service in depth, and what changed, from [1 to 15 October](https://it-rat.com/changes-2026-10.html) and [16 October to 27 November](https://it-rat.com/changes-2026-11.html). Every room above links its own guide, and [the stack in depth](https://it-rat.com/stack-guide.html) holds the rest of this page.
+New to this? [The guides](https://it-rat.com/guides.html) are grouped by what you came for: [how to install it](https://it-rat.com/install.html), [where to start](https://it-rat.com/first-alert.html), [how the stack is secured](https://it-rat.com/security-by-design.html), the practice of running agents, from [governance](https://it-rat.com/ai-agent-governance.html) to [FinOps for AI](https://it-rat.com/finops-for-ai.html), and what changed, from [1 to 15 October](https://it-rat.com/changes-2026-10.html) and [16 October to 27 November](https://it-rat.com/changes-2026-11.html). Every room above links its own guide, and [the stack in depth](https://it-rat.com/stack-guide.html) holds the rest of this page.
 
 ## Governance you cannot read is governance you have to trust.
 

@@ -1,6 +1,6 @@
 <!-- https://it-rat.com/agent-tooling-compared.html -->
 
-# Three shapes of agent tooling
+# What the stack refuses before a call
 
 > The controls that answer before a call: what each one does, what it does not do yet, and how to check it.
 

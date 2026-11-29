@@ -2,7 +2,7 @@
 
 # Guides index
 
-> Seventeen guides: seven on the field of AI agent governance, and ten on running this stack, from a first alert to what changed in October and November.
+> Seventeen guides: six on the field of AI agent governance, and eleven on running this stack, from a first alert to what changed in October and November.
 
 Seventeen guides, grouped by what you came for: how to install it, where to start, how the stack is secured, the practice of running agents, and what changed in October and November. Each service has its own guide too, listed beside its room on [the Stack page](https://it-rat.com/stack.html).
 

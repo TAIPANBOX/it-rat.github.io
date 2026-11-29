@@ -25,7 +25,7 @@ GUIDES = {
     "ai-agent-security.html": "AI agent security",
     "mcp-security.html": "MCP security",
     "agent-identity.html": "Agent identity and authentication",
-    "ai-observability-vs-governance.html": "AI observability vs governance",
+    "ai-observability-vs-governance.html": "The record and the control on one run",
     "one-incident-end-to-end.html": "One incident, end to end",
     "what-runs-where.html": "What runs where and what it costs",
     "first-alert.html": "From zero to your first alert",
@@ -35,7 +35,7 @@ GUIDES = {
     # its JSON-LD had been frozen since that day: it still described a page
     # holding a comparison table and a section of competitors' strengths, both
     # of which came off the page on 2026-08-28.
-    "agent-tooling-compared.html": "Three shapes of agent tooling",
+    "agent-tooling-compared.html": "What the stack refuses before a call",
     # Added 2026-10-16 with the guide per room. Hand-written into their own
     # heads by the preview commit and in no generator, the same shape as the
     # entry above.
