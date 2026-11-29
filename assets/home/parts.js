@@ -133,9 +133,9 @@ function drawSphere(st,t,S,o){
 
 /* ---------------- four rings of control ---------------- */
 const RINGS=[
-  {key:"money",desc:"What it may spend, and the switch that stops it.", name:"Money", c:"#F4B23E",r:1.0, tilt:[1.18,.10], spin:.24, fns:["budget checked before each call","a kill switch in the path","cost per resolved case","your cloud bill, read by agents"]},
+  {key:"money",desc:"What it may spend, and the switch that stops it.", name:"Money", c:"#F4B23E",r:1.0, tilt:[1.18,.10], spin:.24, fns:["budget checked before each call","a kill switch in the path","your cloud bill, read by agents"]},
   {key:"guardrails",desc:"Who it is, what it may do, who signs the big things.", name:"Guardrails", c:"#2DD4BF",r:1.42,tilt:[1.02,.62], spin:-.17,fns:["one identity for people and agents","policy decides, not a model","a person above your limit","the web through a checkpoint","a delegation you can end"]},
-  {key:"proof",desc:"What it did, written so nobody can quietly change it.", name:"Proof", c:"#FF7AA2",r:1.84,tilt:[1.36,-.48],spin:.12, fns:["a record that shows any edit","fire drills on the guardrails","signing keys kept apart","post-quantum crypto inventory","typed answers with odds"]},
+  {key:"proof",desc:"What it did, written so nobody can quietly change it.", name:"Proof", c:"#FF7AA2",r:1.84,tilt:[1.36,-.48],spin:.12, fns:["a record that shows any edit","fire drills on the guardrails","signing keys kept apart","post-quantum crypto inventory","cost per resolved case","typed answers with odds"]},
   {key:"ground",desc:"Memory, alerts and one contract under all of it.",name:"Ground",c:"#6C7BFF",r:2.26,tilt:[.92,-.12],spin:-.09,fns:["memory that keeps the reasons","alerts that carry a link","one passport, one event format","runs on your own machines"]},
 ];
 RINGS.forEach(r=>r.rgb=rgb(r.c));
