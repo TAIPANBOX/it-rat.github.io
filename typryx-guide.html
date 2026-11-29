@@ -84,7 +84,7 @@
   <div class="wrap">
     <div class="kicker rv">a guide &#183; typryx</div>
     <h1 class="rv d1">How Typryx works, what was measured, how to run it.</h1>
-    <p class="lede rv d2">The <a href="services/typryx.html">Typryx room</a> keeps the measured replay, the drawings and the widgets, and the common questions. This guide keeps the rest of what the room used to say: how an ask moves and what it holds to, the three data modes, your own model, the speed and calibration runs with their tables, where it plugs into the stack, how to choose a mode at install, what changed, and its limits.</p>
+    <p class="lede rv d2">The <a href="services/typryx.html">Typryx room</a> keeps the measured replay, the path of one ask, where an ask can stop, where Jev meets the stack, the three data modes, and the common questions. This guide keeps the rest of what the room used to say: how an ask moves and what it holds to, the three data modes, your own model, the speed and calibration runs with their tables, where it plugs into the stack, how to choose a mode at install, what changed, and its limits.</p>
     <div class="back rv d3"><a class="btn" href="services/typryx.html"><span class="mono">&#8592;</span> Back to the Typryx room</a></div>
   </div>
 </section>
@@ -120,7 +120,7 @@
     </div>
     <div class="prose rv">
       <p>An agent reaches typryx over MCP, most often through tokenfuse's broker, both built. Inside, a call crosses the door, the template lookup, the egress filter and the hourly cap before it reaches a swappable backend; the answer is read off the probability distribution, never taken as the backend's own claim. Everything is journaled. On the right of the room's drawing: the calibration loop that scores a later truth, and the consumers, all still planned, that would read the journal.</p>
-      <h3>A probability, never an enforcement decision.</h3>
+      <h3 id="holds">A probability, never an enforcement decision.</h3>
       <p><b>No deny from a probability.</b> Not here, and not in a consumer. Wardryx's <span class="mono" style="font-size:12.5px">hold_if_signal</span> rule may turn a signal into a hold, which a person releases; nothing turns a probability into a deny. It is built and released, and measured on the stub backend only.</p>
       <p><b>Calibration, never pooled.</b> <span class="mono" style="font-size:12.5px">typryx calibration</span> groups by template, template version, backend and model, never averaged across any of the four. Two models under the same question with opposite calibration would otherwise cancel out on paper while neither is fine.</p>
       <p><b>A later truth, scored honestly.</b> An outcome posted later is scored against the exact template version an answer was asked under, read from the ledger's own record, never against whatever the live template says today. A second outcome for the same answer is refused.</p>

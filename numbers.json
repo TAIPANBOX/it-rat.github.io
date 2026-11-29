@@ -1503,19 +1503,6 @@
       "slow": false
     },
     {
-      "page": "services/typryx.html",
-      "claim": "v0.4.0",
-      "occurrences": 2,
-      "repo": "TAIPANBOX/typryx",
-      "command": "gh api repos/TAIPANBOX/typryx/releases/tags/v0.4.0 --jq .tag_name; cited as history, not as the current release",
-      "status": "measured",
-      "measured_on": "2026-10-15",
-      "note": "Added 2026-10-05: released 2026-10-04 with SBOMs and provenance attached (gh release view v0.4.0 --repo TAIPANBOX/typryx); it adds the action.risk_class template and wardryx-proxy (docs/releases/v0.4.0.md). Measured on the stub only: the proxy ran against a loopback stand-in for wardryx. On 2026-10-16 the template table, the plugs table and the status card moved to typryx-guide.html; the room keeps the two in the hub widget's script.",
-      "repo_dir": null,
-      "check": "gh api repos/TAIPANBOX/typryx/releases/tags/v0.4.0 --jq .tag_name",
-      "slow": false
-    },
-    {
       "page": "typryx-guide.html",
       "claim": "v0.4.0",
       "occurrences": 5,
@@ -2270,19 +2257,6 @@
       "slow": false
     },
     {
-      "page": "services/typryx.html",
-      "claim": "v0.5.1",
-      "occurrences": 1,
-      "status": "measured",
-      "repo": "TAIPANBOX/typryx",
-      "command": "gh api repos/TAIPANBOX/typryx/releases/tags/v0.5.1 --jq .tag_name",
-      "measured_on": "2026-11-06",
-      "note": "Split out 2026-11-06: an earlier release the page names as history, no longer the current one.",
-      "repo_dir": null,
-      "check": "gh api repos/TAIPANBOX/typryx/releases/tags/v0.5.1 --jq .tag_name",
-      "slow": false
-    },
-    {
       "page": "services/keyryx.html",
       "claim": "v0.2.0",
       "occurrences": 1,
@@ -2424,19 +2398,6 @@
       "repo_dir": "wardryx",
       "check": "gh api repos/TAIPANBOX/wardryx/releases/tags/v2.5.1 --jq .tag_name",
       "slow": false
-    },
-    {
-      "page": "services/typryx.md",
-      "claim": "v0.5.1",
-      "occurrences": 1,
-      "repo": "TAIPANBOX/typryx",
-      "command": "gh api repos/TAIPANBOX/typryx/releases/tags/v0.5.1 --jq .tag_name",
-      "status": "measured",
-      "measured_on": "2026-11-06",
-      "repo_dir": "typryx",
-      "check": "gh api repos/TAIPANBOX/typryx/releases/tags/v0.5.1 --jq .tag_name",
-      "slow": false,
-      "note": "Moved 2026-11-06: the one mention left is the run against v0.5.1, history, so it checks that tag. "
     },
     {
       "page": "typryx-guide.html",
@@ -2829,18 +2790,6 @@
       "note": ""
     },
     {
-      "page": "services/typryx.html",
-      "claim": "label:\"gpt-6-luna\",run:\"run 1\",n:60,stated:0.960,acc:0.717,ece:0.256,brier:0.498",
-      "occurrences": 1,
-      "repo": "TAIPANBOX/typryx",
-      "command": "typryx README at origin/main 2305140, section 'Current OpenAI models, measured 2026-11-06': go run ./examples/calibration -n 60 -seed 1 against typryx serve with TYPRYX_BACKEND=openai-logprobs, TYPRYX_OPENAI_URL=https://api.openai.com/v1, TOP_LOGPROBS=5, MAX_COMPLETION_TOKENS=16, REASONING_EFFORT=none; not re-run here (paid API)",
-      "status": "derived",
-      "measured_on": "2026-11-06",
-      "note": "Added 2026-11-25: the room's calibration chart shows OpenAI's current models; README row gpt-6-luna run 1: accuracy 0.717, mean confidence 0.960, Brier 0.498, ECE 0.256.",
-      "repo_dir": "typryx",
-      "check": null
-    },
-    {
       "page": "typryx-guide.html",
       "claim": "<td>gpt-6-luna</td><td>1</td><td>0.717</td><td>0.960</td>",
       "occurrences": 1,
@@ -2849,18 +2798,6 @@
       "status": "derived",
       "measured_on": "2026-11-06",
       "note": "Added 2026-11-25: the guide's table of OpenAI's current models, README row gpt-6-luna run 1.",
-      "repo_dir": "typryx",
-      "check": null
-    },
-    {
-      "page": "services/typryx.html",
-      "claim": "label:\"gpt-6-luna\",run:\"run 2\",n:60,stated:0.976,acc:0.733,ece:0.268,brier:0.507",
-      "occurrences": 1,
-      "repo": "TAIPANBOX/typryx",
-      "command": "typryx README at origin/main 2305140, section 'Current OpenAI models, measured 2026-11-06': go run ./examples/calibration -n 60 -seed 1 against typryx serve with TYPRYX_BACKEND=openai-logprobs, TYPRYX_OPENAI_URL=https://api.openai.com/v1, TOP_LOGPROBS=5, MAX_COMPLETION_TOKENS=16, REASONING_EFFORT=none; not re-run here (paid API)",
-      "status": "derived",
-      "measured_on": "2026-11-06",
-      "note": "Added 2026-11-25: the room's calibration chart shows OpenAI's current models; README row gpt-6-luna run 2: accuracy 0.733, mean confidence 0.976, Brier 0.507, ECE 0.268.",
       "repo_dir": "typryx",
       "check": null
     },
@@ -2877,18 +2814,6 @@
       "check": null
     },
     {
-      "page": "services/typryx.html",
-      "claim": "label:\"gpt-6-luna\",run:\"run 3\",n:60,stated:0.978,acc:0.717,ece:0.274,brier:0.526",
-      "occurrences": 1,
-      "repo": "TAIPANBOX/typryx",
-      "command": "typryx README at origin/main 2305140, section 'Current OpenAI models, measured 2026-11-06': go run ./examples/calibration -n 60 -seed 1 against typryx serve with TYPRYX_BACKEND=openai-logprobs, TYPRYX_OPENAI_URL=https://api.openai.com/v1, TOP_LOGPROBS=5, MAX_COMPLETION_TOKENS=16, REASONING_EFFORT=none; not re-run here (paid API)",
-      "status": "derived",
-      "measured_on": "2026-11-06",
-      "note": "Added 2026-11-25: the room's calibration chart shows OpenAI's current models; README row gpt-6-luna run 3: accuracy 0.717, mean confidence 0.978, Brier 0.526, ECE 0.274.",
-      "repo_dir": "typryx",
-      "check": null
-    },
-    {
       "page": "typryx-guide.html",
       "claim": "<td>gpt-6-luna</td><td>3</td><td>0.717</td><td>0.978</td>",
       "occurrences": 1,
@@ -2897,18 +2822,6 @@
       "status": "derived",
       "measured_on": "2026-11-06",
       "note": "Added 2026-11-25: the guide's table of OpenAI's current models, README row gpt-6-luna run 3.",
-      "repo_dir": "typryx",
-      "check": null
-    },
-    {
-      "page": "services/typryx.html",
-      "claim": "label:\"gpt-5.6-luna\",run:\"run 1\",n:60,stated:0.967,acc:0.650,ece:0.329,brier:0.682",
-      "occurrences": 1,
-      "repo": "TAIPANBOX/typryx",
-      "command": "typryx README at origin/main 2305140, section 'Current OpenAI models, measured 2026-11-06': go run ./examples/calibration -n 60 -seed 1 against typryx serve with TYPRYX_BACKEND=openai-logprobs, TYPRYX_OPENAI_URL=https://api.openai.com/v1, TOP_LOGPROBS=5, MAX_COMPLETION_TOKENS=16, REASONING_EFFORT=none; not re-run here (paid API)",
-      "status": "derived",
-      "measured_on": "2026-11-06",
-      "note": "Added 2026-11-25: the room's calibration chart shows OpenAI's current models; README row gpt-5.6-luna run 1: accuracy 0.650, mean confidence 0.967, Brier 0.682, ECE 0.329.",
       "repo_dir": "typryx",
       "check": null
     },
@@ -2925,18 +2838,6 @@
       "check": null
     },
     {
-      "page": "services/typryx.html",
-      "claim": "label:\"gpt-5.6-luna\",run:\"run 2\",n:60,stated:0.980,acc:0.617,ece:0.380,brier:0.758",
-      "occurrences": 1,
-      "repo": "TAIPANBOX/typryx",
-      "command": "typryx README at origin/main 2305140, section 'Current OpenAI models, measured 2026-11-06': go run ./examples/calibration -n 60 -seed 1 against typryx serve with TYPRYX_BACKEND=openai-logprobs, TYPRYX_OPENAI_URL=https://api.openai.com/v1, TOP_LOGPROBS=5, MAX_COMPLETION_TOKENS=16, REASONING_EFFORT=none; not re-run here (paid API)",
-      "status": "derived",
-      "measured_on": "2026-11-06",
-      "note": "Added 2026-11-25: the room's calibration chart shows OpenAI's current models; README row gpt-5.6-luna run 2: accuracy 0.617, mean confidence 0.980, Brier 0.758, ECE 0.380.",
-      "repo_dir": "typryx",
-      "check": null
-    },
-    {
       "page": "typryx-guide.html",
       "claim": "<td>gpt-5.6-luna</td><td>2</td><td>0.617</td><td>0.980</td>",
       "occurrences": 1,
@@ -2945,18 +2846,6 @@
       "status": "derived",
       "measured_on": "2026-11-06",
       "note": "Added 2026-11-25: the guide's table of OpenAI's current models, README row gpt-5.6-luna run 2.",
-      "repo_dir": "typryx",
-      "check": null
-    },
-    {
-      "page": "services/typryx.html",
-      "claim": "label:\"gpt-5.6-luna\",run:\"run 3\",n:60,stated:0.984,acc:0.600,ece:0.393,brier:0.779",
-      "occurrences": 1,
-      "repo": "TAIPANBOX/typryx",
-      "command": "typryx README at origin/main 2305140, section 'Current OpenAI models, measured 2026-11-06': go run ./examples/calibration -n 60 -seed 1 against typryx serve with TYPRYX_BACKEND=openai-logprobs, TYPRYX_OPENAI_URL=https://api.openai.com/v1, TOP_LOGPROBS=5, MAX_COMPLETION_TOKENS=16, REASONING_EFFORT=none; not re-run here (paid API)",
-      "status": "derived",
-      "measured_on": "2026-11-06",
-      "note": "Added 2026-11-25: the room's calibration chart shows OpenAI's current models; README row gpt-5.6-luna run 3: accuracy 0.600, mean confidence 0.984, Brier 0.779, ECE 0.393.",
       "repo_dir": "typryx",
       "check": null
     },
@@ -2973,18 +2862,6 @@
       "check": null
     },
     {
-      "page": "services/typryx.html",
-      "claim": "label:\"gpt-6-sol\",run:\"run 1\",n:60,stated:1.000,acc:1.000,ece:0.000,brier:0.000",
-      "occurrences": 1,
-      "repo": "TAIPANBOX/typryx",
-      "command": "typryx README at origin/main 2305140, section 'Current OpenAI models, measured 2026-11-06': go run ./examples/calibration -n 60 -seed 1 against typryx serve with TYPRYX_BACKEND=openai-logprobs, TYPRYX_OPENAI_URL=https://api.openai.com/v1, TOP_LOGPROBS=5, MAX_COMPLETION_TOKENS=16, REASONING_EFFORT=none; not re-run here (paid API)",
-      "status": "derived",
-      "measured_on": "2026-11-06",
-      "note": "Added 2026-11-25: the room's calibration chart shows OpenAI's current models; README row gpt-6-sol run 1: accuracy 1.000, mean confidence 1.000, Brier 0.000, ECE 0.000.",
-      "repo_dir": "typryx",
-      "check": null
-    },
-    {
       "page": "typryx-guide.html",
       "claim": "<td>gpt-6-sol</td><td>1</td><td>1.000</td><td>1.000</td>",
       "occurrences": 1,
@@ -2997,18 +2874,6 @@
       "check": null
     },
     {
-      "page": "services/typryx.html",
-      "claim": "label:\"gpt-5.6-sol\",run:\"run 1\",n:60,stated:1.000,acc:1.000,ece:0.000,brier:0.000",
-      "occurrences": 1,
-      "repo": "TAIPANBOX/typryx",
-      "command": "typryx README at origin/main 2305140, section 'Current OpenAI models, measured 2026-11-06': go run ./examples/calibration -n 60 -seed 1 against typryx serve with TYPRYX_BACKEND=openai-logprobs, TYPRYX_OPENAI_URL=https://api.openai.com/v1, TOP_LOGPROBS=5, MAX_COMPLETION_TOKENS=16, REASONING_EFFORT=none; not re-run here (paid API)",
-      "status": "derived",
-      "measured_on": "2026-11-06",
-      "note": "Added 2026-11-25: the room's calibration chart shows OpenAI's current models; README row gpt-5.6-sol run 1: accuracy 1.000, mean confidence 1.000, Brier 0.000, ECE 0.000.",
-      "repo_dir": "typryx",
-      "check": null
-    },
-    {
       "page": "typryx-guide.html",
       "claim": "<td>gpt-5.6-sol</td><td>1</td><td>1.000</td><td>1.000</td>",
       "occurrences": 1,
@@ -3017,30 +2882,6 @@
       "status": "derived",
       "measured_on": "2026-11-06",
       "note": "Added 2026-11-25: the guide's table of OpenAI's current models, README row gpt-5.6-sol run 1.",
-      "repo_dir": "typryx",
-      "check": null
-    },
-    {
-      "page": "services/typryx.html",
-      "claim": "median:629,p95:1129",
-      "occurrences": 1,
-      "repo": "TAIPANBOX/typryx",
-      "command": "typryx VALIDATION.md at origin/main 2305140, '2026-11-25: Claude Haiku 5.5 on the 60 arithmetic items': go run ./examples/speed -mode text|reasoning -url https://api.anthropic.com/v1 -model claude-haiku-5-5, printed verbatim there; not re-run here (paid API)",
-      "status": "derived",
-      "measured_on": "2026-11-25",
-      "note": "Added 2026-11-25: Haiku 5.5 text judge, p50 629 ms, p95 1129 ms, accuracy 1.000.",
-      "repo_dir": "typryx",
-      "check": null
-    },
-    {
-      "page": "services/typryx.html",
-      "claim": "median:635,p95:981",
-      "occurrences": 1,
-      "repo": "TAIPANBOX/typryx",
-      "command": "typryx VALIDATION.md at origin/main 2305140, '2026-11-25: Claude Haiku 5.5 on the 60 arithmetic items': go run ./examples/speed -mode text|reasoning -url https://api.anthropic.com/v1 -model claude-haiku-5-5, printed verbatim there; not re-run here (paid API)",
-      "status": "derived",
-      "measured_on": "2026-11-25",
-      "note": "Added 2026-11-25: Haiku 5.5 reasoning judge, p50 635 ms, p95 981 ms, accuracy 1.000.",
       "repo_dir": "typryx",
       "check": null
     },
@@ -3065,18 +2906,6 @@
       "status": "derived",
       "measured_on": "2026-11-25",
       "note": "Added 2026-11-25: Haiku 5.5 reasoning judge in the guide's table.",
-      "repo_dir": "typryx",
-      "check": null
-    },
-    {
-      "page": "services/typryx.html",
-      "claim": "16 or 17 of the 30 wrong answers",
-      "occurrences": 1,
-      "repo": "TAIPANBOX/typryx",
-      "command": "typryx README at origin/main 2305140, section 'Current OpenAI models, measured 2026-11-06': go run ./examples/calibration -n 60 -seed 1 against typryx serve with TYPRYX_BACKEND=openai-logprobs, TYPRYX_OPENAI_URL=https://api.openai.com/v1, TOP_LOGPROBS=5, MAX_COMPLETION_TOKENS=16, REASONING_EFFORT=none; not re-run here (paid API)",
-      "status": "derived",
-      "measured_on": "2026-11-06",
-      "note": "Added 2026-11-25: README, 'The luna models fail the way the models they replace fail'.",
       "repo_dir": "typryx",
       "check": null
     },
