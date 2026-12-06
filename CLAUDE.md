@@ -614,8 +614,9 @@ true.
    in that person's tab.** `team.html` carries three people, Yurii and Tania
    who build the stack and Anna who tests it, each in a tab of their own.
    `@decided 2026-12-06`: the page says plainly that the work is open source,
-   done in their own time and not for or on behalf of any employer, and it
-   names no employer. A video, an article, a recognition, a certificate or a
+   done in their own time outside their day jobs, and it names no employer
+   (an explicit "not done for any employer" tag was tried and taken off the
+   same day). A video, an article, a recognition, a certificate or a
    side project appears only in the tab of the person it belongs to; there is
    no shared section for any of them. Side work (onceroot, onceroot-omarchy,
    Sphere and the OpenWrt work stream) lives in Yurii's tab, never in `STACK`,
