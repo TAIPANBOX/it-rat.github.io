@@ -28,17 +28,46 @@ The Omarchy bar plugin for onceroot. Submitted to the Omarchy marketplace, in re
 
 Twelve agents around one on-device memory. A personal app, with a page of its own.
 
-### netryx
+- runs on OpenWrt 25.12
 
-A home network console on the router itself: devices, apps, rules, quarantine and alerts.
+- signed apk feeds
 
-### hermes-openwrt
+- no cloud, no telemetry
 
-Hermes Agent as a native OpenWrt package: apk, procd and UCI, no Docker.
+- MIT
 
-### rollcall
+A home network console that runs on the router itself, not beside it: which device went where, what each app is, and what to do about it.
 
-The routers of one site watch each other and report an incident through whichever is still online.
+**apps**
+about 260 told apart, named from TLS and QUIC
+
+**rules**
+block an app, a category or a country, with daily time limits
+
+**new devices**
+held outside the house until you approve them
+
+Hermes Agent as a native OpenWrt service, not Docker and not a chroot. Ask it why the internet is slow and it pings, checks DNS and reads the router.
+
+**package**
+apk from a signed feed, procd, UCI and a LuCI page
+
+**changes**
+the risky ones only after you approve them in Telegram
+
+**reach**
+its own connections cannot reach SSH, LuCI or the house
+
+A router that dies cannot report its own death. The routers of one site watch each other, and the one still online tells you.
+
+**heartbeats**
+signed, with a signed roster and history on every router
+
+**incident**
+one message, from whichever router is still online
+
+**silence**
+peers are asked before a router is called down
 
 - [01 Five bugs we found in our own stack](https://www.youtube.com/watch?v=s2YL_g0qgZk)
 
