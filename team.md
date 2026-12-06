@@ -10,8 +10,6 @@ IT-RAT is open source, and we build it in our own time, outside our day jobs. Tw
 
 - personal open-source work
 
-- not done for or on behalf of any employer
-
 ## Who we are, and what we publish.
 
 ### Yurii Kostiuk
