@@ -43,6 +43,9 @@ SPACER = '<span class="spacer"></span>'
 # tb-opt since 2026-10-20: with Stack in every bar, a phone has room for the
 # action, Stack and Guides; Console is the one that waits for a wider screen.
 CONSOLE = '<a class="tb-link tb-opt" href="{root}console.html">Console</a>'
+# Added 2026-12-06 (@decided): the Team page sits beside Guides in every bar,
+# after the content links and before Console; it waits for a wider screen too.
+TEAM = '<a class="tb-link tb-opt" href="{root}team.html"{cur}>Team</a>'
 
 # path -> root prefix. console.html is deliberately absent from the console
 # link but still needs its bar ordered, so it carries a None root instead.
@@ -76,6 +79,8 @@ PAGES = {
     "install.html": "",
     "changes-2026-10.html": "",
     "changes-2026-11.html": "",
+    # Added 2026-12-06: who builds and tests the stack, and the side work.
+    "team.html": "",
     "console.html": None,
     "404.html": "/",
     "services/costcrew.html": "../",
@@ -136,7 +141,8 @@ for path, root in PAGES.items():
     jump = [i for i in items if 'kbd-hint' in i]
     cta = [i for i in items if 'tb-cta' in i]
     items = [i for i in items
-             if 'kbd-hint' not in i and 'tb-cta' not in i and 'console.html' not in i]
+             if 'kbd-hint' not in i and 'tb-cta' not in i and 'console.html' not in i
+             and 'team.html"' not in i]
 
     # 2026-10-20: every page carries the Stack tab, the list of every service
     # with its room and its guide (stack.html), placed before Guides. The guide
@@ -150,6 +156,7 @@ for path, root in PAGES.items():
     items = [i for i in items if 'stack.html"' not in i and "index.html#stack" not in i
              and not re.search(r">\s*Proof\s*</a>", i)]
     ordered = cta + [f'<a class="tb-link" href="{r}stack.html">Stack</a>'] + items
+    ordered.append(TEAM.format(root=r, cur=' aria-current="page"' if path == "team.html" else ""))
     if root is not None:
         ordered.append(CONSOLE.format(root=root))
     ordered += (jump or [JUMP])
@@ -162,5 +169,5 @@ for path, root in PAGES.items():
     print(f"{path:36} written")
     written += 1
 
-print(f"\n{written} file(s) updated. Order: cta, content links, Console, jump. "
+print(f"\n{written} file(s) updated. Order: cta, content links, Team, Console, jump. "
       "console.html has no link to itself.")

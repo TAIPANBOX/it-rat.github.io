@@ -35,15 +35,3 @@ The control room on a seeded fleet, in your browser.
 ## Validated on real infrastructure. Then torn down.
 
 Before this site existed, the stack ran on disposable boxes across Hetzner, AWS and GCP with a real Anthropic key. Then the same stack came up again as a five-node Kubernetes cluster on each of those three clouds.
-
-## Two of us, plus the agents.
-
-This stack is written by two people who spend their working lives in exactly the two rooms it lives in: cloud security and cloud money.
-
-### Yurii Kostiuk
-
-IAM solutions architect and cloud security consultant: Zero Trust, identity, DevSecOps and platform resilience across AWS and GCP. The stack's view that an agent deserves a badge, a budget and a boundary comes straight from this desk.
-
-### Tania Fedirko
-
-Cloud financial governance, cost optimization and multi-cloud strategy. Tania aligns engineering, finance and business, and applies FinOps practice to LLM APIs and token-based usage: the reason this stack meters money before it meters anything else.

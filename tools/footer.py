@@ -78,6 +78,7 @@ PAGES = {
     "services/verdryx.html": ("../", "Apache-2.0"),
     "services/wardryx.html": ("../", "Apache-2.0"),
     "services/typryx.html": ("../", "Apache-2.0"),
+    "team.html": ("", ""),
 }
 
 
@@ -141,6 +142,24 @@ def side():
     return out
 
 
+def team():
+    """The footer's last shelf, from the TEAM registry in site.js: the people
+    and the side work, every chip landing on team.html. It replaced the
+    'side project' shelf on 2026-12-06; Sphere is reached through the Team
+    page now."""
+    js = (ROOT / "assets/site.js").read_text(encoding="utf-8")
+    shelf = re.search(r'const TEAM_SHELF = \{label:"([^"]+)", color:"([^"]+)"\};', js)
+    block = re.search(r"const TEAM = \[(.*?)\n\];", js, re.S)
+    if not shelf or not block:
+        sys.exit("site.js: could not find the TEAM_SHELF and TEAM registries")
+    out = [dict(zip(("id", "name", "color", "href"), m.groups()))
+           for m in re.finditer(r'id:"([^"]+)".*?name:"([^"]+)".*?color:"([^"]+)".*?href:"([^"]+)"',
+                                block.group(1))]
+    if not out:
+        sys.exit("site.js: TEAM parsed empty, refusing to write a footer with a silent gap")
+    return shelf.group(1), shelf.group(2), out
+
+
 def chips(root, here, cat):
     out = []
     for s in stack():
@@ -190,26 +209,17 @@ def groups(root, here):
             f'<i style="background:{c["color"]}"></i>{c["label"]}</div>\n'
             f'            <div class="foot-chips">{chip_html}</div>\n'
             '          </div>\n')
-    # The side project's shelf takes its dot from the SIDE registry rather than
-    # from CATEGORIES, because it is not a category and has no colour of its
-    # own. Every other shelf carries one, and this one did not, which read as a
-    # heading of a different kind rather than as the same heading without a
-    # colour to give it. @decided 2026-08-29: the dot.
-    #
-    # One entry, so one colour. A second side project in a different colour
-    # would make this the first one's, which is why it is asserted rather than
-    # assumed: two colours under one heading is a decision for whoever adds the
-    # second, not something this line should quietly pick.
-    sides = side()
-    colours = {s["color"] for s in sides}
-    if len(colours) != 1:
-        sys.exit(f"site.js: SIDE holds {len(colours)} colours {sorted(colours)}, so the "
-                 "'side project' heading has no single dot to wear. Decide what that "
-                 "shelf's colour is before this can write it.")
+    # The last shelf is the team: the people and the side work, from TEAM in
+    # site.js. Until 2026-12-06 it was the 'side project' shelf holding Sphere
+    # alone; Sphere now sits on the Team page with the rest of the side work.
+    label, colour, people = team()
+    chip_html = "".join(
+        f'<a class="foot-chip" href="{root}{t["href"]}"><i style="background:{t["color"]}"></i>{t["name"]}</a>'
+        for t in people)
     shelves.append(
         f'          <div class="foot-group"><div class="l">'
-        f'<i style="background:{colours.pop()}"></i>side project</div>\n'
-        f'            <div class="foot-chips">{side_chips(root, here)}</div>\n'
+        f'<i style="background:{colour}"></i>{label}</div>\n'
+        f'            <div class="foot-chips">{chip_html}</div>\n'
         '          </div>\n')
     return ('<div class="foot-groups">\n'
             '        <div class="foot-row">\n'
