@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team: who builds and tests the stack · IT-RAT</title>
+<meta name="description" content="Open source, built in our own time: Yurii Kostiuk and Tania Fedirko build the stack, Anna Kostiuk tests it. Who we are and what we publish.">
+<link rel="canonical" href="https://it-rat.com/team.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IT-RAT">
+<meta property="og:url" content="https://it-rat.com/team.html">
+<meta property="og:title" content="Team: who builds and tests the stack · IT-RAT">
+<meta property="og:description" content="An open-source project built in our own time, outside our day jobs: two people build the stack and a third tests it. Who we are and what we publish.">
+<meta property="og:image" content="https://it-rat.com/assets/og/index.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Team: who builds and tests the stack · IT-RAT">
+<meta name="twitter:description" content="An open-source project built in our own time, outside our day jobs: two people build the stack and a third tests it. Who we are and what we publish.">
+<meta name="twitter:image" content="https://it-rat.com/assets/og/index.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="alternate" type="text/markdown" href="https://it-rat.com/team.md">
+<link rel="stylesheet" href="assets/site.css?v=e22">
+<style>
+  :root{--accent:#93A8C4}
+  .svc-hero{padding:clamp(52px,8vw,100px) 0 40px;min-height:min(78vh,640px);display:flex;align-items:center}
+  .svc-hero .wrap{width:100%}
+  .svc-hero h1{margin-top:14px;max-width:14ch}
+  .svc-hero .lede{margin-top:20px;max-width:56ch}
+  .hero-grid{max-width:620px}
+  .hero-side{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;margin-top:34px;border-top:1px solid var(--line);
+    background:color-mix(in srgb,var(--bg) 60%,transparent);backdrop-filter:blur(4px)}
+  .hero-side .row{display:flex;flex-direction:column;gap:6px;padding:14px 26px 4px 0;font-size:13.5px}
+  .hero-side .row .k{color:var(--faint);font-family:var(--font-m);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
+  .hero-side .row .v{color:var(--fg)}
+  .hero-side .row .v i{display:inline-block;width:7px;height:7px;border-radius:2px;margin:0 6px 1px 0;background:var(--c)}
+  .own{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+  .own li{font-family:var(--font-m);font-size:11px;letter-spacing:.04em;color:var(--dim);border:1px solid var(--line-2);border-radius:999px;padding:4px 10px;background:color-mix(in srgb,var(--bg) 70%,transparent)}
+  .own li:first-child{color:var(--mint);border-color:color-mix(in srgb,var(--mint) 45%,transparent)}
+  .cta-row{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+  @media(max-width:700px){.hero-side{grid-template-columns:repeat(2,auto)}}
+  .svg-l{font-family:var(--font-m);font-size:12px;fill:var(--dim);letter-spacing:.06em}
+  .svg-n{font-family:var(--font-d);font-size:15px;font-weight:600}
+
+  /* the person switcher */
+  .tswitch{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
+  .js-tabs .tswitch{position:sticky;top:56px;z-index:20;padding:10px 0;
+    background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px)}
+  .tswitch a{--accent:var(--c);display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:var(--rad-s);
+    border:1px solid var(--line);background:var(--panel);text-decoration:none;color:var(--fg);
+    transition:border-color .18s,background .18s,transform .18s}
+  .tswitch a:hover{border-color:var(--line-2);background:color-mix(in srgb,var(--accent) 7%,var(--panel))}
+  .tswitch a[aria-selected="true"]{border-color:color-mix(in srgb,var(--accent) 60%,var(--line-2));
+    background:color-mix(in srgb,var(--accent) 10%,var(--panel));box-shadow:inset 0 -2px 0 var(--accent)}
+  .tswitch .av{flex:0 0 auto;width:44px;height:44px;border-radius:50%;overflow:hidden;border:1px solid var(--line-2)}
+  .tswitch .av img{width:100%;height:100%;object-fit:cover}
+  .tswitch .nm{font-family:var(--font-d);font-weight:600;font-size:16px;line-height:1.2}
+  .tswitch .rl{font-family:var(--font-m);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-top:3px}
+  @media(max-width:700px){
+    .tswitch{gap:6px}.tswitch a{flex-direction:column;text-align:center;gap:6px;padding:10px 6px}
+    .tswitch .nm{font-size:13.5px}.tswitch .rl{display:none}
+  }
+
+  /* a person's panel */
+  .tpanel{scroll-margin-top:140px}
+  .js-tabs .tpanel.enter{animation:pin .32s cubic-bezier(.2,.7,.2,1)}
+  @keyframes pin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .tpanel+.tpanel{margin-top:54px}
+  .js-tabs .tpanel+.tpanel{margin-top:0}
+  /* all three photos are circles on this page */
+  .tpanel .person .ph{width:132px;height:132px;border-radius:50%}
+  @media(max-width:900px){.tpanel .person .ph{width:96px;height:96px}}
+  @media(max-width:560px){.tpanel .person{flex-direction:column}}
+  .ph.mono,.av.mono{display:grid;place-items:center;background:linear-gradient(135deg,#0f172a 30%,color-mix(in srgb,#2DD4BF 22%,#0f172a));
+    border:1px solid color-mix(in srgb,#2DD4BF 50%,transparent)}
+  .ph.mono span,.av.mono span{font-family:var(--font-d);font-weight:600;color:#2DD4BF;letter-spacing:.02em}
+  .ph.mono span{font-size:44px}.av.mono span{font-size:16px}
+  @media(max-width:900px){.ph.mono span{font-size:34px}}
+  .blk{margin-top:30px}
+  .blk-h{display:flex;align-items:baseline;gap:14px;margin-bottom:14px}
+  .blk-h .kicker{font-size:11px}
+  .blk-h .note{color:var(--faint);font-size:13px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips a{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;
+    font-family:var(--font-m);font-size:12px;color:var(--dim);text-decoration:none;background:var(--panel);transition:border-color .18s,color .18s}
+  .chips a:hover{border-color:var(--line-2);color:var(--fg)}
+  .chips a i{width:8px;height:8px;border-radius:3px;background:var(--c)}
+
+  /* side-work cards */
+  .swcard{--accent:var(--c);display:flex;flex-direction:column;gap:10px;padding:20px 22px}
+  .swcard .top{display:flex;align-items:center;gap:10px}
+  .swcard .top i{width:9px;height:9px;border-radius:3px;background:var(--c);box-shadow:0 0 12px var(--c)}
+  .swcard h3{font-size:18px;font-family:var(--font-m);font-weight:600;letter-spacing:-.01em}
+  .swcard .st{margin-left:auto;font-family:var(--font-m);font-size:10.5px;color:var(--dim);border:1px solid var(--line-2);border-radius:999px;padding:3px 9px;white-space:nowrap}
+  .swcard .st.released{border-color:color-mix(in srgb,var(--mint) 55%,transparent);color:var(--mint)}
+  .swcard .st.review{border-color:color-mix(in srgb,var(--amber) 55%,transparent);color:var(--amber)}
+  .swcard p{color:var(--dim);font-size:14px;line-height:1.6;flex:1}
+  .swcard .grp{font-family:var(--font-m);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  .swcard .lnk{display:flex;gap:16px;flex-wrap:wrap}
+  .swcard .lnk a{font-family:var(--font-m);font-size:12px;color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+  .swcard .lnk a:hover{text-decoration:underline}
+  .swcard .lnk svg{width:14px;height:14px}
+  a.swcard{text-decoration:none;color:inherit}
+
+  /* playlists */
+  .plist{display:grid;grid-template-columns:1.45fr 1fr;gap:14px;align-items:start}
+  .plist>*{min-width:0}
+  .pwrap{position:relative;align-self:stretch}
+  .pwrap .pitems{position:absolute;inset:0;max-height:none}
+  @media(max-width:900px){.plist{grid-template-columns:1fr}.pwrap .pitems{position:static;max-height:320px}}
+  .pstage{position:relative;aspect-ratio:16/9;border-radius:var(--rad);overflow:hidden;border:1px solid var(--line-2);
+    background:
+      radial-gradient(120% 90% at 85% 10%,color-mix(in srgb,var(--accent) 30%,transparent),transparent 60%),
+      radial-gradient(80% 70% at 0% 100%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 60%),
+      linear-gradient(var(--panel-2),var(--ink))}
+  .pstage::before{content:"";position:absolute;inset:0;opacity:.35;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:32px 32px;mask-image:linear-gradient(180deg,#000 30%,transparent)}
+  .pstage .pt{position:absolute;left:26px;right:26px;bottom:24px}
+  .pstage .pt-k{font-family:var(--font-m);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  .pstage .pt-t{margin-top:10px;font-family:var(--font-d);font-weight:600;font-size:clamp(18px,2.2vw,26px);line-height:1.22;max-width:30ch;letter-spacing:-.015em}
+  .pstage a.pplay{position:absolute;inset:0;display:block}
+  .pstage a.pplay::after{content:"";position:absolute;top:26px;right:26px;width:58px;height:58px;border-radius:50%;
+    background:color-mix(in srgb,var(--accent) 88%,#fff) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='%230A0E13'/%3E%3C/svg%3E") center/26px no-repeat;
+    box-shadow:0 10px 30px -8px color-mix(in srgb,var(--accent) 70%,transparent);transition:transform .18s}
+  .pstage a.pplay:hover::after{transform:scale(1.08)}
+  .pstage .yt{position:absolute;left:26px;top:28px;font-family:var(--font-m);font-size:11px;color:var(--faint);display:flex;gap:7px;align-items:center}
+  .pstage .yt b{color:#FF4E45;font-weight:600}
+  .pstage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3}
+  .pstage.playing .pt,.pstage.playing .yt,.pstage.playing a.pplay{display:none}
+  .pitems{list-style:none;margin:0;padding:6px;border:1px solid var(--line);border-radius:var(--rad);background:var(--panel);
+    max-height:min(420px,60vh);overflow:auto;scrollbar-width:thin}
+  .pitem a{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--dim);font-size:13.5px;line-height:1.45}
+  .pitem a:hover{background:var(--panel-2);color:var(--fg)}
+  .pitem[aria-current="true"] a{background:color-mix(in srgb,var(--accent) 12%,var(--panel-2));color:var(--fg)}
+  .pitem .no{flex:0 0 auto;font-family:var(--font-m);font-size:11px;color:var(--accent);min-width:26px;padding-top:1px}
+  .plist-foot{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+
+  /* link-out cards: channels, series on LinkedIn */
+  .outs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:14px}
+  .out{display:flex;gap:14px;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:var(--rad-s);background:var(--panel);
+    text-decoration:none;color:var(--fg);transition:border-color .18s,transform .18s}
+  .out:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--line-2));transform:translateY(-2px)}
+  .out .gl{flex:0 0 auto;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-family:var(--font-m);font-weight:700;font-size:13px}
+  .out .gl.yt{background:#FF4E45;color:#fff}.out .gl.li{background:#0A66C2;color:#fff}
+  .out .k{font-family:var(--font-m);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+  .out .t{font-size:14.5px;margin-top:3px}
+  .out .go{margin-left:auto;color:var(--faint)}
+
+
+  /* one rhythm: the same gap between every block of a panel, a smaller one inside */
+  .blk{margin-top:clamp(48px,5.5vw,72px)}
+  .blk-h{margin-bottom:18px;flex-wrap:wrap;row-gap:4px}
+  .tpanel .bento{gap:14px}
+  .blk-t{font-family:var(--font-d);font-weight:600;font-size:clamp(20px,2.2vw,26px);letter-spacing:-.015em;margin:-6px 0 18px;max-width:34ch}
+
+  /* badges: drawn, never a vendor's artwork */
+  .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px}
+  .badge{--c:var(--accent);position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;
+    padding:22px 14px 18px;border:1px solid var(--line);border-radius:var(--rad);background:
+    radial-gradient(90% 70% at 50% 0%,color-mix(in srgb,var(--c) 12%,transparent),transparent 70%),var(--panel);
+    overflow:hidden;transition:transform .22s,border-color .22s}
+  .badge:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 55%,var(--line-2))}
+  .badge::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.07) 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s}
+  .badge:hover::after{transform:translateX(120%)}
+  .badge svg{width:82px;height:92px;color:var(--c);filter:drop-shadow(0 10px 18px color-mix(in srgb,var(--c) 30%,transparent))}
+  .badge .bt{font-family:var(--font-m);font-weight:700;font-size:15px;letter-spacing:.04em;fill:currentColor}
+  .badge .bs{font-family:var(--font-m);font-size:9.5px;letter-spacing:.14em;fill:#E9EFF6;fill-opacity:.7}
+  .badge .bn{font-size:13.5px;line-height:1.38;color:var(--fg)}
+  .badge .by{font-family:var(--font-m);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  .more{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;text-align:center;padding:22px 16px;
+    border:1px dashed var(--line-2);border-radius:var(--rad);color:var(--dim);text-decoration:none;font-size:13.5px;transition:border-color .2s,color .2s}
+  .more:hover{border-color:var(--accent);color:var(--fg)}
+  .more b{font-family:var(--font-m);font-size:12px;color:var(--accent);font-weight:500}
+
+  /* recognition */
+  .rec{--c:var(--accent);display:flex;gap:20px;align-items:center;padding:22px 24px}
+  .rec .art{flex:0 0 auto;width:112px;height:112px;display:grid;place-items:center}
+  .rec .art svg,.rec .art img{width:112px;height:112px}
+  .rec .art img{border-radius:22px;box-shadow:0 14px 30px -12px rgba(0,0,0,.6)}
+  .rec .k{font-family:var(--font-m);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+  .rec h3{font-size:19px;margin-top:6px;line-height:1.3}
+  .rec p{color:var(--dim);font-size:14px;line-height:1.6;margin-top:8px}
+  .rec a.go{display:inline-block;margin-top:10px;font-family:var(--font-m);font-size:12px;color:var(--c);text-decoration:none}
+  .rec a.go:hover{text-decoration:underline}
+  .rec ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .rec li{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--fg)}
+  .rec li span{font-family:var(--font-m);font-size:11px;color:var(--faint)}
+  @media(max-width:560px){.rec{flex-direction:column;align-items:flex-start}}
+  .wreath .lf{transform-origin:56px 60px;animation:leaf 4.8s ease-in-out infinite}
+  @keyframes leaf{0%,100%{opacity:.55}50%{opacity:1}}
+
+  /* Anna's learning path */
+  .lpath{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .lpath::before{content:"";position:absolute;left:8%;right:8%;top:76px;height:2px;
+    background:linear-gradient(90deg,var(--teal),color-mix(in srgb,var(--teal) 25%,transparent));opacity:.35}
+  .lpath .run{position:absolute;top:72px;left:8%;width:10px;height:10px;border-radius:50%;background:var(--teal);
+    box-shadow:0 0 14px var(--teal);animation:run 7s cubic-bezier(.5,0,.5,1) infinite}
+  @keyframes run{0%{left:8%;opacity:0}8%{opacity:1}92%{opacity:1}100%{left:92%;opacity:0}}
+  .lcard{--c:var(--teal);position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:20px 16px 18px;
+    border:1px solid var(--line);border-radius:var(--rad);background:var(--panel);z-index:1}
+  .lcard svg.lb{width:104px;height:104px;color:var(--c);filter:drop-shadow(0 10px 22px color-mix(in srgb,var(--c) 30%,transparent))}
+  .lcard .lb .ring{transform-origin:52px 52px;animation:spin 6s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .lcard .lt{font-family:var(--font-m);font-weight:700;font-size:13px;letter-spacing:.06em;fill:currentColor}
+  .lcard h3{font-size:15.5px;line-height:1.35}
+  .lcard .by{font-family:var(--font-m);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  .lcard .stt{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-m);font-size:11px;padding:4px 10px;border-radius:999px;
+    border:1px solid color-mix(in srgb,var(--c) 50%,transparent);color:var(--c)}
+  .lcard .stt i{width:7px;height:7px;border-radius:50%;background:var(--c);animation:blink 1.6s ease-in-out infinite}
+  .lcard .stt.done i{animation:none}
+  @keyframes blink{50%{opacity:.25}}
+  .lcard .mods{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:2px}
+  .lcard .mods span{font-family:var(--font-m);font-size:10.5px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 8px}
+  .lcard a.go{margin-top:auto;font-family:var(--font-m);font-size:11.5px;color:var(--c);text-decoration:none}
+  .lcard a.go:hover{text-decoration:underline}
+  @media(max-width:1000px){.lpath{grid-template-columns:repeat(2,1fr)}.lpath::before,.lpath .run{display:none}}
+  @media(max-width:560px){.lpath{grid-template-columns:1fr}}
+  @media(prefers-reduced-motion:reduce){.lpath .run,.lcard .lb .ring,.lcard .stt i,.wreath .lf{animation:none}}
+
+  /* openwrt */
+  .ow svg{width:100%;height:auto;display:block}
+  .ow .strip{border:1px solid var(--line);border-radius:var(--rad);background:color-mix(in srgb,var(--panel) 80%,transparent);padding:10px 8px 4px;margin-bottom:14px}
+</style>
+<!-- seo:auto -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"AboutPage","url":"https://it-rat.com/team.html","name":"Team: who builds and tests the stack","description":"Open source, built in our own time: Yurii Kostiuk and Tania Fedirko build the stack, Anna Kostiuk tests it. Who we are and what we publish.","inLanguage":"en","isPartOf":{"@id":"https://it-rat.com/#website"},"about":{"@id":"https://it-rat.com/#org"},"mentions":[{"@type":"Person","name":"Yurii Kostiuk","jobTitle":"AI Agent Governance & Security Architect","sameAs":"https://www.linkedin.com/in/yurii-kostiuk-778900ab/","url":"https://it-rat.com/team.html#yurii"},{"@type":"Person","name":"Tania Fedirko","jobTitle":"FinOps Expert","sameAs":"https://www.linkedin.com/in/tania-fedirko-9bb1a5136/","url":"https://it-rat.com/team.html#tania"},{"@type":"Person","name":"Anna Kostiuk","jobTitle":"AI Agent Evaluator","sameAs":"https://www.linkedin.com/in/anna-kostiuk-a4892020a/","url":"https://it-rat.com/team.html#anna"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"IT-RAT","item":"https://it-rat.com/"},{"@type":"ListItem","position":2,"name":"Team","item":"https://it-rat.com/team.html"}]}]}</script>
+<!-- /seo:auto -->
+</head>
+<body data-root="">
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="glyph" viewBox="0 0 24 24" fill="none"><path d="M13.5 2 5 13.2h5.1L9.4 22l9-11.8h-5.3L13.5 2Z" fill="#F4B23E"/></svg>IT<b>-</b>RAT</a>
+    <span class="crumb">it-rat<span class="sep">/</span><span class="here">team</span></span>
+    <span class="spacer"></span>
+    <a class="tb-link tb-cta" href="demo/">Live demo</a>
+    <a class="tb-link" href="stack.html">Stack</a>
+    <a class="tb-link" href="guides.html">Guides</a>
+    <a class="tb-link tb-opt" href="team.html" aria-current="page">Team</a>
+    <a class="tb-link tb-opt" href="console.html">Console</a>
+    <button class="kbd-hint" data-cmdk type="button"><span>jump</span><kbd>&#8984;K</kbd></button>
+  </div>
+</header>
+
+<section class="svc-hero" data-motif="trio">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker">the team</div>
+        <h1>Three of us, plus the agents.</h1>
+        <p class="lede">IT-RAT is open source, and we build it in our own time, outside our day jobs. Two of us write the stack, from the two sides it covers, security and money, and a third tests it. This page is who each of us is, what we publish, and what we build alongside.</p>
+        <ul class="own"><li>Apache-2.0</li><li>personal open-source work</li><li>not done for or on behalf of any employer</li></ul>
+        <div class="cta-row">
+          <a class="btn primary" href="#people">Who we are <span class="mono">&#8595;</span></a>
+          <a class="btn" href="#yurii-alongside">What we build alongside</a>
+        </div>
+      </div>
+      <div class="hero-side" aria-label="At a glance">
+        <div class="row"><span class="k">build</span><span class="v"><i style="--c:var(--mint)"></i>Yurii &#183; <i style="--c:var(--amber)"></i>Tania</span></div>
+        <div class="row"><span class="k">test</span><span class="v"><i style="--c:var(--teal)"></i>Anna</span></div>
+        <div class="row"><span class="k">alongside</span><span class="v">OpenWrt &#183; Omarchy &#183; Sphere</span></div>
+        <div class="row"><span class="k">watch</span><span class="v">YouTube &#183; LinkedIn</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="people" style="padding-top:clamp(36px,5vw,64px)">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">the people</div>
+      <h2>Who we are, and what we publish.</h2>
+    </div>
+
+    <nav class="tswitch">
+      <a href="#yurii" data-person="yurii" style="--c:var(--mint)"><span class="av"><img src="assets/img/team/yurii.jpg" alt=""></span><span><span class="nm">Yurii Kostiuk</span><span class="rl" style="display:block">security &#183; build</span></span></a>
+      <a href="#tania" data-person="tania" style="--c:var(--amber)"><span class="av"><img src="assets/img/team/tania.jpg" alt=""></span><span><span class="nm">Tania Fedirko</span><span class="rl" style="display:block">finops &#183; build</span></span></a>
+      <a href="#anna" data-person="anna" style="--c:var(--teal)"><span class="av"><img src="assets/img/team/anna.jpg" alt=""></span><span><span class="nm">Anna Kostiuk</span><span class="rl" style="display:block">evaluation &#183; test</span></span></a>
+    </nav>
+
+    <!-- ===== Yurii ===== -->
+    <section class="tpanel" id="yurii" style="--accent:var(--mint)">
+      <div class="bento">
+        <div class="card hover b-12 rv" style="--accent:var(--mint)">
+          <div class="person">
+            <span class="ph"><img src="assets/img/team/yurii.jpg" alt="Yurii Kostiuk" loading="lazy"></span>
+            <div>
+              <div class="role">author &#183; agent governance &amp; security</div>
+              <h3>Yurii Kostiuk</h3>
+              <div class="title">AI Agent Governance &amp; Security Architect &#183; Founder &amp; CEO, IT-RAT</div>
+              <p>Agent identity, Zero Trust, agent governance and FinOps for AI, after years in IAM and cloud security across AWS and GCP. The stack's view that an agent deserves a badge, a budget and a boundary comes straight from this desk.</p>
+              <div class="tags"><span class="tag">Agent governance</span><span class="tag">IAM</span><span class="tag">Zero Trust</span><span class="tag">Cloud Security</span><span class="tag">Cryptography</span><span class="tag">AWS / GCP</span><span class="tag">Kubernetes</span><span class="tag">Go</span></div>
+              <div class="certs">CISSP &#183; CCSP &#183; TOGAF 9 &#183; CKA / CKS &#183; AWS SA Professional &#183; Google Professional Cloud Architect</div>
+              <a class="li-link" href="https://www.linkedin.com/in/yurii-kostiuk-778900ab/" target="_blank" rel="noopener"><span class="in">in</span>Connect on LinkedIn</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="blk rv">
+        <div class="blk-h"><div class="kicker">in the stack</div></div>
+        <div class="chips">
+          <a href="stack.html" style="--c:#2DD4BF"><i></i>Guardrails ring</a>
+          <a href="stack.html" style="--c:#FF7AA2"><i></i>Proof ring</a>
+          <a href="stack.html" style="--c:#6C7BFF"><i></i>Ground ring</a>
+          <a href="genaryx.html" style="--c:#B48CFF"><i></i>Genaryx</a>
+        </div>
+      </div>
+      <div class="blk" id="yurii-alongside">
+        <div class="blk-h rv"><div class="kicker">alongside</div><span class="note">separate projects, outside the stack</span></div>
+        <div class="bento">
+          <div class="card hover b-4 swcard rv" style="--c:#22D3EE">
+            <div class="grp">omarchy</div>
+            <div class="top"><i></i><h3>onceroot</h3><span class="st released">released v0.2.0</span></div>
+            <p>Root for an AI agent, one approved command at a time. Built for Omarchy first.</p>
+            <div class="lnk"><a href="https://github.com/TAIPANBOX/onceroot" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>Repository</a></div>
+          </div>
+          <div class="card hover b-4 swcard rv d1" style="--c:#22D3EE">
+            <div class="grp">omarchy</div>
+            <div class="top"><i></i><h3>onceroot-omarchy</h3><span class="st review">in review</span></div>
+            <p>The Omarchy bar plugin for onceroot. Submitted to the Omarchy marketplace, in review.</p>
+            <div class="lnk"><a href="https://github.com/TAIPANBOX/onceroot-omarchy" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>Repository</a></div>
+          </div>
+          <div class="card hover b-4 swcard rv d2" style="--c:#A3E635">
+            <div class="grp">apps</div>
+            <div class="top"><i></i><h3>Sphere</h3><span class="st">side project</span></div>
+            <p>Twelve agents around one on-device memory. A personal app, with a page of its own.</p>
+            <div class="lnk"><a href="services/sphere.html">Open its page &#8594;</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="blk ow" id="openwrt">
+        <div class="blk-h rv"><div class="kicker" style="color:var(--iris)">openwrt work stream</div><span class="note">three open projects that run on OpenWrt itself, with no cloud between the router and its owner</span></div>
+        <div class="blk-t rv">The same habits, on a home router.</div>
+        <div class="strip rv">
+      <svg class="anim" viewBox="0 0 960 200" role="img" aria-label="Three routers on one site watch each other; one goes dark and its incident leaves through a router that is still online.">
+        <defs><path id="ow-ring" d="M180 100 L480 100 L780 100 L480 100 Z"/><path id="ow-out" d="M180 100 L480 100 L480 30 L860 30"/></defs>
+        <line x1="180" y1="100" x2="780" y2="100" stroke="#93A8C4" stroke-opacity=".25" stroke-width="1.4" stroke-dasharray="4 6"/>
+        <circle r="4" fill="#93A8C4"><animateMotion dur="4s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#ow-ring"/></animateMotion></circle>
+        <circle r="4.5" fill="#FF574B"><animateMotion dur="8s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.42;.75;1" calcMode="linear"><mpath href="#ow-out"/></animateMotion><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;.41;.43;.75;.77"/></circle>
+              <g>
+          <rect x="65" y="72" width="230" height="56" rx="12" fill="#10161F" stroke="#6C7BFF" stroke-width="1.6"><animate attributeName="stroke-opacity" dur="8s" repeatCount="indefinite" values="1;1;.2;.2;1" keyTimes="0;.35;.4;.8;.85"/></rect>
+          <text class="svg-n" x="180" y="98" text-anchor="middle" fill="#6C7BFF">netryx</text>
+          <text class="svg-l" x="180" y="116" text-anchor="middle">console on the router</text>
+          <rect x="365" y="72" width="230" height="56" rx="12" fill="#10161F" stroke="#B48CFF" stroke-width="1.6"/>
+          <text class="svg-n" x="480" y="98" text-anchor="middle" fill="#B48CFF">hermes-openwrt</text>
+          <text class="svg-l" x="480" y="116" text-anchor="middle">an agent, native</text>
+          <rect x="665" y="72" width="230" height="56" rx="12" fill="#10161F" stroke="#FF8A5B" stroke-width="1.6"/>
+          <text class="svg-n" x="780" y="98" text-anchor="middle" fill="#FF8A5B">rollcall</text>
+          <text class="svg-l" x="780" y="116" text-anchor="middle">they watch each other</text>
+          <circle cx="880" cy="30" r="10" fill="#0A0E13" stroke="#E9EFF6" stroke-opacity=".5"/>
+          <text class="svg-l" x="880" y="58" text-anchor="middle">owner</text>
+          <text class="svg-l" x="180" y="160" text-anchor="middle" fill="#FF574B" style="fill:#FF574B;fill-opacity:0"><animate attributeName="fill-opacity" dur="8s" repeatCount="indefinite" values="0;0;.8;.8;0" keyTimes="0;.38;.42;.78;.82"/>goes dark</text>
+        </g>
+</svg>
+    </div>
+        <div class="bento">
+          <div class="card hover b-4 swcard rv" style="--c:#6C7BFF">
+            <div class="top"><i></i><h3>netryx</h3><span class="st">side project</span></div>
+            <p>A home network console on the router itself: devices, apps, rules, quarantine and alerts.</p>
+            <div class="lnk"><a href="https://github.com/TAIPANBOX/netryx" target="_blank" rel="noopener">Repository &#8599;</a></div>
+          </div>
+          <div class="card hover b-4 swcard rv d1" style="--c:#B48CFF">
+            <div class="top"><i></i><h3>hermes-openwrt</h3><span class="st">side project</span></div>
+            <p>Hermes Agent as a native OpenWrt package: apk, procd and UCI, no Docker.</p>
+            <div class="lnk"><a href="https://github.com/TAIPANBOX/hermes-openwrt" target="_blank" rel="noopener">Repository &#8599;</a></div>
+          </div>
+          <div class="card hover b-4 swcard rv d2" style="--c:#FF8A5B">
+            <div class="top"><i></i><h3>rollcall</h3><span class="st">side project</span></div>
+            <p>The routers of one site watch each other and report an incident through whichever is still online.</p>
+            <div class="lnk"><a href="https://github.com/TAIPANBOX/rollcall" target="_blank" rel="noopener">Repository &#8599;</a></div>
+          </div>
+      </div>
+      <div class="blk rv" id="yurii-media">
+        <div class="blk-h"><div class="kicker">published</div><span class="note">Noesis: the stack explained, and AI agents on real routers</span></div>
+        <div class="plist">
+          <div class="pstage">
+            <span class="yt"><b>&#9654; YouTube</b> Noesis</span>
+            <a class="pplay" href="https://www.youtube.com/watch?v=s2YL_g0qgZk" target="_blank" rel="noopener"></a>
+            <div class="pt"><div class="pt-k">The stack</div><div class="pt-t">Five bugs we found in our own stack</div></div>
+          </div>
+          <div class="pwrap"><ol class="pitems">
+            <li class="pitem" data-yt="s2YL_g0qgZk" data-k="The stack" data-t="Five bugs we found in our own stack"><a href="https://www.youtube.com/watch?v=s2YL_g0qgZk"><span class="no">01</span> <span>Five bugs we found in our own stack</span></a></li>
+            <li class="pitem" data-yt="U7KH87xEyTg" data-k="The stack" data-t="Engram: the memory that remembers why"><a href="https://www.youtube.com/watch?v=U7KH87xEyTg"><span class="no">02</span> <span>Engram: the memory that remembers why</span></a></li>
+            <li class="pitem" data-yt="i5bZTEYwmYU" data-k="The stack" data-t="AI observability and governance are not rivals"><a href="https://www.youtube.com/watch?v=i5bZTEYwmYU"><span class="no">03</span> <span>AI observability and governance are not rivals</span></a></li>
+            <li class="pitem" data-yt="5kWiLQdjjDk" data-k="The stack" data-t="MCP security: your tools are now a fetch, not a build"><a href="https://www.youtube.com/watch?v=5kWiLQdjjDk"><span class="no">04</span> <span>MCP security: your tools are now a fetch, not a build</span></a></li>
+            <li class="pitem" data-yt="0Mt1yevXwc0" data-k="The stack" data-t="TokenFuse: the breaker between your agents and your invoice"><a href="https://www.youtube.com/watch?v=0Mt1yevXwc0"><span class="no">05</span> <span>TokenFuse: the breaker between your agents and your invoice</span></a></li>
+            <li class="pitem" data-yt="BL7uvppGMaY" data-k="The stack" data-t="FinOps for AI: managing spend that creates itself"><a href="https://www.youtube.com/watch?v=BL7uvppGMaY"><span class="no">06</span> <span>FinOps for AI: managing spend that creates itself</span></a></li>
+            <li class="pitem" data-yt="jhWQqdTIJjk" data-k="The stack" data-t="Idryx: one identity graph for the machines"><a href="https://www.youtube.com/watch?v=jhWQqdTIJjk"><span class="no">07</span> <span>Idryx: one identity graph for the machines</span></a></li>
+            <li class="pitem" data-yt="_Jw5wJxDEY4" data-k="The stack" data-t="How an AI agent proves who it is"><a href="https://www.youtube.com/watch?v=_Jw5wJxDEY4"><span class="no">08</span> <span>How an AI agent proves who it is</span></a></li>
+            <li class="pitem" data-yt="p6mPr1YhUqs" data-k="The stack" data-t="Wardryx: allow, deny, or hold for a human"><a href="https://www.youtube.com/watch?v=p6mPr1YhUqs"><span class="no">09</span> <span>Wardryx: allow, deny, or hold for a human</span></a></li>
+            <li class="pitem" data-yt="Ny-xOuejK1s" data-k="The stack" data-t="AI agent security: an old discipline, a new blast radius"><a href="https://www.youtube.com/watch?v=Ny-xOuejK1s"><span class="no">10</span> <span>AI agent security: an old discipline, a new blast radius</span></a></li>
+            <li class="pitem" data-yt="oaIEeDXAnjk" data-k="AI agents on routers" data-t="GL.iNet Flint 2: Does an AI Agent Wear Out Its eMMC? Measured on OpenWrt 25.12"><a href="https://www.youtube.com/watch?v=oaIEeDXAnjk"><span class="no">11</span> <span>GL.iNet Flint 2: Does an AI Agent Wear Out Its eMMC? Measured on OpenWrt 25.12</span></a></li>
+            <li class="pitem" data-yt="-KrXKK9HiuI" data-k="AI agents on routers" data-t="GL.iNet Flint 2: Does an AI Agent Slow Down Your Internet? Measured"><a href="https://www.youtube.com/watch?v=-KrXKK9HiuI"><span class="no">12</span> <span>GL.iNet Flint 2: Does an AI Agent Slow Down Your Internet? Measured</span></a></li>
+            <li class="pitem" data-yt="RHyJ8nUWpeM" data-k="AI agents on routers" data-t="GL.iNet Flint 2: My AI Agent Asks in Telegram Before It Opens a Port"><a href="https://www.youtube.com/watch?v=RHyJ8nUWpeM"><span class="no">13</span> <span>GL.iNet Flint 2: My AI Agent Asks in Telegram Before It Opens a Port</span></a></li>
+            <li class="pitem" data-yt="rV8d7sUITl0" data-k="AI agents on routers" data-t="GL.iNet Flint 2: Prompt Injection in a Device Name vs the AI Agent on My Router"><a href="https://www.youtube.com/watch?v=rV8d7sUITl0"><span class="no">14</span> <span>GL.iNet Flint 2: Prompt Injection in a Device Name vs the AI Agent on My Router</span></a></li>
+            <li class="pitem" data-yt="6mShBJLM0-c" data-k="AI agents on routers" data-t="GL.iNet Flint 2 vs Beryl AX vs Marble: Which Router Can Run an AI Agent?"><a href="https://www.youtube.com/watch?v=6mShBJLM0-c"><span class="no">15</span> <span>GL.iNet Flint 2 vs Beryl AX vs Marble: Which Router Can Run an AI Agent?</span></a></li>
+            <li class="pitem" data-yt="mr-g11Nax9Y" data-k="AI agents on routers" data-t="GL.iNet Flint 2 and Beryl AX Already Use Post-Quantum SSH on OpenWrt 25.12"><a href="https://www.youtube.com/watch?v=mr-g11Nax9Y"><span class="no">16</span> <span>GL.iNet Flint 2 and Beryl AX Already Use Post-Quantum SSH on OpenWrt 25.12</span></a></li>
+            <li class="pitem" data-yt="bKxLvXtZTLI" data-k="AI agents on routers" data-t="Fibre Dies, 5G Takes Over in 22 Seconds: An AI Agent&#x27;s Recursive Failover on Real RouterOS"><a href="https://www.youtube.com/watch?v=bKxLvXtZTLI"><span class="no">17</span> <span>Fibre Dies, 5G Takes Over in 22 Seconds: An AI Agent&#x27;s Recursive Failover on Real RouterOS</span></a></li>
+            <li class="pitem" data-yt="EhTVxkQVfjo" data-k="AI agents on routers" data-t="I Gave an AI Agent SSH to a MikroTik Estate: 8 VLANs, Real RouterOS, One Real Mistake"><a href="https://www.youtube.com/watch?v=EhTVxkQVfjo"><span class="no">18</span> <span>I Gave an AI Agent SSH to a MikroTik Estate: 8 VLANs, Real RouterOS, One Real Mistake</span></a></li>
+            <li class="pitem" data-yt="z2Yw9rmofeE" data-k="AI agents on routers" data-t="An AI Agent Makes an OpenWrt Router Rebuild Itself: Reset, Reflash, Upgrade, 36 of 36"><a href="https://www.youtube.com/watch?v=z2Yw9rmofeE"><span class="no">19</span> <span>An AI Agent Makes an OpenWrt Router Rebuild Itself: Reset, Reflash, Upgrade, 36 of 36</span></a></li>
+            <li class="pitem" data-yt="OjXwSS2LFb4" data-k="AI agents on routers" data-t="I Gave an AI Agent SSH to an OpenWrt Estate: 9 Roles, VLANs, firewall4, 18 of 18 Checks"><a href="https://www.youtube.com/watch?v=OjXwSS2LFb4"><span class="no">20</span> <span>I Gave an AI Agent SSH to an OpenWrt Estate: 9 Roles, VLANs, firewall4, 18 of 18 Checks</span></a></li>
+          </ol></div>
+        </div>
+        <div class="outs">
+          <a class="out" href="https://www.youtube.com/@Noesis.AI.Review" target="_blank" rel="noopener"><span class="gl yt">&#9654;</span><span><span class="k">YouTube channel</span><span class="t" style="display:block">Noesis, every video</span></span><span class="go">&#8599;</span></a>
+          <a class="out" href="https://www.linkedin.com/in/yurii-kostiuk-778900ab/recent-activity/all/" target="_blank" rel="noopener"><span class="gl li">in</span><span><span class="k">LinkedIn</span><span class="t" style="display:block">Posts and articles</span></span><span class="go">&#8599;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Tania ===== -->
+    <section class="tpanel" id="tania" style="--accent:var(--amber)">
+      <div class="bento">
+        <div class="card hover b-12 rv" style="--accent:var(--amber)">
+          <div class="person">
+            <span class="ph"><img src="assets/img/team/tania.jpg" alt="Tania Fedirko" loading="lazy"></span>
+            <div>
+              <div class="role">author &#183; finops &amp; cost governance</div>
+              <h3>Tania Fedirko</h3>
+              <div class="title">FinOps Expert &#183; AWS Community Builder</div>
+              <p>Cloud financial governance, cost optimization and multi-cloud strategy. Tania aligns engineering, finance and business, and applies FinOps practice to LLM APIs and token-based usage: the reason this stack meters money before it meters anything else.</p>
+              <div class="tags"><span class="tag">FinOps</span><span class="tag">FinOps for AI</span><span class="tag">Cost governance</span><span class="tag">Multi-cloud</span><span class="tag">GreenOps</span></div>
+              <a class="li-link" href="https://www.linkedin.com/in/tania-fedirko-9bb1a5136/" target="_blank" rel="noopener"><span class="in">in</span>Connect on LinkedIn</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="blk rv">
+        <div class="blk-h"><div class="kicker">in the stack</div></div>
+        <div class="chips">
+          <a href="services/tokenfuse.html" style="--c:#F4B23E"><i></i>TokenFuse</a>
+          <a href="services/costcrew.html" style="--c:#7DD3A0"><i></i>CostCrew</a>
+          <a href="services/pocket.html" style="--c:#22D3EE"><i></i>TokenFuse Pocket</a>
+          <a href="finops-for-ai.html" style="--c:#F4B23E"><i></i>FinOps for AI, the guide</a>
+        </div>
+      </div>
+      <div class="blk" id="tania-recognition">
+        <div class="blk-h rv"><div class="kicker">recognition</div><span class="note">community, stage and print</span></div>
+        <div class="bento">
+          <div class="card hover b-6 rec rv">
+            <div class="art"><svg class="wreath" viewBox="0 0 112 112" aria-hidden="true"><ellipse class="lf" cx="22.0" cy="78.0" rx="5" ry="10" fill="#F4B23E" fill-opacity=".8" transform="rotate(-40 22.0 78.0)" style="animation-delay:0.00s"/><ellipse class="lf" cx="16.0" cy="62.0" rx="5" ry="10" fill="#F4B23E" fill-opacity=".8" transform="rotate(-15 16.0 62.0)" style="animation-delay:0.20s"/><ellipse class="lf" cx="17.0" cy="45.0" rx="5" ry="10" fill="#F4B23E" fill-opacity=".8" transform="rotate(10 17.0 45.0)" style="animation-delay:0.40s"/><ellipse class="lf" cx="24.0" cy="30.0" rx="5" ry="10" fill="#F4B23E" fill-opacity=".8" transform="rotate(30 24.0 30.0)" style="animation-delay:0.60s"/><ellipse class="lf" cx="35.0" cy="19.0" rx="5" ry="10" fill="#F4B23E" fill-opacity=".8" transform="rotate(55 35.0 19.0)" style="animation-delay:0.80s"/><ellipse class="lf" cx="90.0" cy="78.0" rx="5" ry="10" fill="#F4B23E" fill-opacity=".8" transform="rotate(40 90.0 78.0)" style="animation-delay:0.10s"/><ellipse class="lf" cx="96.0" cy="62.0" rx="5" ry="10" fill="#F4B23E" fill-opacity=".8" transform="rotate(15 96.0 62.0)" style="animation-delay:0.30s"/><ellipse class="lf" cx="95.0" cy="45.0" rx="5" ry="10" fill="#F4B23E" fill-opacity=".8" transform="rotate(-10 95.0 45.0)" style="animation-delay:0.50s"/><ellipse class="lf" cx="88.0" cy="30.0" rx="5" ry="10" fill="#F4B23E" fill-opacity=".8" transform="rotate(-30 88.0 30.0)" style="animation-delay:0.70s"/><ellipse class="lf" cx="77.0" cy="19.0" rx="5" ry="10" fill="#F4B23E" fill-opacity=".8" transform="rotate(-55 77.0 19.0)" style="animation-delay:0.90s"/><path d="M30 90 Q56 104 82 90" fill="none" stroke="#F4B23E" stroke-opacity=".6" stroke-width="2"/><text x="56" y="62" text-anchor="middle" style="font-family:var(--font-d);font-weight:700;font-size:30px;fill:#FDE68A">30</text><text x="56" y="77" text-anchor="middle" style="font-family:var(--font-m);font-size:7.5px;letter-spacing:.18em;fill:#E9EFF6;fill-opacity:.7">WOMEN</text></svg></div>
+            <div><div class="k">Best of LinkedIn &#183; Digital Transformation &amp; Tech</div>
+              <h3>One of 30 Women to Follow in Cloud Insights</h3>
+              <p>An International Women's Day special by FRENUS, naming professionals who shape the conversation on cloud, AI and digital transformation.</p>
+              <a class="go" href="https://www.linkedin.com/pulse/best-linkedin-digital-transformation-tech-30-women-follow-allgeyer-jqhxf/" target="_blank" rel="noopener">Read the list &#8599;</a></div>
+          </div>
+          <div class="card hover b-6 rec rv d1">
+            <div class="art"><img src="assets/img/team/aws-community-builders.png" alt="AWS Community Builders badge" loading="lazy" width="112" height="112"></div>
+            <div><div class="k">Amazon Web Services</div>
+              <h3>AWS Community Builder, second year in a row</h3>
+              <p>Videos and articles for the AWS community on FinOps for AI.</p>
+              <a class="go" href="#tania-media">Her videos &#8595;</a></div>
+          </div>
+          <div class="card hover b-6 rec rv">
+            <div class="art"><svg viewBox="0 0 112 112" aria-hidden="true" style="color:#F4B23E"><circle cx="56" cy="56" r="50" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-opacity=".3"/><circle cx="56" cy="56" r="34" fill="none" stroke="currentColor" stroke-opacity=".25"><animate attributeName="r" values="30;48" dur="2.6s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".45;0" dur="2.6s" repeatCount="indefinite"/></circle><rect x="45" y="26" width="22" height="38" rx="11" fill="#0A0E13" stroke="currentColor" stroke-width="2.4"/><path d="M51 36h10M51 43h10M51 50h10" stroke="currentColor" stroke-opacity=".6" stroke-width="1.6"/><path d="M38 54a18 18 0 0 0 36 0M56 72v12M46 86h20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+            <div><div class="k">on stage</div>
+              <h3>Talks on FinOps and FinOps for AI</h3>
+              <ul><li>The AI Shift London <span>2025</span></li><li>FinOps X Day Amsterdam <span>2025</span></li></ul></div>
+          </div>
+          <div class="card hover b-6 rec rv d1">
+            <div class="art"><svg viewBox="0 0 112 112" aria-hidden="true" style="color:#F4B23E"><rect x="30" y="18" width="52" height="70" rx="6" fill="#0A0E13" stroke="currentColor" stroke-opacity=".4" transform="rotate(-8 56 53)"/><rect x="30" y="20" width="52" height="70" rx="6" fill="#0A0E13" stroke="currentColor" stroke-width="2.2"/><path d="M40 34h32M40 42h32M40 50h22" stroke="currentColor" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/><path d="M40 64l8 8 16-18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="80" cy="84" r="13" fill="#F4B23E"/><text x="80" y="88.5" text-anchor="middle" style="font-family:var(--font-m);font-weight:700;font-size:12px;fill:#0A0E13">W</text></svg></div>
+            <div><div class="k">in print</div>
+              <h3>FinOps for AI: A Practical Guide</h3>
+              <p>Her guide, featured in FinOps Weekly.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="blk" id="tania-certs">
+        <div class="blk-h rv"><div class="kicker">certifications</div><span class="note">seven from the FinOps Foundation, Professional first</span></div>
+        <div class="badges">
+          <div class="badge rv" style="--c:#F4B23E"><svg viewBox="0 0 84 94" aria-hidden="true" style="color:#F4B23E"><path d="M42 3 79 24v46L42 91 5 70V24Z" fill="#0A0E13" stroke="currentColor" stroke-width="2.4"/><path d="M42 12 71 29v36L42 82 13 65V29Z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-opacity=".35"/><path d="M24 66h36" stroke="currentColor" stroke-opacity=".5" stroke-width="1.2"/><text class="bt" x="42" y="50" text-anchor="middle">PRO</text><text class="bs" x="42" y="62" text-anchor="middle">2026</text></svg><div class="bn">FinOps Certified Professional</div><div class="by">FinOps Foundation</div></div>
+          <div class="badge rv" style="--c:#FDE68A"><svg viewBox="0 0 84 94" aria-hidden="true" style="color:#FDE68A"><path d="M42 3 79 24v46L42 91 5 70V24Z" fill="#0A0E13" stroke="currentColor" stroke-width="2.4"/><path d="M42 12 71 29v36L42 82 13 65V29Z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-opacity=".35"/><path d="M24 66h36" stroke="currentColor" stroke-opacity=".5" stroke-width="1.2"/><text class="bt" x="42" y="50" text-anchor="middle">AI</text><text class="bs" x="42" y="62" text-anchor="middle">VALUE</text></svg><div class="bn">FinOps Certified: AI Value 2026</div><div class="by">FinOps Foundation</div></div>
+          <div class="badge rv" style="--c:#FF8A5B"><svg viewBox="0 0 84 94" aria-hidden="true" style="color:#FF8A5B"><path d="M42 3 79 24v46L42 91 5 70V24Z" fill="#0A0E13" stroke="currentColor" stroke-width="2.4"/><path d="M42 12 71 29v36L42 82 13 65V29Z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-opacity=".35"/><path d="M24 66h36" stroke="currentColor" stroke-opacity=".5" stroke-width="1.2"/><text class="bt" x="42" y="50" text-anchor="middle">TECH</text><text class="bs" x="42" y="62" text-anchor="middle">VALUE</text></svg><div class="bn">FinOps Certified: Technology Value 2026</div><div class="by">FinOps Foundation</div></div>
+          <div class="badge rv" style="--c:#2DD4BF"><svg viewBox="0 0 84 94" aria-hidden="true" style="color:#2DD4BF"><path d="M42 3 79 24v46L42 91 5 70V24Z" fill="#0A0E13" stroke="currentColor" stroke-width="2.4"/><path d="M42 12 71 29v36L42 82 13 65V29Z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-opacity=".35"/><path d="M24 66h36" stroke="currentColor" stroke-opacity=".5" stroke-width="1.2"/><text class="bt" x="42" y="50" text-anchor="middle">FOCUS</text><text class="bs" x="42" y="62" text-anchor="middle">ANALYST</text></svg><div class="bn">FinOps Certified FOCUS Analyst</div><div class="by">FinOps Foundation</div></div>
+          <div class="badge rv" style="--c:#6C7BFF"><svg viewBox="0 0 84 94" aria-hidden="true" style="color:#6C7BFF"><path d="M42 3 79 24v46L42 91 5 70V24Z" fill="#0A0E13" stroke="currentColor" stroke-width="2.4"/><path d="M42 12 71 29v36L42 82 13 65V29Z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-opacity=".35"/><path d="M24 66h36" stroke="currentColor" stroke-opacity=".5" stroke-width="1.2"/><text class="bt" x="42" y="50" text-anchor="middle">ENG</text><text class="bs" x="42" y="62" text-anchor="middle">FINOPS</text></svg><div class="bn">FinOps Certified Engineer</div><div class="by">FinOps Foundation</div></div>
+          <div class="badge rv" style="--c:#34D399"><svg viewBox="0 0 84 94" aria-hidden="true" style="color:#34D399"><path d="M42 3 79 24v46L42 91 5 70V24Z" fill="#0A0E13" stroke="currentColor" stroke-width="2.4"/><path d="M42 12 71 29v36L42 82 13 65V29Z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-opacity=".35"/><path d="M24 66h36" stroke="currentColor" stroke-opacity=".5" stroke-width="1.2"/><text class="bt" x="42" y="50" text-anchor="middle">PRAC</text><text class="bs" x="42" y="62" text-anchor="middle">FINOPS</text></svg><div class="bn">FinOps Certified Practitioner</div><div class="by">FinOps Foundation</div></div>
+          <div class="badge rv" style="--c:#22D3EE"><svg viewBox="0 0 84 94" aria-hidden="true" style="color:#22D3EE"><path d="M42 3 79 24v46L42 91 5 70V24Z" fill="#0A0E13" stroke="currentColor" stroke-width="2.4"/><path d="M42 12 71 29v36L42 82 13 65V29Z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-opacity=".35"/><path d="M24 66h36" stroke="currentColor" stroke-opacity=".5" stroke-width="1.2"/><text class="bt" x="42" y="50" text-anchor="middle">K8S</text><text class="bs" x="42" y="62" text-anchor="middle">CONTAINERS</text></svg><div class="bn">FinOps for Containers</div><div class="by">FinOps Foundation</div></div>
+          <div class="badge rv" style="--c:#B48CFF"><svg viewBox="0 0 84 94" aria-hidden="true" style="color:#B48CFF"><path d="M42 3 79 24v46L42 91 5 70V24Z" fill="#0A0E13" stroke="currentColor" stroke-width="2.4"/><path d="M42 12 71 29v36L42 82 13 65V29Z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-opacity=".35"/><path d="M24 66h36" stroke="currentColor" stroke-opacity=".5" stroke-width="1.2"/><text class="bt" x="42" y="50" text-anchor="middle">KC</text><text class="bs" x="42" y="62" text-anchor="middle">TECHNICAL</text></svg><div class="bn">Kubecost Technical Certification</div><div class="by">Kubecost</div></div>
+          <a class="more rv" href="https://www.credly.com/users/tania-fedirko" target="_blank" rel="noopener"><span>Every badge, verified</span><b>Credly &#8599;</b></a>
+        </div>
+      </div>
+      <div class="blk rv" id="tania-media">
+        <div class="blk-h"><div class="kicker">published</div><span class="note">FinOps for AI, one agent cost at a time</span></div>
+        <div class="plist">
+          <div class="pstage">
+            <span class="yt"><b>&#9654; YouTube</b> Tania Fedirko</span>
+            <a class="pplay" href="https://www.youtube.com/watch?v=KqArbRk-75Y" target="_blank" rel="noopener"></a>
+            <div class="pt"><div class="pt-k">FinOps for AI</div><div class="pt-t">The Model Change Nobody Approved</div></div>
+          </div>
+          <div class="pwrap"><ol class="pitems">
+            <li class="pitem" data-yt="KqArbRk-75Y" data-k="FinOps for AI" data-t="The Model Change Nobody Approved"><a href="https://www.youtube.com/watch?v=KqArbRk-75Y"><span class="no">01</span> <span>The Model Change Nobody Approved</span></a></li>
+            <li class="pitem" data-yt="1Uw17w6iKT0" data-k="FinOps for AI" data-t="Pod-Level Requests: $71 Reserved, $21 Allocated"><a href="https://www.youtube.com/watch?v=1Uw17w6iKT0"><span class="no">02</span> <span>Pod-Level Requests: $71 Reserved, $21 Allocated</span></a></li>
+            <li class="pitem" data-yt="KBliKr2kYsk" data-k="FinOps for AI" data-t="A Stolen Key Can Spend $4,800 an Hour Past Your Gateway"><a href="https://www.youtube.com/watch?v=KBliKr2kYsk"><span class="no">03</span> <span>A Stolen Key Can Spend $4,800 an Hour Past Your Gateway</span></a></li>
+            <li class="pitem" data-yt="uUImlMQEPYA" data-k="FinOps for AI" data-t="Total Right, Split Wrong: One New Column in a Report"><a href="https://www.youtube.com/watch?v=uUImlMQEPYA"><span class="no">04</span> <span>Total Right, Split Wrong: One New Column in a Report</span></a></li>
+            <li class="pitem" data-yt="A_mAAOwxWiw" data-k="FinOps for AI" data-t="FOCUS: One Standard, Three Versions, 41 of 43 Columns"><a href="https://www.youtube.com/watch?v=A_mAAOwxWiw"><span class="no">05</span> <span>FOCUS: One Standard, Three Versions, 41 of 43 Columns</span></a></li>
+            <li class="pitem" data-yt="xI2ENa22ibw" data-k="FinOps for AI" data-t="Model Fit: 75% of Requests, 39% of the Bill"><a href="https://www.youtube.com/watch?v=xI2ENa22ibw"><span class="no">06</span> <span>Model Fit: 75% of Requests, 39% of the Bill</span></a></li>
+            <li class="pitem" data-yt="nkaKZ__ZDaw" data-k="FinOps for AI" data-t="Vulnerabilities Up 4x: Patching Is Now a Budget Line"><a href="https://www.youtube.com/watch?v=nkaKZ__ZDaw"><span class="no">07</span> <span>Vulnerabilities Up 4x: Patching Is Now a Budget Line</span></a></li>
+            <li class="pitem" data-yt="oEAz_O1rhGw" data-k="FinOps for AI" data-t="Upgrade Debt: $0.10 Becomes $0.60 on 2 December"><a href="https://www.youtube.com/watch?v=oEAz_O1rhGw"><span class="no">08</span> <span>Upgrade Debt: $0.10 Becomes $0.60 on 2 December</span></a></li>
+            <li class="pitem" data-yt="zMx9DkIWhBA" data-k="FinOps for AI" data-t="The Budget Hit 100%. Five Vendors, Five Different Stops"><a href="https://www.youtube.com/watch?v=zMx9DkIWhBA"><span class="no">09</span> <span>The Budget Hit 100%. Five Vendors, Five Different Stops</span></a></li>
+            <li class="pitem" data-yt="hmX7ZwQwtLY" data-k="FinOps for AI" data-t="The Name on the Bill Nobody Verified"><a href="https://www.youtube.com/watch?v=hmX7ZwQwtLY"><span class="no">10</span> <span>The Name on the Bill Nobody Verified</span></a></li>
+            <li class="pitem" data-yt="U3l47nKg-uI" data-k="FinOps for AI" data-t="Big-T, Measured: What Class Is Your Agent?"><a href="https://www.youtube.com/watch?v=U3l47nKg-uI"><span class="no">11</span> <span>Big-T, Measured: What Class Is Your Agent?</span></a></li>
+            <li class="pitem" data-yt="4Dvyhv9gBVE" data-k="FinOps for AI" data-t="A cloud built for agents: where the money really goes"><a href="https://www.youtube.com/watch?v=4Dvyhv9gBVE"><span class="no">12</span> <span>A cloud built for agents: where the money really goes</span></a></li>
+            <li class="pitem" data-yt="4a0yyp9vVbM" data-k="AWS" data-t="AWS Gave FinOps an Agent. Who Signs What It Finds?"><a href="https://www.youtube.com/watch?v=4a0yyp9vVbM"><span class="no">13</span> <span>AWS Gave FinOps an Agent. Who Signs What It Finds?</span></a></li>
+            <li class="pitem" data-yt="myaUclTCbkA" data-k="AWS" data-t="Deleting a Secret Is Not Revoking It: AWS Keys, Bedrock API Keys and AI Agents"><a href="https://www.youtube.com/watch?v=myaUclTCbkA"><span class="no">14</span> <span>Deleting a Secret Is Not Revoking It: AWS Keys, Bedrock API Keys and AI Agents</span></a></li>
+            <li class="pitem" data-yt="UW0KtbrHNDg" data-k="AWS" data-t="Human Approval on AWS AgentCore: The Task Token Is the Only Control"><a href="https://www.youtube.com/watch?v=UW0KtbrHNDg"><span class="no">15</span> <span>Human Approval on AWS AgentCore: The Task Token Is the Only Control</span></a></li>
+            <li class="pitem" data-yt="JEW7XLBezto" data-k="AWS" data-t="AWS Bedrock Now Shows Which Model You Paid For. Not Which Agent."><a href="https://www.youtube.com/watch?v=JEW7XLBezto"><span class="no">16</span> <span>AWS Bedrock Now Shows Which Model You Paid For. Not Which Agent.</span></a></li>
+            <li class="pitem" data-yt="OXuCnFMABtM" data-k="FinOps for AI" data-t="Nine of Ten AI Agents Raised Their Own Spending Limit"><a href="https://www.youtube.com/watch?v=OXuCnFMABtM"><span class="no">17</span> <span>Nine of Ten AI Agents Raised Their Own Spending Limit</span></a></li>
+          </ol></div>
+        </div>
+        <div class="outs">
+          <a class="out" href="https://www.youtube.com/channel/UCkls_lURT_HWTzMRcdStaUQ" target="_blank" rel="noopener"><span class="gl yt">&#9654;</span><span><span class="k">YouTube channel</span><span class="t" style="display:block">Every video, newest first</span></span><span class="go">&#8599;</span></a>
+          <a class="out" href="https://www.linkedin.com/in/tania-fedirko-9bb1a5136/recent-activity/all/" target="_blank" rel="noopener"><span class="gl li">in</span><span><span class="k">LinkedIn series, with Anna</span><span class="t" style="display:block">Mom Got a Minute</span></span><span class="go">&#8599;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Anna ===== -->
+    <section class="tpanel" id="anna" style="--accent:var(--teal)">
+      <div class="bento">
+        <div class="card hover b-12 rv" style="--accent:var(--teal)">
+          <div class="person">
+            <span class="ph"><img src="assets/img/team/anna.jpg" alt="Anna Kostiuk" loading="lazy"></span>
+            <div>
+              <div class="role">evaluator &#183; testing AI agents</div>
+              <h3>Anna Kostiuk</h3>
+              <div class="title">AI Agent Evaluator &#183; open-source contributor</div>
+              <p>Anna tests the services in this stack: she runs the agents, checks what they do against what they were asked to do, and reports what she finds. She made the ten-part series Testing AI Agents and co-hosts Mom Got a Minute with Tania, short dialogues about AI and FinOps. Alongside, she is working through courses from Google and Anthropic.</p>
+              <div class="tags"><span class="tag">Agent evaluation</span><span class="tag">Testing</span><span class="tag">Prompt injection</span><span class="tag">Guardrail drills</span><span class="tag">Writing</span></div>
+              <a class="li-link" href="https://www.linkedin.com/in/anna-kostiuk-a4892020a/" target="_blank" rel="noopener"><span class="in">in</span>Connect on LinkedIn</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="blk rv">
+        <div class="blk-h"><div class="kicker">what she tests</div></div>
+        <div class="chips">
+          <a href="services/tokenfuse.html" style="--c:#F4B23E"><i></i>TokenFuse budgets</a>
+          <a href="services/scopyx.html" style="--c:#F0ABFC"><i></i>Scopyx web checkpoint</a>
+          <a href="services/verdryx.html" style="--c:#FF7AA2"><i></i>Verdryx model comparison</a>
+          <a href="services/mockryx.html" style="--c:#FF8A5B"><i></i>Mockryx fire drills</a>
+          <a href="services/trailryx.html" style="--c:#E4626F"><i></i>Trailryx record</a>
+        </div>
+      </div>
+      <div class="blk" id="anna-learning">
+        <div class="blk-h rv"><div class="kicker">learning</div><span class="note">one earned, three under way</span></div>
+        <div class="lpath"><span class="run" aria-hidden="true"></span>
+          <div class="lcard rv" style="--c:#FF9900"><svg class="lb" viewBox="0 0 104 104" aria-hidden="true" style="color:#FF9900"><circle cx="52" cy="52" r="46" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="52" cy="52" r="36" fill="#0A0E13" stroke="currentColor" stroke-opacity=".4"/><circle cx="52" cy="52" r="36" fill="currentColor" fill-opacity=".1"/><text class="lt" x="52" y="57" text-anchor="middle">CLOUD</text><circle cx="82" cy="20" r="11" fill="currentColor"/><path d="M77 20l3.5 3.5L87 16" fill="none" stroke="#0A0E13" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="by">AWS Educate</div><h3>Introduction to Cloud 101</h3><span class="stt done"><i></i>earned &#183; Jul 2024</span><div class="mods"><span>cloud basics</span><span>AWS</span></div><a class="go" href="https://www.linkedin.com/in/anna-kostiuk-a4892020a/details/certifications/" target="_blank" rel="noopener">On LinkedIn &#8599;</a></div>
+          <div class="lcard rv d1" style="--c:#4C8DF6"><svg class="lb" viewBox="0 0 104 104" aria-hidden="true" style="color:#4C8DF6"><circle cx="52" cy="52" r="46" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="3"/><g class="ring"><circle cx="52" cy="52" r="46" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="110 180"/></g><circle cx="52" cy="52" r="36" fill="#0A0E13" stroke="currentColor" stroke-opacity=".4"/><circle cx="52" cy="52" r="36" fill="currentColor" fill-opacity=".1"/><text class="lt" x="52" y="57" text-anchor="middle">GEN AI</text></svg><div class="by">Google</div><h3>Introduction to Generative AI</h3><span class="stt"><i></i>working through it</span><div class="mods"><span>what gen AI is</span><span>how it is used</span><span>vs classic ML</span><span>Google tools</span></div><a class="go" href="https://www.linkedin.com/in/anna-kostiuk-a4892020a/details/certifications/" target="_blank" rel="noopener">On LinkedIn &#8599;</a></div>
+          <div class="lcard rv d2" style="--c:#D97757"><svg class="lb" viewBox="0 0 104 104" aria-hidden="true" style="color:#D97757"><circle cx="52" cy="52" r="46" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="3"/><g class="ring"><circle cx="52" cy="52" r="46" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="110 180"/></g><circle cx="52" cy="52" r="36" fill="#0A0E13" stroke="currentColor" stroke-opacity=".4"/><circle cx="52" cy="52" r="36" fill="currentColor" fill-opacity=".1"/><text class="lt" x="52" y="57" text-anchor="middle">4D</text></svg><div class="by">Anthropic</div><h3>AI Fluency: Framework &amp; Foundations</h3><span class="stt"><i></i>working through it</span><div class="mods"><span>Delegation</span><span>Description</span><span>Discernment</span><span>Diligence</span></div><a class="go" href="https://www.linkedin.com/in/anna-kostiuk-a4892020a/details/certifications/" target="_blank" rel="noopener">On LinkedIn &#8599;</a></div>
+          <div class="lcard rv d3" style="--c:#2DD4BF"><svg class="lb" viewBox="0 0 104 104" aria-hidden="true" style="color:#2DD4BF"><circle cx="52" cy="52" r="46" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="3"/><g class="ring"><circle cx="52" cy="52" r="46" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="110 180"/></g><circle cx="52" cy="52" r="36" fill="#0A0E13" stroke="currentColor" stroke-opacity=".4"/><circle cx="52" cy="52" r="36" fill="currentColor" fill-opacity=".1"/><text class="lt" x="52" y="57" text-anchor="middle">CODE</text></svg><div class="by">Anthropic</div><h3>Claude Code 101</h3><span class="stt"><i></i>working through it</span><div class="mods"><span>explore</span><span>plan</span><span>code</span><span>commit</span><span>CLAUDE.md</span><span>subagents</span><span>MCP</span><span>hooks</span></div><a class="go" href="https://www.linkedin.com/in/anna-kostiuk-a4892020a/details/certifications/" target="_blank" rel="noopener">On LinkedIn &#8599;</a></div>
+        </div>
+      </div>
+      <div class="blk rv" id="anna-media">
+        <div class="blk-h"><div class="kicker">published</div><span class="note">Testing AI Agents, ten parts</span></div>
+        <div class="plist">
+          <div class="pstage">
+            <span class="yt"><b>&#9654; YouTube</b> Anna Kostiuk</span>
+            <a class="pplay" href="https://www.youtube.com/watch?v=nPfjEifp8wk" target="_blank" rel="noopener"></a>
+            <div class="pt"><div class="pt-k">Testing AI Agents &#183; part 1</div><div class="pt-t">What I Check Before an AI Agent Is Allowed to Go Live</div></div>
+          </div>
+          <div class="pwrap"><ol class="pitems">
+            <li class="pitem" data-yt="nPfjEifp8wk" data-k="Testing AI Agents · part 1" data-t="What I Check Before an AI Agent Is Allowed to Go Live"><a href="https://www.youtube.com/watch?v=nPfjEifp8wk"><span class="no">01</span> <span>What I Check Before an AI Agent Is Allowed to Go Live</span></a></li>
+            <li class="pitem" data-yt="mEerXaFh3qU" data-k="Testing AI Agents · part 2" data-t="Stopped at the Limit, Not After It: Testing an AI Agent's Budget"><a href="https://www.youtube.com/watch?v=mEerXaFh3qU"><span class="no">02</span> <span>Stopped at the Limit, Not After It: Testing an AI Agent's Budget</span></a></li>
+            <li class="pitem" data-yt="UKmRS-g3A9I" data-k="Testing AI Agents · part 3" data-t="The Cheapest Call Is Not the Cheapest Answer"><a href="https://www.youtube.com/watch?v=UKmRS-g3A9I"><span class="no">03</span> <span>The Cheapest Call Is Not the Cheapest Answer</span></a></li>
+            <li class="pitem" data-yt="YFfuUh2EaoM" data-k="Testing AI Agents · part 4" data-t="99% Sure, Right Half the Time: What I Learned Comparing AI Models"><a href="https://www.youtube.com/watch?v=YFfuUh2EaoM"><span class="no">04</span> <span>99% Sure, Right Half the Time: What I Learned Comparing AI Models</span></a></li>
+            <li class="pitem" data-yt="oHQlWJIs5t8" data-k="Testing AI Agents · part 5" data-t="The Website My Agent Wasn't Allowed to Visit"><a href="https://www.youtube.com/watch?v=oHQlWJIs5t8"><span class="no">05</span> <span>The Website My Agent Wasn't Allowed to Visit</span></a></li>
+            <li class="pitem" data-yt="D58mVd5GScQ" data-k="Testing AI Agents · part 6" data-t="The Instruction Hidden in a Document: How I Test Prompt Injection"><a href="https://www.youtube.com/watch?v=D58mVd5GScQ"><span class="no">06</span> <span>The Instruction Hidden in a Document: How I Test Prompt Injection</span></a></li>
+            <li class="pitem" data-yt="fKuNeUfOst8" data-k="Testing AI Agents · part 7" data-t="Can One AI Agent Pretend to Be Another? I Tried"><a href="https://www.youtube.com/watch?v=fKuNeUfOst8"><span class="no">07</span> <span>Can One AI Agent Pretend to Be Another? I Tried</span></a></li>
+            <li class="pitem" data-yt="9r2Dpkg106g" data-k="Testing AI Agents · part 8" data-t="When an AI Agent Has to Ask a Human First"><a href="https://www.youtube.com/watch?v=9r2Dpkg106g"><span class="no">08</span> <span>When an AI Agent Has to Ask a Human First</span></a></li>
+            <li class="pitem" data-yt="x7WMk0X5gDo" data-k="Testing AI Agents · part 9" data-t="Fire Drills for AI Guardrails: Why We Break Things on Purpose"><a href="https://www.youtube.com/watch?v=x7WMk0X5gDo"><span class="no">09</span> <span>Fire Drills for AI Guardrails: Why We Break Things on Purpose</span></a></li>
+            <li class="pitem" data-yt="s_5QwplbcsY" data-k="Testing AI Agents · part 10" data-t="One Flipped Byte: Proving an AI Agent's Record Is Intact"><a href="https://www.youtube.com/watch?v=s_5QwplbcsY"><span class="no">10</span> <span>One Flipped Byte: Proving an AI Agent's Record Is Intact</span></a></li>
+          </ol></div>
+        </div>
+        <div class="outs">
+          <a class="out" href="https://www.youtube.com/channel/UCB3T6zNsoUrqSt4lHAaQQxw" target="_blank" rel="noopener"><span class="gl yt">&#9654;</span><span><span class="k">YouTube channel</span><span class="t" style="display:block">Anna Kostiuk</span></span><span class="go">&#8599;</span></a>
+          <a class="out" href="https://www.linkedin.com/in/tania-fedirko-9bb1a5136/recent-activity/all/" target="_blank" rel="noopener"><span class="gl li">in</span><span><span class="k">LinkedIn series, with Tania</span><span class="t" style="display:block">Mom Got a Minute</span></span><span class="go">&#8599;</span></a>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+<!-- footer:auto -->
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:10px"><svg class="glyph" viewBox="0 0 24 24" fill="none"><path d="M13.5 2 5 13.2h5.1L9.4 22l9-11.8h-5.3L13.5 2Z" fill="#F4B23E"/></svg>IT<b>-</b>RAT</a>
+      </div>
+      <div class="foot-groups">
+        <div class="foot-row">
+          <div class="foot-group"><div class="l"><i style="background:#B48CFF"></i>the room</div>
+            <div class="foot-chips"><a class="foot-chip" href="genaryx.html"><i style="background:#B48CFF"></i>Genaryx</a></div>
+          </div>
+          <div class="foot-group"><div class="l"><i style="background:#F4B23E"></i>money</div>
+            <div class="foot-chips"><a class="foot-chip" href="services/tokenfuse.html"><i style="background:#F4B23E"></i>TokenFuse</a><a class="foot-chip" href="services/costcrew.html"><i style="background:#7DD3A0"></i>CostCrew</a><a class="foot-chip" href="services/pocket.html"><i style="background:#22D3EE"></i>TokenFuse Pocket</a></div>
+          </div>
+          <div class="foot-group"><div class="l"><i style="background:#2DD4BF"></i>guardrails</div>
+            <div class="foot-chips"><a class="foot-chip" href="services/wardryx.html"><i style="background:#2DD4BF"></i>Wardryx</a><a class="foot-chip" href="services/idryx.html"><i style="background:#34D399"></i>Idryx</a><a class="foot-chip" href="services/scopyx.html"><i style="background:#F0ABFC"></i>Scopyx</a><a class="foot-chip" href="services/vouchryx.html"><i style="background:#8B9DFF"></i>Vouchryx</a></div>
+          </div>
+          <div class="foot-group"><div class="l"><i style="background:#FF7AA2"></i>proof</div>
+            <div class="foot-chips"><a class="foot-chip" href="services/qryx.html"><i style="background:#B48CFF"></i>Qryx</a><a class="foot-chip" href="services/keyryx.html"><i style="background:#FDE68A"></i>Keyryx</a><a class="foot-chip" href="services/verdryx.html"><i style="background:#FF7AA2"></i>Verdryx</a><a class="foot-chip" href="services/typryx.html"><i style="background:#60A5FA"></i>Typryx</a><a class="foot-chip" href="services/mockryx.html"><i style="background:#FF8A5B"></i>Mockryx</a><a class="foot-chip" href="services/trailryx.html"><i style="background:#E4626F"></i>Trailryx</a></div>
+          </div>
+          <div class="foot-group"><div class="l"><i style="background:#6C7BFF"></i>ground</div>
+            <div class="foot-chips"><a class="foot-chip" href="services/heraldyx.html"><i style="background:#5BC8F5"></i>Heraldyx</a><a class="foot-chip" href="services/engram.html"><i style="background:#6C7BFF"></i>Engram</a><a class="foot-chip" href="services/platform.html"><i style="background:#93A8C4"></i>Platform</a></div>
+          </div>
+          <div class="foot-group"><div class="l"><i style="background:#93A8C4"></i>team</div>
+            <div class="foot-chips"><a class="foot-chip" href="team.html#yurii"><i style="background:#34D399"></i>Yurii</a><a class="foot-chip" href="team.html#tania"><i style="background:#F4B23E"></i>Tania</a><a class="foot-chip" href="team.html#anna"><i style="background:#2DD4BF"></i>Anna</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+<!-- /footer:auto -->
+    <div class="foot-note">&#169; 2026 IT-RAT <svg style="display:inline-block;width:15px;height:11px;vertical-align:-1px;margin:0 3px;border-radius:2px" viewBox="0 0 3 2" role="img" aria-label="Ukraine"><title>Ukraine</title><rect width="3" height="1" fill="#005BBB"/><rect y="1" width="3" height="1" fill="#FFD500"/></svg></div>
+  </div>
+</footer>
+
+<script src="assets/site.js?v=e13"></script>
+<script src="assets/ambient.js?v=e09"></script>
+<script src="assets/team.js?v=2"></script>
+</body>
+</html>

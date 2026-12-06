@@ -26,6 +26,13 @@
       "description": "Genaryx: one browser control room over the whole agent stack, on your own box. Passkey-signed kills, WireGuard-only reach and signed evidence packs."
     },
     {
+      "url": "https://it-rat.com/team.html",
+      "markdown": "https://it-rat.com/team.md",
+      "title": "Team: who builds and tests the stack, and the side work",
+      "kind": "page",
+      "description": "Open source, built in our own time: Yurii Kostiuk and Tania Fedirko build the stack, Anna Kostiuk tests it. Who we are and what we publish."
+    },
+    {
       "url": "https://it-rat.com/guides.html",
       "markdown": "https://it-rat.com/guides.md",
       "title": "Guides index",

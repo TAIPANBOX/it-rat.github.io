@@ -4,7 +4,7 @@
      so a footer sweep across all thirty pages does not date them all to
      today. Edit the page, then run the tool. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://it-rat.com/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://it-rat.com/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://it-rat.com/genaryx.html</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://it-rat.com/services/tokenfuse.html</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://it-rat.com/services/costcrew.html</loc><lastmod>2026-11-27</lastmod></url>
@@ -22,7 +22,7 @@
   <url><loc>https://it-rat.com/services/heraldyx.html</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://it-rat.com/services/engram.html</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://it-rat.com/services/platform.html</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://it-rat.com/services/sphere.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://it-rat.com/services/sphere.html</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://it-rat.com/agent-identity.html</loc><lastmod>2026-10-13</lastmod></url>
   <url><loc>https://it-rat.com/agent-tooling-compared.html</loc><lastmod>2026-10-19</lastmod></url>
   <url><loc>https://it-rat.com/ai-agent-governance.html</loc><lastmod>2026-11-04</lastmod></url>
@@ -51,6 +51,7 @@
   <url><loc>https://it-rat.com/security-by-design.html</loc><lastmod>2026-10-19</lastmod></url>
   <url><loc>https://it-rat.com/stack-guide.html</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://it-rat.com/stack.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://it-rat.com/team.html</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://it-rat.com/tokenfuse-guide.html</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://it-rat.com/trailryx-guide.html</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://it-rat.com/two-sites.html</loc><lastmod>2026-10-19</lastmod></url>

@@ -1184,6 +1184,236 @@ channels(ctx,w,h,t){
   ctx.restore();
 },
 
+/* team - three people around the stack: two build it, one tests it.
+   The centre is the stack: a breathing core and four rings in the ring
+   colours, each carrying its rooms as beads (3, 4, 4, 5: sixteen), the
+   rings and their beads turning slowly in alternate directions.
+
+   Three people orbit outside on one ellipse, 120 degrees apart, each with a
+   pulsing halo and a name: Yurii and Tania (mint, amber) build, Anna (teal)
+   tests. A flowing dashed triangle joins them; the side nearest the pointer
+   brightens.
+
+   Building: every 2.4 s each builder throws a comet that curves into a
+   ring, lands with a ripple and lights the arc it hit.
+
+   Testing, on a 7.2 s cycle: Anna's scan beam sweeps across the rings,
+   glinting each ring it crosses and lighting every bead under it. Midway
+   it stops on one bead, which turns ember ("found"); a spark carries the
+   finding back to one builder, that builder's comet flies to the bead, a
+   ripple in the builder's colour lands and the bead is whole ("fixed").
+   Everything is a pure function of t. Rewritten 2026-12-06. */
+trio(ctx,w,h,t,ptr){
+  const wide=MQ_CUSTODY?!MQ_CUSTODY.matches:w>=941;
+  const m=Math.min(w,h), s=wide?1:0.8;
+  const cx=wide?w*0.76:w*0.5, cy=wide?h*0.5:h*0.66;
+  const RC=[C.amber,C.teal,C.rose,C.iris], NB=[3,4,4,5];
+  const R=j=>m*(0.12+0.085*j)*s;
+  const rx=m*0.43*s, ry=m*0.46*s;
+  const font=px=>ctx.font=px+"px ui-monospace,Menlo,monospace";
+  const ease=e=>e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;
+  const c01=v=>v<0?0:v>1?1:v;
+  ctx.save(); if(!wide) ctx.globalAlpha=0.6;
+
+  /* the core: a slow breath at the centre */
+  {
+    const br=0.5+0.5*Math.sin(t*1.1), rr=R(0)*(1.05+0.15*br);
+    const g=ctx.createRadialGradient(cx,cy,0,cx,cy,rr);
+    g.addColorStop(0,`rgba(${C.gold},${0.16+0.08*br})`);
+    g.addColorStop(0.45,`rgba(${C.amber},${0.07+0.03*br})`);
+    g.addColorStop(1,`rgba(${C.amber},0)`);
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,rr,0,TAU);ctx.fill();
+  }
+
+  /* the rings, each with a soft glow under a crisp line */
+  const spin=(j,tt)=>tt*0.07*(j%2?-1:1)+j*1.7;
+  for(let j=0;j<4;j++){
+    const a0=spin(j,t);
+    ctx.strokeStyle=`rgba(${RC[j]},.07)`;ctx.lineWidth=7;
+    ctx.beginPath();ctx.arc(cx,cy,R(j),0,TAU);ctx.stroke();
+    ctx.strokeStyle=`rgba(${RC[j]},.5)`;ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.arc(cx,cy,R(j),a0+0.18,a0+TAU-0.18);ctx.stroke();
+  }
+  function lit(j,th,col,a,span){
+    if(a<=0) return;
+    ctx.strokeStyle=`rgba(${col},${a*0.3})`;ctx.lineWidth=8;
+    ctx.beginPath();ctx.arc(cx,cy,R(j),th-span/2,th+span/2);ctx.stroke();
+    ctx.strokeStyle=`rgba(${col},${a})`;ctx.lineWidth=2.4;
+    ctx.beginPath();ctx.arc(cx,cy,R(j),th-span/2,th+span/2);ctx.stroke();
+  }
+  function ripple(x,y,col,p){
+    if(p<0||p>1) return;
+    ctx.strokeStyle=`rgba(${col},${0.7*(1-p)})`;ctx.lineWidth=1.6;
+    ctx.beginPath();ctx.arc(x,y,4+m*0.07*ease(p),0,TAU);ctx.stroke();
+  }
+  /* bead i of ring j */
+  const bead=(j,i,tt)=>{const a=spin(j,tt)+(i+0.5)*TAU/NB[j];
+    return {x:cx+Math.cos(a)*R(j),y:cy+Math.sin(a)*R(j),a};};
+
+  /* the three people */
+  const NC=[C.mint,C.amber,C.teal];
+  const node=(i,tt)=>{const a=tt*TAU/120+i*TAU/3-Math.PI/2;
+    return {x:cx+Math.cos(a)*rx,y:cy+Math.sin(a)*ry,a};};
+  const N=[0,1,2].map(i=>node(i,t));
+
+  /* the triangle: dashes flowing round it, nearest side brighter */
+  let near=-1;
+  if(ptr){
+    let best=1e9;
+    for(let i=0;i<3;i++){
+      const A=N[i],B=N[(i+1)%3];
+      const dx=B.x-A.x,dy=B.y-A.y,L=dx*dx+dy*dy||1;
+      const u=U_clamp(((ptr.x-A.x)*dx+(ptr.y-A.y)*dy)/L,0,1);
+      const d=Math.hypot(A.x+u*dx-ptr.x,A.y+u*dy-ptr.y);
+      if(d<best){best=d;near=i;}
+    }
+    if(best>m*0.25) near=-1;
+  }
+  ctx.setLineDash([3,9]);ctx.lineDashOffset=-t*14;
+  for(let i=0;i<3;i++){
+    const A=N[i],B=N[(i+1)%3];
+    ctx.strokeStyle=`rgba(${C.steel},${i===near?0.38:0.16})`;ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(A.x,A.y);ctx.lineTo(B.x,B.y);ctx.stroke();
+  }
+  ctx.setLineDash([]);ctx.lineDashOffset=0;
+
+  /* a comet from a to b along a bent path, head at e in 0..1 */
+  function comet(a,b,e,col,bend){
+    const mx=(a.x+b.x)/2, my=(a.y+b.y)/2;
+    const qx=mx+(b.y-a.y)*bend, qy=my-(b.x-a.x)*bend;
+    const at=v=>{const u=1-v;return [u*u*a.x+2*u*v*qx+v*v*b.x,u*u*a.y+2*u*v*qy+v*v*b.y];};
+    ctx.lineCap="round";
+    for(let q=0;q<14;q++){
+      const e1=Math.max(0,e-q*0.022), e2=Math.max(0,e-(q+1)*0.022);
+      if(e1<=0) break;
+      const [x1,y1]=at(e1),[x2,y2]=at(e2);
+      ctx.strokeStyle=`rgba(${col},${0.7*(1-q/14)})`;ctx.lineWidth=3.2*(1-q/16);
+      ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+    }
+    ctx.lineCap="butt";
+    const [hx,hy]=at(e);dot(ctx,hx,hy,2.6,col,0.85);
+  }
+
+  /* the testing cycle decides which bead is broken this round */
+  const CY=7.2, kc=Math.floor(t/CY), pc=t-kc*CY, rc=rng(kc*31+7);
+  const fj=1+Math.floor(rc()*3), fi=Math.floor(rc()*NB[fj]), fb=((kc%2)+2)%2;
+  const FB=bead(fj,fi,t);
+
+  /* builders: comets that land, ripple and light an arc */
+  const LAND=[[1,3],[2,3]], P=2.4;
+  for(let b=0;b<2;b++){
+    const off=b*1.2, tt=t-off, k0=Math.floor(tt/P);
+    for(let k=k0-1;k<=k0;k++){
+      const p=tt-k*P; if(p<0) continue;
+      /* the builder who is fixing skips the throw that would cross it */
+      if(b===fb&&pc>3.9&&pc<5.6&&k===k0) continue;
+      const r=rng(k*7+b+11), j=LAND[b][((k%2)+2)%2];
+      const n=node(b,k*P+off), th=n.a+(r()-0.5)*1.0;
+      const T={x:cx+Math.cos(th)*R(j),y:cy+Math.sin(th)*R(j)};
+      if(p<1.1) comet(n,T,ease(p/1.1),NC[b],0.2);
+      else if(p<2.4){
+        const q=(p-1.1)/1.3;
+        ripple(T.x,T.y,NC[b],q);
+        lit(j,th,NC[b],0.65*(1-q),0.55);
+      }
+    }
+  }
+
+  /* the tester's scan beam */
+  const A=N[2];
+  const toF=Math.atan2(FB.y-A.y,FB.x-A.x);
+  const dF=Math.hypot(FB.x-A.x,FB.y-A.y);
+  let beam=null;
+  if(pc<3.2){
+    const off=0.5*(ease(c01(pc/3.2))*2-1);
+    /* it holds on the bead for a beat in the middle */
+    const hold=pc>1.35&&pc<1.95?0:off;
+    beam=toF+hold;
+    const L=Math.hypot(cx-A.x,cy-A.y)+R(3)*1.15;
+    const fade=Math.min(1,pc/0.3,(3.2-pc)/0.3);
+    const ux=Math.cos(beam),uy=Math.sin(beam);
+    const g=ctx.createLinearGradient(A.x,A.y,A.x+ux*L,A.y+uy*L);
+    g.addColorStop(0,`rgba(${C.teal},${0.32*fade})`);g.addColorStop(1,`rgba(${C.teal},0)`);
+    ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(A.x,A.y);
+    ctx.arc(A.x,A.y,L,beam-0.035,beam+0.035);ctx.closePath();ctx.fill();
+    ctx.strokeStyle=`rgba(${C.teal},${0.55*fade})`;ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(A.x,A.y);ctx.lineTo(A.x+ux*L,A.y+uy*L);ctx.stroke();
+    /* a glint on every ring the beam crosses */
+    const ox=A.x-cx,oy=A.y-cy, bq=ox*ux+oy*uy, cc=ox*ox+oy*oy;
+    for(let j=0;j<4;j++){
+      const D=bq*bq-(cc-R(j)*R(j)); if(D<0) continue;
+      for(const sg of [-1,1]){
+        const sx=-bq+sg*Math.sqrt(D); if(sx<0||sx>L) continue;
+        const th=Math.atan2(oy+uy*sx,ox+ux*sx);
+        lit(j,th,C.teal,0.7*fade,0.16);
+      }
+    }
+  }
+
+  /* the beads: lit under the beam, ember while found, flashed when fixed */
+  const found=pc>=1.6&&pc<5.6;
+  for(let j=0;j<4;j++)for(let i=0;i<NB[j];i++){
+    const B=bead(j,i,t);
+    let a=0.55, r=2.2;
+    if(beam!==null){
+      let da=Math.atan2(B.y-A.y,B.x-A.x)-beam;
+      da=Math.atan2(Math.sin(da),Math.cos(da));
+      const k=c01(1-Math.abs(da)/0.05);
+      a+=0.45*k; r+=1.6*k;
+      if(k>0) dot(ctx,B.x,B.y,r+1,C.teal,0.35*k);
+    }
+    if(j===fj&&i===fi&&found){
+      const pul=0.5+0.5*Math.sin(t*9);
+      dot(ctx,B.x,B.y,3.2+1.4*pul,C.ember,0.75);
+      ctx.strokeStyle=`rgba(${C.ember},${0.35+0.3*pul})`;ctx.lineWidth=1.2;
+      ctx.beginPath();ctx.arc(B.x,B.y,9+3*pul,0,TAU);ctx.stroke();
+      continue;
+    }
+    dot(ctx,B.x,B.y,r,RC[j],a);
+  }
+
+  /* the finding goes back, the fix comes in */
+  const BN=N[fb];
+  if(pc>=2.1&&pc<3.6) comet(FB,BN,ease((pc-2.1)/1.5),C.ember,-0.25);
+  if(pc>=3.6&&pc<4.4){
+    const q=(pc-3.6)/0.8;
+    ctx.strokeStyle=`rgba(${C.ember},${0.6*(1-q)})`;ctx.lineWidth=1.4;
+    ctx.beginPath();ctx.arc(BN.x,BN.y,9+16*ease(q),0,TAU);ctx.stroke();
+  }
+  if(pc>=4.2&&pc<5.6) comet(BN,FB,ease((pc-4.2)/1.4),NC[fb],0.22);
+  if(pc>=5.6&&pc<7.0){
+    const q=(pc-5.6)/1.4;
+    ripple(FB.x,FB.y,NC[fb],q);
+    lit(fj,FB.a,NC[fb],0.75*(1-q),0.6);
+    dot(ctx,FB.x,FB.y,3.4*(1-q)+2.2,NC[fb],0.8*(1-q)+0.2);
+  }
+  if(wide){
+    font(10);ctx.textAlign="left";
+    if(found){const a=Math.min(1,(pc-1.6)/0.3,(5.6-pc)/0.3);
+      ctx.fillStyle=`rgba(${C.ember},${0.8*a})`;ctx.fillText("found",FB.x+14,FB.y-12);}
+    if(pc>=5.6&&pc<7.0){const a=Math.min(1,(pc-5.6)/0.25,(7.0-pc)/0.4);
+      ctx.fillStyle=`rgba(${NC[fb]},${0.85*a})`;ctx.fillText("fixed",FB.x+14,FB.y-12);}
+  }
+
+  /* the people last, over everything: halo, dot, name */
+  const NAME=["Yurii","Tania","Anna"], LBL=["build","build","test"];
+  for(let i=0;i<3;i++){
+    const n=N[i], f=((t+i*0.8)%2.4)/2.4;
+    ctx.strokeStyle=`rgba(${NC[i]},${0.45*(1-f)})`;ctx.lineWidth=1.2;
+    ctx.beginPath();ctx.arc(n.x,n.y,9+16*f,0,TAU);ctx.stroke();
+    ctx.strokeStyle=`rgba(${NC[i]},.6)`;ctx.lineWidth=1.4;
+    ctx.beginPath();ctx.arc(n.x,n.y,9,0,TAU);ctx.stroke();
+    dot(ctx,n.x,n.y,4.6,NC[i],0.85);
+    if(wide){
+      ctx.textAlign="left";
+      font(11);ctx.fillStyle=`rgba(${NC[i]},.85)`;ctx.fillText(NAME[i],n.x+16,n.y-4);
+      font(9);ctx.fillStyle=`rgba(${C.steel},.6)`;ctx.fillText(LBL[i],n.x+16,n.y+9);
+    }
+  }
+  ctx.textAlign="left";
+  ctx.restore();
+},
+
 /* platform - tiled matrix multiply: activation waves sweep a grid of
    cells diagonally, the tensor language every event speaks. */
 tensor(ctx,w,h,t){

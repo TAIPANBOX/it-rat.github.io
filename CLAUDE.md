@@ -131,10 +131,11 @@ true.
    until 2026-08-04. Sphere is a side project; **TokenFuse Pocket is in the
    stack**, `@decided 2026-08-03`, and the site says so.
 
-   - **Sphere** is linked from the footer and nowhere else: not in the `STACK`
-     registry, so it cannot reach the corridor rail, the prev/next walk, the
-     dot strip or the jump palette. It sits under its own `side project`
-     heading beside `standalone`.
+   - **Sphere** is not in the `STACK` registry, so it cannot reach the
+     corridor rail, the prev/next walk, the dot strip or the jump palette.
+     Since 2026-12-06 it is reached from the Team page, in Yurii's tab under
+     what he builds alongside (invariant 18); the footer's sixth shelf is
+     `team` and names people, not side projects.
    - **Pocket** is in `STACK`, on the rail, in the walk, in the palette, has
      `services/pocket.html`, and carries a coloured chip like any other room.
      What holds the invariant for it is not exclusion but a marker it cannot
@@ -317,13 +318,21 @@ true.
    about WHICH chips sit on a shelf: `tools/footer.py` writes those and
    `service-numbers.sh` owns what a page may claim.)*
 
+   Since 2026-12-06 the sixth shelf is `team`, read from `TEAM_SHELF` and
+   `TEAM` in `assets/site.js`: one chip per person, each opening that
+   person's tab on `team.html`. It replaced the `side project` shelf; side
+   work is reached through the Team page (invariant 18), so a footer chip for
+   it would be the same link twice.
+
 11. **A page's generated blocks are on it, and they are what the generators
    would write today.** Five tools write into these pages: the footer, the top
    bar, the visible FAQ, the JSON-LD, and the markdown twins with the `llms.txt`
    index. Since 2026-10-20 a sixth content writer joins them: `tools/stacklist.py`
    writes the Stack page's list of every service (stack.html, between the
    `stacklist:auto` markers) from STACK and from RINGS in `assets/home/parts.js`,
-   and the gate runs it with the rest. The old home's corridor rail, which
+   and the gate runs it with the rest. Since 2026-12-06 `team.html` is on the
+   pages of the top bar, the JSON-LD (an AboutPage with one Person per tab),
+   the twins and the sitemap like any other page. The old home's corridor rail, which
    `tools/footer.py` used to write, went with the old home. Each keeps its own hand-written list of pages, and until 2026-08-29
    nothing compared those five lists with each other or with the pages on disk.
 
@@ -600,6 +609,26 @@ true.
    upload, with cases in `scripts/gates-have-teeth.sh`. It checks exactly one
    mount per room and that the script still fills that attribute; where on the
    page it sits and how it looks still needs somebody to open it.)*
+
+18. **The Team page is personal open-source work, and each person's things sit
+   in that person's tab.** `team.html` carries three people, Yurii and Tania
+   who build the stack and Anna who tests it, each in a tab of their own.
+   `@decided 2026-12-06`: the page says plainly that the work is open source,
+   done in their own time and not for or on behalf of any employer, and it
+   names no employer. A video, an article, a recognition, a certificate or a
+   side project appears only in the tab of the person it belongs to; there is
+   no shared section for any of them. Side work (onceroot, onceroot-omarchy,
+   Sphere and the OpenWrt work stream) lives in Yurii's tab, never in `STACK`,
+   and a separate significant service built outside the stack joins it there.
+   The page is wired into the generators like any other: the top bar's Team
+   link comes from `tools/topbar.py`, the AboutPage JSON-LD with one Person per
+   tab from `tools/seo.py`, the twin from `tools/llms.py`, and the footer's
+   `team` shelf from `TEAM_SHELF` and `TEAM` in `assets/site.js`.
+   *(partly gated: `scripts/footer-shelves.sh` holds the shelf, and
+   `scripts/generated-blocks.sh` holds the page's canonical, JSON-LD, sitemap
+   entry and generated blocks; `tools/seo.py` stops when it finds fewer than
+   three tabs. Which tab a thing sits in, and that no employer is named, needs
+   a reader.)*
 
 ## Decisions that have no gate yet
 

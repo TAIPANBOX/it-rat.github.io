@@ -327,9 +327,10 @@ s = open(p).read()
 # The dot in the label is optional in the pattern because the label gained
 # one on 2026-08-29 and this case broke the same afternoon. It reported
 # BROKEN that time rather than blaming the gate, which is the fix above
-# working.
-m = re.search(r"\n *<div class=\"foot-group\"><div class=\"l\">(?:<i[^>]*></i>)?side project</div>.*?\n *</div>", s, re.S)
-assert m, "the side project shelf is not where this case expects it"
+# working. The last shelf was "side project" until 2026-12-06 and is "team"
+# since; the case removes whichever is last.
+m = re.search(r"\n *<div class=\"foot-group\"><div class=\"l\">(?:<i[^>]*></i>)?team</div>.*?\n *</div>", s, re.S)
+assert m, "the team shelf is not where this case expects it"
 open(p, "w").write(s.replace(m.group(0), "", 1))')" \
 	"shelves, expected 6"
 

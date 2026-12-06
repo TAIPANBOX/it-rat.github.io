@@ -71,6 +71,7 @@ Every page below is available as markdown at the same path with a .md extension.
 - [IT-RAT, open-source governance for AI agents](https://it-rat.com/index.md): Open-source runtime governance for AI agents: budgets, policy, memory, identity, cryptography, quality and pre-production drills. Apache-2.0, self-hosted.
 - [The stack: every service, with its room and its guide](https://it-rat.com/stack.md): Every service in the stack, grouped by the ring it belongs to, each with a room that shows it working and a guide with the full story.
 - [Genaryx, the console over the stack](https://it-rat.com/genaryx.md): Genaryx: one browser control room over the whole agent stack, on your own box. Passkey-signed kills, WireGuard-only reach and signed evidence packs.
+- [Team: who builds and tests the stack, and the side work](https://it-rat.com/team.md): Open source, built in our own time: Yurii Kostiuk and Tania Fedirko build the stack, Anna Kostiuk tests it. Who we are and what we publish.
 
 ## Optional
 

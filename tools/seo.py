@@ -7,6 +7,7 @@ a visitor sees. No ratings, no review counts, no prices we do not publish.
 
 Run from the repo root:  python3 tools/seo.py   (idempotent)
 """
+import html as html_lib
 import json
 import pathlib
 import re
@@ -123,7 +124,7 @@ def organization():
         ],
         "founder": [
             {"@type": "Person", "name": "Yurii Kostiuk",
-             "jobTitle": "Lead Security Architect",
+             "jobTitle": "AI Agent Governance & Security Architect",
              "sameAs": "https://www.linkedin.com/in/yurii-kostiuk-778900ab/"},
             {"@type": "Person", "name": "Tania Fedirko",
              "jobTitle": "FinOps Expert",
@@ -426,7 +427,39 @@ def main():
     sp_app["operatingSystem"] = "iOS, watchOS"
     sp_app["applicationCategory"] = "LifestyleApplication"
     sp_app["license"] = "https://opensource.org/licenses/MIT"
+    # The repository is private (checked 2026-12-06), so the page links none
+    # and the machine-readable copy claims none.
+    sp_app.pop("codeRepository", None)
     n += write("services/sphere.html", [sp_app, top_crumbs(sp, sp["name"])])
+
+    # The Team page, since 2026-12-06: an AboutPage naming the three people on
+    # it. Each person is read off their own card (name, the first part of the
+    # visible title, the LinkedIn link), so the markup cannot describe someone
+    # the page no longer shows. No worksFor: the page says this is personal
+    # open-source work, done outside anyone's employment, and the markup must
+    # not claim otherwise.
+    tm_html = (ROOT / "team.html").read_text(encoding="utf-8")
+    tm = head_bits(tm_html, "team.html")
+    people = []
+    for m in re.finditer(r'<section class="tpanel" id="([a-z]+)".*?</section>', tm_html, re.S):
+        card = m.group(0)
+        nm = re.search(r"<h3>(.*?)</h3>", card)
+        ti = re.search(r'<div class="title">(.*?)</div>', card)
+        li = re.search(r'class="li-link" href="([^"]+)"', card)
+        if not (nm and ti and li):
+            sys.exit(f"team.html: the card for #{m.group(1)} lacks a name, a title or a LinkedIn link")
+        job = html_lib.unescape(re.sub(r"<[^>]+>", "", ti.group(1))).split("\u00b7")[0].strip()
+        people.append({"@type": "Person", "name": html_lib.unescape(nm.group(1)).strip(),
+                       "jobTitle": job, "sameAs": li.group(1),
+                       "url": f"{SITE}/team.html#{m.group(1)}"})
+    if len(people) < 3:
+        sys.exit(f"team.html: found {len(people)} person cards, refusing to describe a partial team")
+    n += write("team.html", [{
+        "@type": "AboutPage", "url": tm["url"], "name": tm["title"].split("\u00b7")[0].strip(),
+        "description": tm["desc"], "inLanguage": "en",
+        "isPartOf": {"@id": f"{SITE}/#website"}, "about": {"@id": f"{SITE}/#org"},
+        "mentions": people,
+    }, top_crumbs(tm, "Team")])
 
     print(f"\n{n} file(s) updated")
 

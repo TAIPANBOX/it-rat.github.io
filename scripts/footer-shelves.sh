@@ -67,7 +67,8 @@ if not cats or not stack:
 used = {m.group(1) for m in re.finditer(r'cat:"([^"]+)"', stack.group(1))}
 labels = [m.group(2) for m in re.finditer(r'id:"([^"]+)".*?label:"([^"]+)"', cats.group(1))
           if m.group(1) in used]
-labels.append("side project")          # tools/footer.py appends this shelf itself
+team_lbl = re.search(r'const TEAM_SHELF = \{label:"([^"]+)"', js)
+labels.append(team_lbl.group(1) if team_lbl else "team")   # tools/footer.py appends this shelf itself
 want = len(labels)
 if want < 2:
     print("UNJUDGEABLE: parsed %d shelves out of the registry, which cannot be right." % want)

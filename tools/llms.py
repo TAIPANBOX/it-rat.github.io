@@ -86,6 +86,9 @@ OTHER = [
     ("index.html", "IT-RAT, open-source governance for AI agents"),
     ("stack.html", "The stack: every service, with its room and its guide"),
     ("genaryx.html", "Genaryx, the console over the stack"),
+    # Added 2026-12-06: who builds and tests the stack, in their own time, and
+    # the side work outside it.
+    ("team.html", "Team: who builds and tests the stack, and the side work"),
 ]
 ALL = OTHER + GUIDES + SERVICES
 

@@ -72,6 +72,19 @@ const SIDE = [
 ];
 window.SIDE = SIDE;
 
+/* The people, as the footer's last shelf. Since 2026-12-06 that shelf is
+ * "team", not "side project": every chip lands on team.html, which holds the
+ * three of us, the videos and articles we publish, and the side work (Sphere
+ * among it). Sphere keeps its page and its SIDE entry; it is reached through
+ * the Team page now. One dot colour for the heading, as every shelf has. */
+const TEAM_SHELF = {label:"team", color:"#93A8C4"};
+const TEAM = [
+  {id:"yurii", name:"Yurii", color:"#34D399", href:"team.html#yurii"},
+  {id:"tania", name:"Tania", color:"#F4B23E", href:"team.html#tania"},
+  {id:"anna", name:"Anna", color:"#2DD4BF", href:"team.html#anna"},
+];
+window.TEAM = TEAM;
+
 const here = (document.body.dataset.service||"").trim();
 const idx = STACK.findIndex(s=>s.id===here);
 const root = (document.body.dataset.root||"").trim(); // "" on home, "../" inside /services/
