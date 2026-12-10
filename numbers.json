@@ -5235,6 +5235,58 @@
       "check": "gh api repos/TAIPANBOX/tokenfuse/releases/latest --jq .tag_name",
       "slow": false,
       "note": "2026-12-10: three occurrences, the 'current release' sentence and the two v1.30.0 rows of the release table. Updated 2026-12-10: gh api repos/TAIPANBOX/tokenfuse/releases/latest returns v1.30.0. Previously v1.27.1. The current release since 2026-11-27 (tag v1.27.1 on 6d4ec48, release run 46073712990): the status line and its row in the release table."
+    },
+    {
+      "page": "stack-guide.html",
+      "claim": "stack-single v1.17.0",
+      "occurrences": 1,
+      "repo": "TAIPANBOX/stack-single",
+      "command": "gh api repos/TAIPANBOX/stack-single/releases/tags/v1.17.0 --jq .tag_name",
+      "status": "measured",
+      "measured_on": "2026-12-10",
+      "repo_dir": "stack-single",
+      "check": "gh api repos/TAIPANBOX/stack-single/releases/tags/v1.17.0 --jq .tag_name",
+      "slow": false,
+      "note": "The current stack releases, named on the stack guide 2026-12-10 after both were published."
+    },
+    {
+      "page": "stack-guide.html",
+      "claim": "stack-k8s v1.21.0",
+      "occurrences": 1,
+      "repo": "TAIPANBOX/stack-k8s",
+      "command": "gh api repos/TAIPANBOX/stack-k8s/releases/tags/v1.21.0 --jq .tag_name",
+      "status": "measured",
+      "measured_on": "2026-12-10",
+      "repo_dir": "stack-k8s",
+      "check": "gh api repos/TAIPANBOX/stack-k8s/releases/tags/v1.21.0 --jq .tag_name",
+      "slow": false,
+      "note": "The current stack releases, named on the stack guide 2026-12-10 after both were published."
+    },
+    {
+      "page": "stack-guide.md",
+      "claim": "stack-single v1.17.0",
+      "occurrences": 1,
+      "repo": "TAIPANBOX/stack-single",
+      "command": "gh api repos/TAIPANBOX/stack-single/releases/tags/v1.17.0 --jq .tag_name",
+      "status": "measured",
+      "measured_on": "2026-12-10",
+      "repo_dir": "stack-single",
+      "check": "gh api repos/TAIPANBOX/stack-single/releases/tags/v1.17.0 --jq .tag_name",
+      "slow": false,
+      "note": "The current stack releases, named on the stack guide 2026-12-10 after both were published."
+    },
+    {
+      "page": "stack-guide.md",
+      "claim": "stack-k8s v1.21.0",
+      "occurrences": 1,
+      "repo": "TAIPANBOX/stack-k8s",
+      "command": "gh api repos/TAIPANBOX/stack-k8s/releases/tags/v1.21.0 --jq .tag_name",
+      "status": "measured",
+      "measured_on": "2026-12-10",
+      "repo_dir": "stack-k8s",
+      "check": "gh api repos/TAIPANBOX/stack-k8s/releases/tags/v1.21.0 --jq .tag_name",
+      "slow": false,
+      "note": "The current stack releases, named on the stack guide 2026-12-10 after both were published."
     }
   ]
 }
