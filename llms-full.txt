@@ -2145,6 +2145,8 @@ Take it, run it, fork it, and never speak to us. That is the point of publishing
 
 You do not have to take our word for it: [install the stack](https://it-rat.com/install.html) in one command, on a box you own or on your laptop, and watch the money plane light up. The four that are not servers, Engram, Qryx, Verdryx and Mockryx, each carry a one-line try-it on their own page.
 
+The current releases are stack-single v1.17.0 and stack-k8s v1.21.0. Both pin tokenfuse v1.30.0, vouchryx v0.11.0, typryx v0.7.0 and trailryx v1.8.0 by digest, and both mint one key per agent, with a rate on every key and a monthly budget on every unit.
+
 ## Back to the home page.
 
 The [home page](https://it-rat.com/index.html) has the eight figures and the people behind them, [the Stack page](https://it-rat.com/stack.html) has every service with its room and its guide, and [the guides index](https://it-rat.com/guides.html) has the field itself.
@@ -3522,7 +3524,7 @@ Want more than the gateway? [Run the live services locally](https://it-rat.com/s
 
 ### TokenFuse ships as an image, and since v0.4.3 as binaries
 
-The current release is v1.27.1. The image is the way to run it in front of traffic; the binaries, since v0.4.3, are for a laptop and a first look: one file, `TOKENFUSE_UPSTREAM` set, and it listens. Each address always serves the newest release: the asset names carry no version, so a link saved today still works after the next one. No Windows build yet, and saying so is cheaper than a broken link.
+The current release is v1.30.0. The image is the way to run it in front of traffic; the binaries, since v0.4.3, are for a laptop and a first look: one file, `TOKENFUSE_UPSTREAM` set, and it listens. Each address always serves the newest release: the asset names carry no version, so a link saved today still works after the next one. No Windows build yet, and saying so is cheaper than a broken link.
 
 ## What the gateway gained from 1 to 15 October
 
@@ -3563,6 +3565,12 @@ The whole stack's fortnight, TokenFuse among it, is in [the October changelog](h
 | v1.27.0 | Two more agent-event types, rate_limited and price_fallback, and one incident per caller when a provider keeps refusing the gateway's credential. |
 | v1.27.0 | Each MCP upstream can have a credential of its own, and the caller's own credential is never sent to an upstream. |
 | v1.27.0 | A child run can roll up into a parent run another agent owns only when the person's delegation proves a chain that names the parent's agent. |
+| v1.28.0 | The gateway's connections to model providers and every other outbound service agree a hybrid post-quantum key exchange, every label a run gains is on the event bus, and a call that names no agent leaves the same record a named call does. |
+| v1.28.0 | An operator can pin a tool description they have reviewed, so its honest wording stops labelling runs. |
+| v1.29.0 | The price book carries the vendors' rates read on 2026-12-09, a dated schedule for each row so a price change takes effect on its own day, a lifecycle for retired and rerouted models, and rows for Amazon Nova and gpt-oss on Bedrock in Frankfurt. |
+| v1.29.0 | `tokenfuse cache-floor` prices a workload that sits short of the shortest prompt its platform caches. |
+| v1.30.0 | A static client key speaks for the one agent its identity-map entry names, at the LLM doors and at the MCP broker alike. A key that can speak as many agents must say `"shared": true`, and a map that does not refuses to load. |
+| v1.30.0 | Tool output on the OpenAI chat wire is read in every shape that wire uses, so a run is marked and judged there as it is on the Anthropic wire. |
 
 ## What the default install does not do.
 
@@ -4622,7 +4630,7 @@ Public keys at a JWKS endpoint, so an enforcement point verifies offline. That i
 
 ## Seven endpoints, and one that deliberately does not exist.
 
-| POST /v1/token | The exchange. A `subject_token` and an `actor_token` in, plus a DPoP header. Out comes a short-lived JWT with nested `act` and `cnf.jkt`. Since 2026-09-24 the same route also runs Cross App Access's jwt-bearer grant (RFC 7523, an ID-JAG in), closed unless VOUCHRYX_CLIENTS is set. It also runs the `client_credentials` grant: an agent enrolled in VOUCHRYX_AGENTS gets its own five-minute credential, bound to a key it proves with DPoP, closed while VOUCHRYX_AGENTS is unset. |
+| POST /v1/token | The exchange. A `subject_token` and an `actor_token` in, plus a DPoP header. Out comes a short-lived JWT with nested `act` and `cnf.jkt`. Since 2026-09-24 the same route also runs Cross App Access's jwt-bearer grant (RFC 7523, an ID-JAG in), closed unless VOUCHRYX_CLIENTS is set. It also runs the `client_credentials` grant: an agent enrolled in VOUCHRYX_AGENTS gets its own five-minute credential, bound to a key it proves with DPoP, closed while VOUCHRYX_AGENTS is unset. From v0.11.0, taking an agent out of the agents file revokes every token it holds at the next reread, and a file of no agents is a valid list that enrols nobody. |
 |---|---|
 | POST /v1/revoke | By `jti` for one token, or by `subject` for every token an agent holds. Both `actor` and `reason` are required, because a revocation nobody can attribute is an outage rather than a decision. With `"ban": true` on a subject it is also a ban: nothing names that party again until the ban is lifted. |
 | POST /v1/revoke/lift | Ends a ban. `subject`, `actor` and `reason` are required, and the subject must be banned. It never un-revokes: what the party held when it was banned stays revoked. |
@@ -4660,7 +4668,7 @@ vouchryx-demo exchange -url http://127.0.0.1:4310 -idp-key idp.pem -kid idp-1 -i
 
 ### A measured run
 
-Measured on 2026-09-27 on the forge lab, with a lab image of vouchryx rather than a published release: a call 0.9 seconds after the subject was revoked was still answered, and one 2.2 seconds after it was refused, and every call after that was refused too. 478 tests, and the repository gates that number against its own suite.
+Measured on 2026-09-27 on the forge lab, with a lab image of vouchryx rather than a published release: a call 0.9 seconds after the subject was revoked was still answered, and one 2.2 seconds after it was refused, and every call after that was refused too. 609 tests, and the repository gates that number against its own suite.
 
 ### A run against a real provider
 
@@ -5508,7 +5516,7 @@ Three edges are built and wired in, and each has been run: Claude Code as an MCP
 
 ## Optional, and it changes nothing when it is absent.
 
-Typryx sits behind [TokenFuse](https://it-rat.com/services/tokenfuse.html)'s MCP broker as a named upstream, so a call an agent makes is priced and recorded there before it ever reaches typryx's own door; the `request.complexity` template maps directly onto that router's own task classes, in shadow mode only, planned rather than built. [Verdryx](https://it-rat.com/services/verdryx.html) can ask typryx for a typed verdict beside its existing LLM judge, opt-in per run, and post a person's label back as the truth; built, and run end to end against typryx v0.5.1 with a local model. A typed answer is a single number a policy can threshold, calibrated against real outcomes rather than assumed honest, and it does not replace the judgement Verdryx already makes. [Wardryx](https://it-rat.com/services/wardryx.html) can read one: `typryx wardryx-proxy` sits in front of it, asks `action.risk_class` about a pending tool call, and adds the answer to the decision request, where a `hold_if_signal` rule may turn it into a hold, which a person releases. Nothing here or in a consumer turns a probability into a deny. The launchers carry it as an opt-in, off by default, from stack-single v1.1.17 and stack-k8s v1.1.23, and it is measured on the stub backend.
+Typryx sits behind [TokenFuse](https://it-rat.com/services/tokenfuse.html)'s MCP broker as a named upstream, so a call an agent makes is priced and recorded there before it ever reaches typryx's own door; the `request.complexity` template maps directly onto that router's own task classes, in shadow mode only, planned rather than built. [Verdryx](https://it-rat.com/services/verdryx.html) can ask typryx for a typed verdict beside its existing LLM judge, opt-in per run, and post a person's label back as the truth; built, and run end to end against typryx v0.5.1 with a local model. A typed answer is a single number a policy can threshold, calibrated against real outcomes rather than assumed honest, and it does not replace the judgement Verdryx already makes. [Wardryx](https://it-rat.com/services/wardryx.html) can read one: `typryx wardryx-proxy` sits in front of it, asks `action.risk_class` about a pending tool call, and adds the answer to the decision request, where a `hold_if_signal` rule may turn it into a hold, which a person releases. Nothing here or in a consumer turns a probability into a deny. The launchers carry it as an opt-in, off by default, from stack-single v1.1.17 and stack-k8s v1.1.23, and it is measured on the stub backend. From v0.7.0 the proxy waits up to 500 ms for an ask by default and can serve counters of the decisions that reached Wardryx with no signal, so a slow backend shows up as a number.
 
 Without it, the rest of the stack behaves exactly as it does today: nothing here is consumed by anything else unless an operator wires it in.
 
@@ -5757,7 +5765,7 @@ Tamper-evident is the easy half, and most audit stores stop there: you can tell 
 
 ## Where this sits today, stated rather than implied.
 
-Trailryx reads the shared agent-event bus and seals it. That was the open gap on this page until 2026-08-27 and it is closed: a dedicated crate maps the envelope the other planes write, `stack-up` runs the sealing routine at 06:57 by default, and the Kubernetes install has a nightly job that packs the ledger and verifies the pack before it exits. It still takes plain OTLP as well, from a collector or straight over the wire, so it stays useful to somebody who has traces and no TAIPANBOX. **Two gaps are left.** The console has no panel for the record plane, so what is sealed is read with the CLI rather than in a browser. Erasure is a library and the demo path today: trailryx-node has no erase command and keeps no payload plane, so an operator cannot yet erase one subject through the shipped binary.
+Trailryx reads the shared agent-event bus and seals it. That was the open gap on this page until 2026-08-27 and it is closed: a dedicated crate maps the envelope the other planes write, `stack-up` runs the sealing routine at 06:57 by default, and the Kubernetes install has a nightly job that packs the ledger and verifies the pack before it exits. It still takes plain OTLP as well, from a collector or straight over the wire, so it stays useful to somebody who has traces and no TAIPANBOX. From 1.8.0 the OTLP mapper gives a Strands agent on Amazon Bedrock AgentCore Runtime one agent id and one run per invocation. **Two gaps are left.** The console has no panel for the record plane, so what is sealed is read with the CLI rather than in a browser. Erasure is a library and the demo path today: trailryx-node has no erase command and keeps no payload plane, so an operator cannot yet erase one subject through the shipped binary.
 
 ## The auditor asks. One answer carries a proof, the other admits it cannot.
 

@@ -82,6 +82,8 @@ Take it, run it, fork it, and never speak to us. That is the point of publishing
 
 You do not have to take our word for it: [install the stack](https://it-rat.com/install.html) in one command, on a box you own or on your laptop, and watch the money plane light up. The four that are not servers, Engram, Qryx, Verdryx and Mockryx, each carry a one-line try-it on their own page.
 
+The current releases are stack-single v1.17.0 and stack-k8s v1.21.0. Both pin tokenfuse v1.30.0, vouchryx v0.11.0, typryx v0.7.0 and trailryx v1.8.0 by digest, and both mint one key per agent, with a rate on every key and a monthly budget on every unit.
+
 ## Back to the home page.
 
 The [home page](https://it-rat.com/index.html) has the eight figures and the people behind them, [the Stack page](https://it-rat.com/stack.html) has every service with its room and its guide, and [the guides index](https://it-rat.com/guides.html) has the field itself.

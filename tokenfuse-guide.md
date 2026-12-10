@@ -126,7 +126,7 @@ Want more than the gateway? [Run the live services locally](https://it-rat.com/s
 
 ### TokenFuse ships as an image, and since v0.4.3 as binaries
 
-The current release is v1.27.1. The image is the way to run it in front of traffic; the binaries, since v0.4.3, are for a laptop and a first look: one file, `TOKENFUSE_UPSTREAM` set, and it listens. Each address always serves the newest release: the asset names carry no version, so a link saved today still works after the next one. No Windows build yet, and saying so is cheaper than a broken link.
+The current release is v1.30.0. The image is the way to run it in front of traffic; the binaries, since v0.4.3, are for a laptop and a first look: one file, `TOKENFUSE_UPSTREAM` set, and it listens. Each address always serves the newest release: the asset names carry no version, so a link saved today still works after the next one. No Windows build yet, and saying so is cheaper than a broken link.
 
 ## What the gateway gained from 1 to 15 October
 
@@ -167,6 +167,12 @@ The whole stack's fortnight, TokenFuse among it, is in [the October changelog](h
 | v1.27.0 | Two more agent-event types, rate_limited and price_fallback, and one incident per caller when a provider keeps refusing the gateway's credential. |
 | v1.27.0 | Each MCP upstream can have a credential of its own, and the caller's own credential is never sent to an upstream. |
 | v1.27.0 | A child run can roll up into a parent run another agent owns only when the person's delegation proves a chain that names the parent's agent. |
+| v1.28.0 | The gateway's connections to model providers and every other outbound service agree a hybrid post-quantum key exchange, every label a run gains is on the event bus, and a call that names no agent leaves the same record a named call does. |
+| v1.28.0 | An operator can pin a tool description they have reviewed, so its honest wording stops labelling runs. |
+| v1.29.0 | The price book carries the vendors' rates read on 2026-12-09, a dated schedule for each row so a price change takes effect on its own day, a lifecycle for retired and rerouted models, and rows for Amazon Nova and gpt-oss on Bedrock in Frankfurt. |
+| v1.29.0 | `tokenfuse cache-floor` prices a workload that sits short of the shortest prompt its platform caches. |
+| v1.30.0 | A static client key speaks for the one agent its identity-map entry names, at the LLM doors and at the MCP broker alike. A key that can speak as many agents must say `"shared": true`, and a map that does not refuses to load. |
+| v1.30.0 | Tool output on the OpenAI chat wire is read in every shape that wire uses, so a run is marked and judged there as it is on the Anthropic wire. |
 
 ## What the default install does not do.
 
