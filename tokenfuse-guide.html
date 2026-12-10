@@ -223,7 +223,7 @@
       <h3>TokenFuse ships as an image, and since v0.4.3 as binaries</h3>
       <div class="dl-row"><a class="pill" href="https://github.com/TAIPANBOX/tokenfuse/pkgs/container/tokenfuse">container image</a><a class="pill" href="https://github.com/TAIPANBOX/tokenfuse/releases">releases</a></div>
       <div class="dl-row" style="margin-top:10px"><a class="pill" href="https://github.com/TAIPANBOX/tokenfuse/releases/latest/download/tokenfuse-x86_64-unknown-linux-musl">Linux x86-64</a><a class="pill" href="https://github.com/TAIPANBOX/tokenfuse/releases/latest/download/tokenfuse-aarch64-unknown-linux-musl">Linux arm64</a><a class="pill" href="https://github.com/TAIPANBOX/tokenfuse/releases/latest/download/tokenfuse-x86_64-apple-darwin">macOS x86-64</a><a class="pill" href="https://github.com/TAIPANBOX/tokenfuse/releases/latest/download/tokenfuse-aarch64-apple-darwin">macOS arm64</a><a class="pill" href="https://github.com/TAIPANBOX/tokenfuse/releases/latest/download/SHA256SUMS">SHA256SUMS</a></div>
-      <p>The current release is v1.27.1. The image is the way to run it in front of traffic; the binaries, since v0.4.3, are for a laptop and a first look: one file, <span class="mono">TOKENFUSE_UPSTREAM</span> set, and it listens. Each address always serves the newest release: the asset names carry no version, so a link saved today still works after the next one. No Windows build yet, and saying so is cheaper than a broken link.</p>
+      <p>The current release is v1.30.0. The image is the way to run it in front of traffic; the binaries, since v0.4.3, are for a laptop and a first look: one file, <span class="mono">TOKENFUSE_UPSTREAM</span> set, and it listens. Each address always serves the newest release: the asset names carry no version, so a link saved today still works after the next one. No Windows build yet, and saying so is cheaper than a broken link.</p>
     </div>
   </div>
 </section>
@@ -283,6 +283,12 @@
           <tr><td>v1.27.0</td><td>Two more agent-event types, rate_limited and price_fallback, and one incident per caller when a provider keeps refusing the gateway's credential.</td></tr>
           <tr><td>v1.27.0</td><td>Each MCP upstream can have a credential of its own, and the caller's own credential is never sent to an upstream.</td></tr>
           <tr><td>v1.27.0</td><td>A child run can roll up into a parent run another agent owns only when the person's delegation proves a chain that names the parent's agent.</td></tr>
+          <tr><td>v1.28.0</td><td>The gateway's connections to model providers and every other outbound service agree a hybrid post-quantum key exchange, every label a run gains is on the event bus, and a call that names no agent leaves the same record a named call does.</td></tr>
+          <tr><td>v1.28.0</td><td>An operator can pin a tool description they have reviewed, so its honest wording stops labelling runs.</td></tr>
+          <tr><td>v1.29.0</td><td>The price book carries the vendors' rates read on 2026-12-09, a dated schedule for each row so a price change takes effect on its own day, a lifecycle for retired and rerouted models, and rows for Amazon Nova and gpt-oss on Bedrock in Frankfurt.</td></tr>
+          <tr><td>v1.29.0</td><td><span class="mono">tokenfuse cache-floor</span> prices a workload that sits short of the shortest prompt its platform caches.</td></tr>
+          <tr><td>v1.30.0</td><td>A static client key speaks for the one agent its identity-map entry names, at the LLM doors and at the MCP broker alike. A key that can speak as many agents must say <span class="mono">"shared": true</span>, and a map that does not refuses to load.</td></tr>
+          <tr><td>v1.30.0</td><td>Tool output on the OpenAI chat wire is read in every shape that wire uses, so a run is marked and judged there as it is on the Anthropic wire.</td></tr>
         </tbody>
       </table>
     </div>
