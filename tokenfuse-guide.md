@@ -2,9 +2,9 @@
 
 # TokenFuse guide
 
-> How TokenFuse works, how to install and configure it, what changed from 1 to 15 October 2026, and what the default install does not do, in full.
+> How TokenFuse works, how to install and configure it, what changed from October to December 2026, and what the default install does not do, in full.
 
-The [TokenFuse room](https://it-rat.com/services/tokenfuse.html) keeps the simulation, the drawing and the common questions. This guide keeps the rest of what the room used to say: how a cap is enforced, where it sits, how to run it, what changed from 1 to 15 October 2026, and what the default install does not do.
+The [TokenFuse room](https://it-rat.com/services/tokenfuse.html) keeps the simulation, the drawing and the common questions. This guide keeps the rest of what the room used to say: how a cap is enforced, where it sits, how to run it, what changed from October to December 2026, and what the default install does not do.
 
 - [At a glance](https://it-rat.com/tokenfuse-guide.html#overview)
 
@@ -17,6 +17,8 @@ The [TokenFuse room](https://it-rat.com/services/tokenfuse.html) keeps the simul
 - [What changed](https://it-rat.com/tokenfuse-guide.html#changes)
 
 - [What changed in November](https://it-rat.com/tokenfuse-guide.html#changes-november)
+
+- [What changed in December](https://it-rat.com/tokenfuse-guide.html#changes-december)
 
 - [Limits](https://it-rat.com/tokenfuse-guide.html#limits)
 
@@ -122,11 +124,17 @@ Run it from [the repository](https://github.com/TAIPANBOX/tokenfuse#-get-started
 
 Then point `ANTHROPIC_BASE_URL` at `localhost:4100` and give your next run a run id and a budget (the x-fuse-run-id and x-fuse-budget-usd headers). A call with no run id is refused with 400 metering_required. That's the whole migration. Behind a launcher, a header above USD 5.00 is lowered to the operator's ceiling unless the operator raises it.
 
+### Agents on Amazon Bedrock keep the AWS SDK
+
+Since v1.33.0 a third door serves `Converse` and `ConverseStream` as the AWS SDKs send them. It is on only when the operator sets `TOKENFUSE_WIRE=converse`, with `TOKENFUSE_UPSTREAM` at the `bedrock-runtime` origin and the Bedrock API key in `TOKENFUSE_UPSTREAM_KEY_FILE`. The agent points `AWS_ENDPOINT_URL_BEDROCK_RUNTIME` at the gateway with `/run/<run-id>` on the end and sends its gateway key as `AWS_BEARER_TOKEN_BEDROCK`; a call signed with SigV4 is refused, because the gateway never forwards a signature.
+
+By default every agent behind the door bills as the one principal behind that key. On main after v1.34.0, `TOKENFUSE_CONVERSE_AUTH=assume-role-per-agent` with `TOKENFUSE_CONVERSE_ROLE_ARN` and `TOKENFUSE_CONVERSE_AWS_CREDENTIALS_FILE` gives each agent its own STS session of that role, so CUR 2.0 names the agent in `line_item_iam_principal`. A call that names no agent bound to its credential is refused with 403.
+
 Want more than the gateway? [Run the live services locally](https://it-rat.com/services/platform.html#run) in one command.
 
 ### TokenFuse ships as an image, and since v0.4.3 as binaries
 
-The current release is v1.30.0. The image is the way to run it in front of traffic; the binaries, since v0.4.3, are for a laptop and a first look: one file, `TOKENFUSE_UPSTREAM` set, and it listens. Each address always serves the newest release: the asset names carry no version, so a link saved today still works after the next one. No Windows build yet, and saying so is cheaper than a broken link.
+The current release is v1.34.0. The image is the way to run it in front of traffic; the binaries, since v0.4.3, are for a laptop and a first look: one file, `TOKENFUSE_UPSTREAM` set, and it listens. Each address always serves the newest release: the asset names carry no version, so a link saved today still works after the next one. No Windows build yet, and saying so is cheaper than a broken link.
 
 ## What the gateway gained from 1 to 15 October
 
@@ -173,6 +181,17 @@ The whole stack's fortnight, TokenFuse among it, is in [the October changelog](h
 | v1.29.0 | `tokenfuse cache-floor` prices a workload that sits short of the shortest prompt its platform caches. |
 | v1.30.0 | A static client key speaks for the one agent its identity-map entry names, at the LLM doors and at the MCP broker alike. A key that can speak as many agents must say `"shared": true`, and a map that does not refuses to load. |
 | v1.30.0 | Tool output on the OpenAI chat wire is read in every shape that wire uses, so a run is marked and judged there as it is on the Anthropic wire. |
+
+## What changed in December
+
+| shipped in | what it does |
+|---|---|
+| v1.31.0 | A cost row of a call served through Amazon Bedrock names AWS as the seller and the invoice issuer and carries the reasoning tokens, and `--spec 1.5` writes the provider columns FOCUS 1.5 defines. |
+| v1.31.0 | A refusal that was already paid for names its price, and the price book says when each rate ends, where calls go after a model retires, and what the cache floor is. |
+| v1.32.0 | The loop detector counts results: a call repeated with a new result is work, six calls in a row that were each made before is a loop whatever they returned, and context growth counts from 8,000 tokens. |
+| v1.33.0 | An opt-in door for Amazon Bedrock's Converse API (`TOKENFUSE_WIRE=converse`), so an agent on the AWS SDK gets the same budget stop, secret scan, tool-call judgement and loop stop as on the other two doors. |
+| v1.34.0 | The delegation door polls the Vouchryx revocation list every 3 seconds instead of every 12, so a revoked or quarantined agent is refused within a few seconds of the decision. |
+| main, after v1.34.0 | The Converse door can bill each agent as its own AWS principal: with `TOKENFUSE_CONVERSE_AUTH=assume-role-per-agent` the gateway asks STS for a session of one role per agent and signs each call under it, so the AWS bill names the agent. |
 
 ## What the default install does not do.
 

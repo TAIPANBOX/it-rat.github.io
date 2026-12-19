@@ -2,9 +2,9 @@
 
 # Wardryx guide
 
-> How Wardryx decides allow, deny or hold, how to run it, what changed from 1 to 15 October 2026, and what is open by default.
+> How Wardryx decides allow, deny or hold, how to run it, what changed from October to December 2026, and what is open by default.
 
-The [Wardryx room](https://it-rat.com/services/wardryx.html) keeps the simulation, the drawing and the common questions. This guide keeps the rest of what the room used to say: how a hold is resolved, the modes and the outage choice, where it sits, how to run it, what changed from 1 to 15 October 2026, and its limits.
+The [Wardryx room](https://it-rat.com/services/wardryx.html) keeps the simulation, the drawing and the common questions. This guide keeps the rest of what the room used to say: how a hold is resolved, the modes and the outage choice, where it sits, how to run it, what changed from October to December 2026, and its limits.
 
 - [At a glance](https://it-rat.com/wardryx-guide.html#overview)
 
@@ -18,13 +18,15 @@ The [Wardryx room](https://it-rat.com/services/wardryx.html) keeps the simulatio
 
 - [What changed in November](https://it-rat.com/wardryx-guide.html#changes-november)
 
+- [What changed in December](https://it-rat.com/wardryx-guide.html#changes-december)
+
 - [Limits](https://it-rat.com/wardryx-guide.html#limits)
 
 ## Wardryx at a glance.
 
 - **Deterministic allow, deny or hold, with a human on the expensive actions.**
 
-- **Status:** v2.8.0, surface frozen at 1.0 · main is supported.
+- **Status:** v2.9.0, surface frozen at 1.0 · main is supported.
 
 - **Core:** Go 1.27 · deterministic PDP. **API:** POST /v1/decide on :8090.
 
@@ -164,6 +166,12 @@ The whole stack's fortnight, Wardryx among it, is in [the October changelog](htt
 | v2.5.1 | The policy archive is created with directory mode 0750 and file mode 0640, so the account that runs wardryx replay can read it from the group of the account that writes it. An archive written before keeps its modes until an operator widens it. |
 | v2.7.0 | The person who decides a held call can read its arguments first, sealed to the console's key, with secrets and personal data hidden by fixed rules. Nothing changes until a preview key is set. |
 | v2.8.0 | Every hold has an end: a person decides it, wardryx closes it as expired once it has waited WARDRYX_HOLD_TTL (24 hours unless set, from 1 to 168 hours), or the held agent withdraws it. Neither closure mints a token, so the held call stays refused. An admin key cancels nothing. |
+
+## What changed in December
+
+| shipped in | what it does |
+|---|---|
+| v2.9.0 | The agent-token revocation list is polled every 3 seconds by default instead of every 30, on a setting of its own, `WARDRYX_AGENT_TOKEN_REVOCATION_INTERVAL_SECONDS` (1 to 30). The key set is still read every 30 seconds, and a value outside the range, or the setting without the revocation list, refuses the start. |
 
 ## What is open by default.
 

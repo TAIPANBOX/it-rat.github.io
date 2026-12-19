@@ -34,7 +34,7 @@ The TokenFuse gateway polls the list, and so does Wardryx from 2.3.0; no other e
 
 ### On the next poll
 
-Revoking takes effect at each enforcement point on its next poll, 12 seconds by default at the gateway, and a call admitted before it is not pulled back. [In the guide](https://it-rat.com/vouchryx-guide.html#limits)
+Revoking takes effect at each enforcement point on its next poll, every 3 seconds by default at the gateway and at Wardryx, and a call admitted before it is not pulled back. [In the guide](https://it-rat.com/vouchryx-guide.html#limits)
 
 ### Timed on a lab image
 
@@ -48,7 +48,7 @@ The revocation timing was measured on 2026-09-27 on the forge lab, with a lab im
 A key names nobody and ends nowhere. This mints a short-lived token that says which human the agent is acting for, in a nested `act` claim, bound to the caller's own key so a copy of the token is useless. When the delegation should end, one revocation ends it at every enforcement point on its next poll of the list, rather than waiting for an expiry. Today the TokenFuse gateway polls that list, and so does Wardryx (from 2.3.0, when it is given the list's address); no other enforcement point does yet.
 
 **Q: What happens to a token that is already in flight when we revoke it?**
-Its next use is refused. The TokenFuse gateway polls the revocation list every 12 seconds by default (Wardryx every 30) and refuses anything on it, so the token's own expiry has no say; a call admitted before that poll is not pulled back, and a door that cannot reach the list keeps the last one it fetched and, past a minute, refuses by default. Measured on a live box: a proven chain answered 200, and after the revoke the same token answered 401.
+Its next use is refused. The TokenFuse gateway and Wardryx poll the revocation list every 3 seconds by default and refuse anything on it, so the token's own expiry has no say; a call admitted before that poll is not pulled back, and a door that cannot reach the list keeps the last one it fetched and, past a minute, refuses by default. Measured on a live box: a proven chain answered 200, and after the revoke the same token answered 401.
 
 **Q: Does this replace the delegation chain in the Passport?**
 No, it is the half the Passport spec deliberately leaves out. The spec says plainly that it names an agent without proving possession, and records who acted for whom without saying when. This provides both, and the record still lives where it lived.

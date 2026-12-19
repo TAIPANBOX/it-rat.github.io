@@ -150,7 +150,7 @@ Each agent has its own identifier, and a key is bound to the identities it may s
 
 When an agent acts for a person, it carries a short-lived token bound to its own key ([Vouchryx](https://it-rat.com/services/vouchryx.html)), so a stolen token is useless without that key. Delegation can only narrow on the way down a chain, never widen.
 
-A revocation wins over whatever the token says about its own expiry: the gateway refuses the token once its next poll of the revocation list lands, every 12 seconds by default. On Google Cloud on 14 October, with the poll set to one second, a revoked delegation was refused 1.5 seconds later.
+A revocation wins over whatever the token says about its own expiry: the gateway refuses the token once its next poll of the revocation list lands, every 3 seconds by default since TokenFuse v1.34.0. On Google Cloud on 14 October, with the poll set to one second, a revoked delegation was refused 1.5 seconds later.
 
 Agent tokens are the default now, not an option. In the shipped Docker Compose launcher (from stack-single 1.3.0, released 2026-10-19) the gateway and the MCP broker require an agent's own token, a static key is admitted only when its id is on a named list and is refused with 401 otherwise, and vouchryx, which issues the tokens, starts on every default box. The Kubernetes launcher does the same from 1.5.0. On a stack-single box one agent can be enrolled for a token so far; the others stay on the list until the registry takes more than one.
 
