@@ -177,14 +177,14 @@
       "markdown": "https://it-rat.com/tokenfuse-guide.md",
       "title": "TokenFuse guide",
       "kind": "guide",
-      "description": "How TokenFuse works, how to install and configure it, what changed from 1 to 15 October 2026, and what the default install does not do, in full."
+      "description": "How TokenFuse works, how to install and configure it, what changed from October to December 2026, and what the default install does not do, in full."
     },
     {
       "url": "https://it-rat.com/costcrew-guide.html",
       "markdown": "https://it-rat.com/costcrew-guide.md",
       "title": "CostCrew guide",
       "kind": "guide",
-      "description": "How CostCrew works, how to install and configure it, what changed from 1 to 15 October 2026, and its limits, in full."
+      "description": "How CostCrew works, how to install and configure it, what changed from October to December 2026, and its limits, in full."
     },
     {
       "url": "https://it-rat.com/pocket-guide.html",
@@ -198,7 +198,7 @@
       "markdown": "https://it-rat.com/wardryx-guide.md",
       "title": "Wardryx guide",
       "kind": "guide",
-      "description": "How Wardryx decides allow, deny or hold, how to run it, what changed from 1 to 15 October 2026, and what is open by default."
+      "description": "How Wardryx decides allow, deny or hold, how to run it, what changed from October to December 2026, and what is open by default."
     },
     {
       "url": "https://it-rat.com/idryx-guide.html",
@@ -219,7 +219,7 @@
       "markdown": "https://it-rat.com/vouchryx-guide.md",
       "title": "Vouchryx guide",
       "kind": "guide",
-      "description": "How Vouchryx proves and ends an agent's delegation, its seven endpoints, how to run and configure it, what changed in October and November 2026, and its limits."
+      "description": "How Vouchryx proves and ends an agent's delegation, its eight endpoints, how to run and configure it, what changed from October to December, and its limits."
     },
     {
       "url": "https://it-rat.com/qryx-guide.html",
@@ -289,7 +289,7 @@
       "markdown": "https://it-rat.com/services/tokenfuse.md",
       "title": "TokenFuse, the money plane",
       "kind": "service",
-      "description": "A drop-in gateway that gives every agent run a budget and answers 402 when it is crossed. Anthropic and OpenAI wires, proven on three clouds and on premises."
+      "description": "A drop-in gateway that gives every agent run a budget and answers 402 when it is crossed, on the Anthropic, OpenAI and Amazon Bedrock Converse wires."
     },
     {
       "url": "https://it-rat.com/services/costcrew.html",

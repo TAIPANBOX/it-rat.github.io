@@ -2,9 +2,9 @@
 
 # CostCrew guide
 
-> How CostCrew works, how to install and configure it, what changed from 1 to 15 October 2026, and its limits, in full.
+> How CostCrew works, how to install and configure it, what changed from October to December 2026, and its limits, in full.
 
-The [CostCrew room](https://it-rat.com/services/costcrew.html) keeps the console, the drawing of one finding end to end, and the common questions. This guide keeps the rest of what the room used to say: how the work moves, how to run and configure it, what changed from 1 to 15 October 2026, and its limits.
+The [CostCrew room](https://it-rat.com/services/costcrew.html) keeps the console, the drawing of one finding end to end, and the common questions. This guide keeps the rest of what the room used to say: how the work moves, how to run and configure it, what changed from October to December 2026, and its limits.
 
 - [At a glance](https://it-rat.com/costcrew-guide.html#overview)
 
@@ -17,6 +17,8 @@ The [CostCrew room](https://it-rat.com/services/costcrew.html) keeps the console
 - [Running it](https://it-rat.com/costcrew-guide.html#run)
 
 - [What changed](https://it-rat.com/costcrew-guide.html#changes)
+
+- [November and December](https://it-rat.com/costcrew-guide.html#changes-december)
 
 - [Limits](https://it-rat.com/costcrew-guide.html#limits)
 
@@ -128,7 +130,7 @@ The hire form collects what a Passport needs, so an analyst joins the crew and t
 
 ### It says what it cannot do
 
-Per-agent attribution of AI spend is not possible from an invoice: the charge carries a model and a workload, not an agent. It becomes possible when the calls go through TokenFuse, and until then the console does not pretend. It now reads a cloud bill too: of the eighteen connectors in its catalogue, thirteen are built (the AWS, Azure and GCP billing exports as FOCUS folders, the TokenFuse FOCUS export, the Anthropic and OpenAI usage reports, SaaS seats, three rightsizing and three budget-recommendation readers) and five are specified with their endpoint and not written. The catalogue says which is which, per entry, and so does this page.
+Per-agent attribution of AI spend is not possible from an invoice: the charge carries a model and a workload, not an agent. It becomes possible when the calls go through TokenFuse, and until then the console does not pretend. It now reads a cloud bill too: of the nineteen connectors in its catalogue, fourteen are built (the AWS CUR 2.0 bill, the AWS, Azure and GCP billing exports as FOCUS folders, the TokenFuse FOCUS export, the Anthropic and OpenAI usage reports, SaaS seats, three rightsizing and three budget-recommendation readers) and five are specified with their endpoint and not written. The catalogue says which is which, per entry, and so does this page.
 
 ## One binary, one directory.
 
@@ -146,7 +148,7 @@ go install github.com/TAIPANBOX/costcrew/cmd/costcrew@latest
 
 ### A measured run
 
-Measured on a box behind a home router on 2026-09-17: the crew ran beside the single-machine stack through a gateway door of its own, one real model call was settled at USD 0.05811 and the next was refused by a monthly cap set centrally, and the notifier mailed the crew's findings with the owner taken from a passport. The same run found the runner reporting its own estimate as spent, five times under the gateway's settlement, and an import of the box's real AI spend refused by an empty severity field; both were fixed in v0.2.1. No reader for a cloud bill existed then, so the crew worked the generated estate; the current release is v0.11.0, and it reads the AWS, Azure and GCP billing exports.
+Measured on a box behind a home router on 2026-09-17: the crew ran beside the single-machine stack through a gateway door of its own, one real model call was settled at USD 0.05811 and the next was refused by a monthly cap set centrally, and the notifier mailed the crew's findings with the owner taken from a passport. The same run found the runner reporting its own estimate as spent, five times under the gateway's settlement, and an import of the box's real AI spend refused by an empty severity field; both were fixed in v0.2.1. No reader for a cloud bill existed then, so the crew worked the generated estate; the current release is v0.12.0, and it reads the AWS, Azure and GCP billing exports and sets the AWS CUR 2.0 bill beside the gateway's own journal per agent, model and region.
 
 ### The supervisor settles what it may
 
@@ -173,19 +175,29 @@ The repository gates more than its suite: every scenario written in the language
 | v0.6.0 | A cost decision the crew recommends can be announced before it lands. Only the owner can confirm it, and a day that matches the announcement is not raised as an anomaly. |
 | v0.7.0 | A FOCUS 1.1 file of agent spend, by agent, unit, model and credential, for a FinOps platform's custom ingress (the costcrew-cloudability binary in the image). |
 
+## What changed in November and December
+
+| shipped in | what it does |
+|---|---|
+| v0.10.1 | Built with Go 1.27.3 for GO-2026-6809, and the cadence page says what the platform does. |
+| v0.10.2 | Built with Go 1.27.4 for GO-2026-6859. No route, flag, setting or stored state changes. |
+| v0.11.0 | The Azure Cost Management FOCUS reader, a demo mode that spends nothing, and two import paths that could lose or refuse data, fixed. |
+| v0.12.0 | The AWS bill set beside the gateway's journal: the `aws-cur2` connector reads a CUR 2.0 export, and `/reconciliation/aws` shows usage per agent, model and region against what the gateway recorded, through a third gateway door for Bedrock. |
+| v0.12.0 | An AI-desk anomaly carries the gateway's own signals, so triage can tell a runaway agent from a price change, a misconfiguration and a stolen key. |
+
 ## What it does not do.
 
 - **On your bill it enforces nothing at all:** it watches spend, it does not spend, and it stops nothing out there.
 
 - Per-agent attribution of AI spend is not possible from an invoice: the charge carries a model and a workload, not an agent. It becomes possible when the calls go through TokenFuse, and until then the console does not pretend.
 
-- Of the eighteen connectors in its catalogue, thirteen are built and five are specified with their endpoint and not written.
+- Of the nineteen connectors in its catalogue, fourteen are built and five are specified with their endpoint and not written.
 
 - The supervisor pass, which applies an analyst's own option by itself, is tested.
 
 - The AWS reader was proven on a real export, the GCP one against a hand-written file, and sign-in against an identity provider run inside the tests.
 
-- Release gates through v0.11.0 run on the generated estate and on test fixtures.
+- Release gates through v0.12.0 run on the generated estate and on test fixtures.
 
 - The FOCUS 1.1 file of agent spend has been in the image since v0.7.0, as the costcrew-cloudability binary.
 

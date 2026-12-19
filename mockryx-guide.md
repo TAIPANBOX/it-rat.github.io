@@ -20,6 +20,8 @@ The [Mockryx room](https://it-rat.com/services/mockryx.html) keeps the fire dril
 
 - [What changed in November](https://it-rat.com/mockryx-guide.html#changes-november)
 
+- [What changed in December](https://it-rat.com/mockryx-guide.html#changes-december)
+
 - [Limits](https://it-rat.com/mockryx-guide.html#limits)
 
 ## Mockryx at a glance.
@@ -117,7 +119,7 @@ Every one of those addresses always serves the newest release, so a link saved t
 
 ## Four drills added in v0.2.2
 
-These four drills shipped in v0.2.2. The current release is v0.5.1.
+These four drills shipped in v0.2.2. The current release is v0.6.0.
 
 | drill | what it rehearses |
 |---|---|
@@ -133,6 +135,14 @@ What changed from 1 to 15 October 2026, release by release, is in [the stack's c
 | shipped in | what it does |
 |---|---|
 | v0.4.0 | Three game-day drills for a provider that is up but failing (a 5xx, a rate limit and a timeout), and a loopback-only local stub they run against. |
+| v0.5.0 | A drill for the hold both stacks put on a tool call nothing grants, and a key of the MCP broker's own, so the broker drills run against a broker that requires one. |
+| v0.5.1 | Five drills that waited for Heraldyx one step too late now wait in the step it reacts to, so a healthy stack no longer reports a false finding. |
+
+## What changed in December
+
+| shipped in | what it does |
+|---|---|
+| v0.6.0 | A drill waits out the gateway's own rate limit instead of reading it as a guardrail's answer: on a `429 rate_limited` it waits the `Retry-After` the gateway gives (at most 10 seconds) and sends the same step again, so the drills run on the gateway's default per-key rate. |
 
 ## What it does not do.
 

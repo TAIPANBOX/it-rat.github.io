@@ -80,7 +80,7 @@
   </div>
 </section>
 
-<section class="sec gtoc-sec"><div class="wrap"><nav class="gtoc" aria-label="On this page"><div class="kicker">on this page</div><ol><li><a href="#overview">At a glance</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#what-it-proves">What it proves</a></li><li><a href="#where-it-sits">Where it sits</a></li><li><a href="#run">Running it</a></li><li><a href="#changes">What changed</a></li><li><a href="#changes-november">What changed in November</a></li><li><a href="#limits">Limits</a></li></ol></nav></div></section>
+<section class="sec gtoc-sec"><div class="wrap"><nav class="gtoc" aria-label="On this page"><div class="kicker">on this page</div><ol><li><a href="#overview">At a glance</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#what-it-proves">What it proves</a></li><li><a href="#where-it-sits">Where it sits</a></li><li><a href="#run">Running it</a></li><li><a href="#changes">What changed</a></li><li><a href="#changes-november">What changed in November</a></li><li><a href="#changes-december">What changed in December</a></li><li><a href="#limits">Limits</a></li></ol></nav></div></section>
 
 <section class="sec" id="overview" style="padding-top:14px">
   <div class="wrap">
@@ -187,7 +187,7 @@
       <h2>Four drills added in v0.2.2</h2>
     </div>
     <div class="prose rv">
-      <p>These four drills shipped in v0.2.2. The current release is v0.5.1.</p>
+      <p>These four drills shipped in v0.2.2. The current release is v0.6.0.</p>
     </div>
     <div class="tbl-scroll rv" style="margin-top:18px">
       <table class="tbl">
@@ -217,6 +217,25 @@
         <thead><tr><th>shipped in</th><th>what it does</th></tr></thead>
         <tbody>
           <tr><td>v0.4.0</td><td>Three game-day drills for a provider that is up but failing (a 5xx, a rate limit and a timeout), and a loopback-only local stub they run against.</td></tr>
+          <tr><td>v0.5.0</td><td>A drill for the hold both stacks put on a tool call nothing grants, and a key of the MCP broker's own, so the broker drills run against a broker that requires one.</td></tr>
+          <tr><td>v0.5.1</td><td>Five drills that waited for Heraldyx one step too late now wait in the step it reacts to, so a healthy stack no longer reports a false finding.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="changes-december" style="padding-top:14px">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">December 2026</div>
+      <h2>What changed in December</h2>
+    </div>
+    <div class="tbl-scroll rv">
+      <table class="tbl">
+        <thead><tr><th>shipped in</th><th>what it does</th></tr></thead>
+        <tbody>
+          <tr><td>v0.6.0</td><td>A drill waits out the gateway's own rate limit instead of reading it as a guardrail's answer: on a <span class="mono">429 rate_limited</span> it waits the <span class="mono">Retry-After</span> the gateway gives (at most 10 seconds) and sends the same step again, so the drills run on the gateway's default per-key rate.</td></tr>
         </tbody>
       </table>
     </div>
