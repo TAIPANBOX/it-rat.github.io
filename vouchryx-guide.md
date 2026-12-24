@@ -28,7 +28,7 @@ The [Vouchryx room](https://it-rat.com/services/vouchryx.html) keeps the loop dr
 
 ## Vouchryx at a glance.
 
-- **Status:** v1.0.1 · the contract in COMPATIBILITY.md holds for all of 1.x.
+- **Status:** v1.0.2 · the contract in COMPATIBILITY.md holds for all of 1.x.
 
 - **Core:** Go 1.27 · ES256, one runtime dependency.
 
@@ -134,7 +134,7 @@ One phase of the run failed, rotation. The provider's new key was in its publish
 
 ## What changed in December
 
-The first stable release, 1.0.0, and a patch inside its contract. `COMPATIBILITY.md` in the repository lists what 1.x promises.
+The first stable release, 1.0.0, and two patches inside its contract. `COMPATIBILITY.md` in the repository lists what 1.x promises.
 
 | shipped in | what it does |
 |---|---|
@@ -146,6 +146,7 @@ The first stable release, 1.0.0, and a patch inside its contract. `COMPATIBILITY
 | v1.0.0 | The agents file is read again every five seconds by default (`VOUCHRYX_AGENTS_RELOAD_SECONDS`), and the TokenFuse gateway and Wardryx poll the list every 3 seconds. |
 | v1.0.1 | A scoped revoke key holds at most 1,000 live entries under its prefix, so a leak of a narrow key can no longer fill the list every door polls. |
 | v1.0.1 | A Cross App Access assertion, and a peer site's agent token, is spent only once a token is issued, so a refused redemption no longer burns it. |
+| v1.0.2 | Built with Go 1.27.5. No route, setting or stored state changes. |
 
 ## What it does not do.
 
