@@ -2,8 +2,8 @@
   "_": "Where demo/ came from. Checked by scripts/demo-bundle-current.sh; written by scripts/refresh-demo.sh. Do not edit by hand.",
   "source": "TAIPANBOX/genaryx",
   "path": "apps/web",
-  "commit": "879a48f98a06e6f83114ed6237282a64d8bf7436",
-  "bundle": "assets/index-BWOtN9gc.js",
-  "stylesheet": "assets/index-74D23Gde.css",
+  "commit": "61793d134b6a0da07ea73d72ddc8997bba62b6c6",
+  "bundle": "assets/index-CVSGbqgM.js",
+  "stylesheet": "assets/index-kLBchhnY.css",
   "built_with": "npm run build:demo"
 }
