@@ -96,7 +96,7 @@
     </div>
     <div class="prose rv">
       <ul>
-        <li><span><b>Status:</b> v1.0.1 &#183; the contract in COMPATIBILITY.md holds for all of 1.x.</span></li>
+        <li><span><b>Status:</b> v1.0.2 &#183; the contract in COMPATIBILITY.md holds for all of 1.x.</span></li>
         <li><span><b>Core:</b> Go 1.27 &#183; ES256, one runtime dependency.</span></li>
         <li><span><b>API:</b> POST /v1/token on :4310.</span></li>
         <li><span><b>Tokens:</b> 300s by default, capped at 3600.</span></li>
@@ -238,7 +238,7 @@
     <div class="sec-head rv">
       <div class="kicker">December 2026</div>
       <h2>What changed in December</h2>
-      <p class="lede">The first stable release, 1.0.0, and a patch inside its contract. <span class="mono">COMPATIBILITY.md</span> in the repository lists what 1.x promises.</p>
+      <p class="lede">The first stable release, 1.0.0, and two patches inside its contract. <span class="mono">COMPATIBILITY.md</span> in the repository lists what 1.x promises.</p>
     </div>
     <div class="tbl-scroll rv">
       <table class="tbl">
@@ -252,6 +252,7 @@
           <tr><td>v1.0.0</td><td>The agents file is read again every five seconds by default (<span class="mono">VOUCHRYX_AGENTS_RELOAD_SECONDS</span>), and the TokenFuse gateway and Wardryx poll the list every 3 seconds.</td></tr>
           <tr><td>v1.0.1</td><td>A scoped revoke key holds at most 1,000 live entries under its prefix, so a leak of a narrow key can no longer fill the list every door polls.</td></tr>
           <tr><td>v1.0.1</td><td>A Cross App Access assertion, and a peer site's agent token, is spent only once a token is issued, so a refused redemption no longer burns it.</td></tr>
+          <tr><td>v1.0.2</td><td>Built with Go 1.27.5. No route, setting or stored state changes.</td></tr>
         </tbody>
       </table>
     </div>

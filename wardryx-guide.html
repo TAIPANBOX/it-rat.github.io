@@ -91,7 +91,7 @@
     <div class="prose rv">
       <ul>
         <li><span><b>Deterministic allow, deny or hold, with a human on the expensive actions.</b></span></li>
-        <li><span><b>Status:</b> v2.9.0, surface frozen at 1.0 &#183; main is supported.</span></li>
+        <li><span><b>Status:</b> v2.10.0, surface frozen at 1.0 &#183; main is supported.</span></li>
         <li><span><b>Core:</b> Go 1.27 &#183; deterministic PDP. <b>API:</b> POST /v1/decide on :8090.</span></li>
         <li><span><b>Rules:</b> deny_tool &#183; allow_tool &#183; allow_models &#183; allow_domains &#183; max_steps &#183; deny_if_unattested &#183; require_identity_source &#183; max_chain_depth &#183; require_root_principal &#183; deny_if_chain_unproven &#183; deny_above_usd &#183; require_human_above_usd &#183; hold_if_signal.</span></li>
         <li><span><b>Lineage:</b> PDP/PEP &#183; XACML's good ideas.</span></li>
@@ -306,6 +306,7 @@
         <thead><tr><th>shipped in</th><th>what it does</th></tr></thead>
         <tbody>
           <tr><td>v2.9.0</td><td>The agent-token revocation list is polled every 3 seconds by default instead of every 30, on a setting of its own, <span class="mono">WARDRYX_AGENT_TOKEN_REVOCATION_INTERVAL_SECONDS</span> (1 to 30). The key set is still read every 30 seconds, and a value outside the range, or the setting without the revocation list, refuses the start.</td></tr>
+          <tr><td>v2.10.0</td><td>An approval for the cost of a call no longer lets it past a missing risk signal: a call held on its signal stays held at any price until that very call is approved. A rule on <span class="mono">*</span> reaches every agent id, and a policy list that holds only blanks is refused when the policy is written.</td></tr>
         </tbody>
       </table>
     </div>

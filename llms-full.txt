@@ -1664,7 +1664,7 @@ Three published conclusions. That throughput collapses past 64 concurrent caller
 Yes, on purpose. On 2026-09-23 a small box running the single-machine install had its plug pulled with two agents calling. It came back by itself, every container restarted, the record's packs from before and after the cut both verified, and no event line was torn. Process death is measured at a larger count: 120 processes killed with SIGKILL mid-write on apfs, ext4 and xfs, with not one acknowledged record lost.
 
 **Q: Why publish the things that went wrong?**
-Because a repository whose history only records its successes is a repository whose claims cannot be checked. The deployment ledger for the cluster now holds 172 entries and 89 of them are our own mistakes rather than platform behaviour, and that ratio is what makes the other classifications worth believing.
+Because a repository whose history only records its successes is a repository whose claims cannot be checked. The deployment ledger for the cluster now holds 173 entries and 90 of them are our own mistakes rather than platform behaviour, and that ratio is what makes the other classifications worth believing.
 
 
 ---
@@ -2145,7 +2145,7 @@ Take it, run it, fork it, and never speak to us. That is the point of publishing
 
 You do not have to take our word for it: [install the stack](https://it-rat.com/install.html) in one command, on a box you own or on your laptop, and watch the money plane light up. The four that are not servers, Engram, Qryx, Verdryx and Mockryx, each carry a one-line try-it on their own page.
 
-The current releases are stack-single v1.18.0 and stack-k8s v1.21.0. stack-single v1.18.0 pins tokenfuse v1.34.0, vouchryx v1.0.0, wardryx v2.9.0, typryx v0.7.0 and trailryx v1.8.0 by digest, and its doors poll the revocation list every 3 seconds; stack-k8s v1.21.0 pins tokenfuse v1.30.0, vouchryx v0.11.0, typryx v0.7.0 and trailryx v1.8.0. Both mint one key per agent, with a rate on every key and a monthly budget on every unit.
+The current releases are stack-single v1.21.0 and stack-k8s v1.25.0. Both pin tokenfuse v1.35.0, vouchryx v1.0.2, wardryx v2.10.0, typryx v0.7.2 and trailryx v1.8.0, and their doors poll the revocation list every 3 seconds. Both mint one key per agent, with a rate on every key and a monthly budget on every unit.
 
 ## Back to the home page.
 
@@ -3526,13 +3526,13 @@ Then point `ANTHROPIC_BASE_URL` at `localhost:4100` and give your next run a run
 
 Since v1.33.0 a third door serves `Converse` and `ConverseStream` as the AWS SDKs send them. It is on only when the operator sets `TOKENFUSE_WIRE=converse`, with `TOKENFUSE_UPSTREAM` at the `bedrock-runtime` origin and the Bedrock API key in `TOKENFUSE_UPSTREAM_KEY_FILE`. The agent points `AWS_ENDPOINT_URL_BEDROCK_RUNTIME` at the gateway with `/run/<run-id>` on the end and sends its gateway key as `AWS_BEARER_TOKEN_BEDROCK`; a call signed with SigV4 is refused, because the gateway never forwards a signature.
 
-By default every agent behind the door bills as the one principal behind that key. On main after v1.34.0, `TOKENFUSE_CONVERSE_AUTH=assume-role-per-agent` with `TOKENFUSE_CONVERSE_ROLE_ARN` and `TOKENFUSE_CONVERSE_AWS_CREDENTIALS_FILE` gives each agent its own STS session of that role, so CUR 2.0 names the agent in `line_item_iam_principal`. A call that names no agent bound to its credential is refused with 403.
+By default every agent behind the door bills as the one principal behind that key. Since v1.35.0, `TOKENFUSE_CONVERSE_AUTH=assume-role-per-agent` with `TOKENFUSE_CONVERSE_ROLE_ARN` and `TOKENFUSE_CONVERSE_AWS_CREDENTIALS_FILE` gives each agent its own STS session of that role, so CUR 2.0 names the agent in `line_item_iam_principal`. A call that names no agent bound to its credential is refused with 403.
 
 Want more than the gateway? [Run the live services locally](https://it-rat.com/services/platform.html#run) in one command.
 
 ### TokenFuse ships as an image, and since v0.4.3 as binaries
 
-The current release is v1.34.0. The image is the way to run it in front of traffic; the binaries, since v0.4.3, are for a laptop and a first look: one file, `TOKENFUSE_UPSTREAM` set, and it listens. Each address always serves the newest release: the asset names carry no version, so a link saved today still works after the next one. No Windows build yet, and saying so is cheaper than a broken link.
+The current release is v1.35.0. The image is the way to run it in front of traffic; the binaries, since v0.4.3, are for a laptop and a first look: one file, `TOKENFUSE_UPSTREAM` set, and it listens. Each address always serves the newest release: the asset names carry no version, so a link saved today still works after the next one. No Windows build yet, and saying so is cheaper than a broken link.
 
 ## What the gateway gained from 1 to 15 October
 
@@ -3589,7 +3589,8 @@ The whole stack's fortnight, TokenFuse among it, is in [the October changelog](h
 | v1.32.0 | The loop detector counts results: a call repeated with a new result is work, six calls in a row that were each made before is a loop whatever they returned, and context growth counts from 8,000 tokens. |
 | v1.33.0 | An opt-in door for Amazon Bedrock's Converse API (`TOKENFUSE_WIRE=converse`), so an agent on the AWS SDK gets the same budget stop, secret scan, tool-call judgement and loop stop as on the other two doors. |
 | v1.34.0 | The delegation door polls the Vouchryx revocation list every 3 seconds instead of every 12, so a revoked or quarantined agent is refused within a few seconds of the decision. |
-| main, after v1.34.0 | The Converse door can bill each agent as its own AWS principal: with `TOKENFUSE_CONVERSE_AUTH=assume-role-per-agent` the gateway asks STS for a session of one role per agent and signs each call under it, so the AWS bill names the agent. |
+| v1.35.0 | The Converse door can bill each agent as its own AWS principal: with `TOKENFUSE_CONVERSE_AUTH=assume-role-per-agent` the gateway asks STS for a session of one role per agent and signs each call under it, so the AWS bill names the agent. |
+| v1.35.0 | An operator's Amazon Bedrock Guardrail runs on every Converse call, with its charge reserved before the call and settled in the budget. A key in the identity map may name its own rate and concurrency limits. |
 
 ## What the default install does not do.
 
@@ -3774,7 +3775,7 @@ go install github.com/TAIPANBOX/costcrew/cmd/costcrew@latest
 
 ### A measured run
 
-Measured on a box behind a home router on 2026-09-17: the crew ran beside the single-machine stack through a gateway door of its own, one real model call was settled at USD 0.05811 and the next was refused by a monthly cap set centrally, and the notifier mailed the crew's findings with the owner taken from a passport. The same run found the runner reporting its own estimate as spent, five times under the gateway's settlement, and an import of the box's real AI spend refused by an empty severity field; both were fixed in v0.2.1. No reader for a cloud bill existed then, so the crew worked the generated estate; the current release is v0.12.0, and it reads the AWS, Azure and GCP billing exports and sets the AWS CUR 2.0 bill beside the gateway's own journal per agent, model and region.
+Measured on a box behind a home router on 2026-09-17: the crew ran beside the single-machine stack through a gateway door of its own, one real model call was settled at USD 0.05811 and the next was refused by a monthly cap set centrally, and the notifier mailed the crew's findings with the owner taken from a passport. The same run found the runner reporting its own estimate as spent, five times under the gateway's settlement, and an import of the box's real AI spend refused by an empty severity field; both were fixed in v0.2.1. No reader for a cloud bill existed then, so the crew worked the generated estate; the current release is v0.12.1, and it reads the AWS, Azure and GCP billing exports and sets the AWS CUR 2.0 bill beside the gateway's own journal per agent, model and region.
 
 ### The supervisor settles what it may
 
@@ -3810,6 +3811,7 @@ The repository gates more than its suite: every scenario written in the language
 | v0.11.0 | The Azure Cost Management FOCUS reader, a demo mode that spends nothing, and two import paths that could lose or refuse data, fixed. |
 | v0.12.0 | The AWS bill set beside the gateway's journal: the `aws-cur2` connector reads a CUR 2.0 export, and `/reconciliation/aws` shows usage per agent, model and region against what the gateway recorded, through a third gateway door for Bedrock. |
 | v0.12.0 | An AI-desk anomaly carries the gateway's own signals, so triage can tell a runaway agent from a price change, a misconfiguration and a stolen key. |
+| v0.12.1 | Built with Go 1.27.5. No route, flag, setting or stored state changes. |
 
 ## What it does not do.
 
@@ -3823,7 +3825,7 @@ The repository gates more than its suite: every scenario written in the language
 
 - The AWS reader was proven on a real export, the GCP one against a hand-written file, and sign-in against an identity provider run inside the tests.
 
-- Release gates through v0.12.0 run on the generated estate and on test fixtures.
+- Release gates through v0.12.1 run on the generated estate and on test fixtures.
 
 - The FOCUS 1.1 file of agent spend has been in the image since v0.7.0, as the costcrew-cloudability binary.
 
@@ -4017,7 +4019,7 @@ The [Wardryx room](https://it-rat.com/services/wardryx.html) keeps the simulatio
 
 - **Deterministic allow, deny or hold, with a human on the expensive actions.**
 
-- **Status:** v2.9.0, surface frozen at 1.0 · main is supported.
+- **Status:** v2.10.0, surface frozen at 1.0 · main is supported.
 
 - **Core:** Go 1.27 · deterministic PDP. **API:** POST /v1/decide on :8090.
 
@@ -4163,6 +4165,7 @@ The whole stack's fortnight, Wardryx among it, is in [the October changelog](htt
 | shipped in | what it does |
 |---|---|
 | v2.9.0 | The agent-token revocation list is polled every 3 seconds by default instead of every 30, on a setting of its own, `WARDRYX_AGENT_TOKEN_REVOCATION_INTERVAL_SECONDS` (1 to 30). The key set is still read every 30 seconds, and a value outside the range, or the setting without the revocation list, refuses the start. |
+| v2.10.0 | An approval for the cost of a call no longer lets it past a missing risk signal: a call held on its signal stays held at any price until that very call is approved. A rule on `*` reaches every agent id, and a policy list that holds only blanks is refused when the policy is written. |
 
 ## What is open by default.
 
@@ -4407,7 +4410,7 @@ The [Scopyx room](https://it-rat.com/services/scopyx.html) keeps the request in 
 
 ## Scopyx at a glance.
 
-- **Shipped:** v1.3.1, two images (default and -chromium).
+- **Shipped:** v1.3.2, two images (default and -chromium).
 
 - **Core:** Go 1.27 · one direct dependency.
 
@@ -4633,7 +4636,7 @@ The [Vouchryx room](https://it-rat.com/services/vouchryx.html) keeps the loop dr
 
 ## Vouchryx at a glance.
 
-- **Status:** v1.0.1 · the contract in COMPATIBILITY.md holds for all of 1.x.
+- **Status:** v1.0.2 · the contract in COMPATIBILITY.md holds for all of 1.x.
 
 - **Core:** Go 1.27 · ES256, one runtime dependency.
 
@@ -4739,7 +4742,7 @@ One phase of the run failed, rotation. The provider's new key was in its publish
 
 ## What changed in December
 
-The first stable release, 1.0.0, and a patch inside its contract. `COMPATIBILITY.md` in the repository lists what 1.x promises.
+The first stable release, 1.0.0, and two patches inside its contract. `COMPATIBILITY.md` in the repository lists what 1.x promises.
 
 | shipped in | what it does |
 |---|---|
@@ -4751,6 +4754,7 @@ The first stable release, 1.0.0, and a patch inside its contract. `COMPATIBILITY
 | v1.0.0 | The agents file is read again every five seconds by default (`VOUCHRYX_AGENTS_RELOAD_SECONDS`), and the TokenFuse gateway and Wardryx poll the list every 3 seconds. |
 | v1.0.1 | A scoped revoke key holds at most 1,000 live entries under its prefix, so a leak of a narrow key can no longer fill the list every door polls. |
 | v1.0.1 | A Cross App Access assertion, and a peer site's agent token, is spent only once a token is issued, so a refused redemption no longer burns it. |
+| v1.0.2 | Built with Go 1.27.5. No route, setting or stored state changes. |
 
 ## What it does not do.
 
@@ -5093,7 +5097,7 @@ keyryx verify streams --events events/ --checkpoints checkpoints/ \
 
 Each check prints ok, weak or broken for each item and ends with VERIFIED (exit 0) or NOT VERIFIED (exit 1). A directory with nothing in it is reported as measured nothing, never as verified.
 
-The image is published as `ghcr.io/taipanbox/keyryx` for linux/amd64 and linux/arm64, with no moving tag. The stack-single Compose file pins v0.2.1 by digest.
+The image is published as `ghcr.io/taipanbox/keyryx` for linux/amd64 and linux/arm64, with no moving tag. The stack-single Compose file pins v0.2.2 by digest.
 
 ## What each release is.
 
@@ -5113,6 +5117,8 @@ The image is published as `ghcr.io/taipanbox/keyryx` for linux/amd64 and linux/a
 
 - **v0.2.1**, tagged 2026-12-02: a patch on v0.2.0. A witness start reads its log and heads one line at a time instead of holding them in memory, so a witness whose log grew large starts again after a reboot. Entry offsets go to a cache file, `leaves.idx`, rebuilt at every start, and the heads file keeps the latest head, every head a time-stamp names and at most 1024 others. No route, variable or finding changes.
 
+- **v0.2.2**, tagged 2026-12-19: a patch on v0.2.1. Built with Go 1.27.5. No route, variable or finding changes.
+
 **An operator-visible change in v0.1.1.** Since agent-stack-go v2, a stream file this service creates is mode 0640, not 0644, so only its owner and its group can read it. A new stream is created only in a directory this service's account owns. A bus directory shared with other services, and not owned by this account, gets no new stream unless each file is created beforehand by the uid of the service that writes it. Check the owner of the bus directory and the mode of each stream before upgrading.
 
 ## Limits, stated here.
@@ -5121,7 +5127,7 @@ The image is published as `ghcr.io/taipanbox/keyryx` for linux/amd64 and linux/a
 
 - Since v0.2.0 custody serves rotation and revocation only on an admin socket in its data directory, to root and to custody's own uid, and the current stacks pin v0.2.1. No admin key exists any more: custody refuses to start if one is set, and an operator rotates or revokes on the machine with keyryx admin.
 
-- Trailryx reads the witness's attestations into a pack only when its attestations folder is set to the witness's output. stack-up has set it by default since 2026-10-19, stack-k8s since v1.6.1, tagged on 2026-10-20, and stack-single since v1.6.0, tagged on 2026-11-05. At keyryx v0.1.1 the witness wrote each attestation readable only by its own user, so a record plane running as another user could not open it; stack-up runs the witness and the record plane as one user, so it could. keyryx v0.1.2, tagged on 2026-10-19, writes them readable by the group, and stack-single and stack-k8s now pin v0.2.0; stack-k8s and stack-single run the witness in the record plane's group. On a stack-single box on 2026-11-05, a pack of 1024 records verified with the root signature and the witness on it.
+- Trailryx reads the witness's attestations into a pack only when its attestations folder is set to the witness's output. stack-up has set it by default since 2026-10-19, stack-k8s since v1.6.1, tagged on 2026-10-20, and stack-single since v1.6.0, tagged on 2026-11-05. At keyryx v0.1.1 the witness wrote each attestation readable only by its own user, so a record plane running as another user could not open it; stack-up runs the witness and the record plane as one user, so it could. keyryx v0.1.2, tagged on 2026-10-19, writes them readable by the group, and stack-single and stack-k8s now pin v0.2.2; stack-k8s and stack-single run the witness in the record plane's group. On a stack-single box on 2026-11-05, a pack of 1024 records verified with the root signature and the witness on it.
 
 - The store root is rebuilt by hand in the tests from trailryx's construction. It is checked against trailryx's source.
 
@@ -5596,7 +5602,7 @@ TYPED_MODE=jev|own-model|off
 
 ## What changed, release by release.
 
-Released as v0.7.1 on 2026-12-19: the Wardryx proxy reads every member of a decide body in any letter case, as Wardryx reads it, so a caller's own signals are never lost under the one Typryx appends, and it exports its no-signal counters from the first scrape. Before it, v0.7.0 on 2026-12-10 raised the proxy's ask timeout default from 150 to 500 ms after a run timed the hosted Jev API at 166 ms at the median, and added `TYPRYX_PROXY_METRICS_ADDR` for the proxy's Prometheus counters; v0.6.1 on 2026-11-12; and v0.6.0 on 2026-11-06, which reaches OpenAI's current models through three request variables, after v0.5.1 on 2026-10-26, built on Go 1.27.3, v0.5.0 on 2026-10-19, v0.4.1 on 2026-10-14, v0.4.0 on 2026-10-04 (which added the `action.risk_class` template and `wardryx-proxy`), v0.3.0 on 2026-09-30 and a first tag, v0.1.0, on 2026-09-25: a signed image on ghcr.io for amd64 and arm64, and a release page with SBOMs; public on GitHub, with the release run for v0.7.1 green. From v0.5.0 a new event stream file is created with mode 0640, and only in a directory the service's account owns. Built and tested: the HTTP and MCP surfaces, the stub, openai-logprobs and jev backends, the journal and ledger, calibration, and the opt-in training log and export. Jev ran live on 2026-09-30, and all three data modes were measured on the same 434 questions.
+Released as v0.7.2 on 2026-12-19, built with Go 1.27.5 for its security fixes. v0.7.1, earlier that day: the Wardryx proxy reads every member of a decide body in any letter case, as Wardryx reads it, so a caller's own signals are never lost under the one Typryx appends, and it exports its no-signal counters from the first scrape. Before it, v0.7.0 on 2026-12-10 raised the proxy's ask timeout default from 150 to 500 ms after a run timed the hosted Jev API at 166 ms at the median, and added `TYPRYX_PROXY_METRICS_ADDR` for the proxy's Prometheus counters; v0.6.1 on 2026-11-12; and v0.6.0 on 2026-11-06, which reaches OpenAI's current models through three request variables, after v0.5.1 on 2026-10-26, built on Go 1.27.3, v0.5.0 on 2026-10-19, v0.4.1 on 2026-10-14, v0.4.0 on 2026-10-04 (which added the `action.risk_class` template and `wardryx-proxy`), v0.3.0 on 2026-09-30 and a first tag, v0.1.0, on 2026-09-25: a signed image on ghcr.io for amd64 and arm64, and a release page with SBOMs; public on GitHub, with the release run for v0.7.2 green. From v0.5.0 a new event stream file is created with mode 0640, and only in a directory the service's account owns. Built and tested: the HTTP and MCP surfaces, the stub, openai-logprobs and jev backends, the journal and ledger, calibration, and the opt-in training log and export. Jev ran live on 2026-09-30, and all three data modes were measured on the same 434 questions.
 
 The releases from 1 to 15 October 2026, with what each one shipped, are in [the stack's changes for October](https://it-rat.com/changes-2026-10.html#typryx).
 
@@ -6444,7 +6450,7 @@ For teams whose answer to everything is a cluster. One script brings up k3s acro
 | proven on | Hetzner, AWS and GCP |
 | what it buys | high availability |
 | what it costs | a ReadWriteMany volume |
-| traps | 172 documented, with whose fault each was |
+| traps | 173 documented, with whose fault each was |
 
 **The commands, and the one thing a cluster costs you.**
 

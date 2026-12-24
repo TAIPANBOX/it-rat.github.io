@@ -26,7 +26,7 @@ The [Wardryx room](https://it-rat.com/services/wardryx.html) keeps the simulatio
 
 - **Deterministic allow, deny or hold, with a human on the expensive actions.**
 
-- **Status:** v2.9.0, surface frozen at 1.0 · main is supported.
+- **Status:** v2.10.0, surface frozen at 1.0 · main is supported.
 
 - **Core:** Go 1.27 · deterministic PDP. **API:** POST /v1/decide on :8090.
 
@@ -172,6 +172,7 @@ The whole stack's fortnight, Wardryx among it, is in [the October changelog](htt
 | shipped in | what it does |
 |---|---|
 | v2.9.0 | The agent-token revocation list is polled every 3 seconds by default instead of every 30, on a setting of its own, `WARDRYX_AGENT_TOKEN_REVOCATION_INTERVAL_SECONDS` (1 to 30). The key set is still read every 30 seconds, and a value outside the range, or the setting without the revocation list, refuses the start. |
+| v2.10.0 | An approval for the cost of a call no longer lets it past a missing risk signal: a call held on its signal stays held at any price until that very call is approved. A rule on `*` reaches every agent id, and a policy list that holds only blanks is refused when the policy is written. |
 
 ## What is open by default.
 

@@ -32,7 +32,7 @@ First account created at /signup becomes the admin of that installation, so make
 
 ## Limits, in short.
 
-Release gates through v0.12.0 run on the generated estate and on test fixtures. [In the guide](https://it-rat.com/costcrew-guide.html#limits)
+Release gates through v0.12.1 run on the generated estate and on test fixtures. [In the guide](https://it-rat.com/costcrew-guide.html#limits)
 
 The AWS reader was proven on a real export; the GCP one is checked against a hand-written file. [In the guide](https://it-rat.com/costcrew-guide.html#limits)
 

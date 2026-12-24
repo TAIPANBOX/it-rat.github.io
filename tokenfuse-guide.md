@@ -128,13 +128,13 @@ Then point `ANTHROPIC_BASE_URL` at `localhost:4100` and give your next run a run
 
 Since v1.33.0 a third door serves `Converse` and `ConverseStream` as the AWS SDKs send them. It is on only when the operator sets `TOKENFUSE_WIRE=converse`, with `TOKENFUSE_UPSTREAM` at the `bedrock-runtime` origin and the Bedrock API key in `TOKENFUSE_UPSTREAM_KEY_FILE`. The agent points `AWS_ENDPOINT_URL_BEDROCK_RUNTIME` at the gateway with `/run/<run-id>` on the end and sends its gateway key as `AWS_BEARER_TOKEN_BEDROCK`; a call signed with SigV4 is refused, because the gateway never forwards a signature.
 
-By default every agent behind the door bills as the one principal behind that key. On main after v1.34.0, `TOKENFUSE_CONVERSE_AUTH=assume-role-per-agent` with `TOKENFUSE_CONVERSE_ROLE_ARN` and `TOKENFUSE_CONVERSE_AWS_CREDENTIALS_FILE` gives each agent its own STS session of that role, so CUR 2.0 names the agent in `line_item_iam_principal`. A call that names no agent bound to its credential is refused with 403.
+By default every agent behind the door bills as the one principal behind that key. Since v1.35.0, `TOKENFUSE_CONVERSE_AUTH=assume-role-per-agent` with `TOKENFUSE_CONVERSE_ROLE_ARN` and `TOKENFUSE_CONVERSE_AWS_CREDENTIALS_FILE` gives each agent its own STS session of that role, so CUR 2.0 names the agent in `line_item_iam_principal`. A call that names no agent bound to its credential is refused with 403.
 
 Want more than the gateway? [Run the live services locally](https://it-rat.com/services/platform.html#run) in one command.
 
 ### TokenFuse ships as an image, and since v0.4.3 as binaries
 
-The current release is v1.34.0. The image is the way to run it in front of traffic; the binaries, since v0.4.3, are for a laptop and a first look: one file, `TOKENFUSE_UPSTREAM` set, and it listens. Each address always serves the newest release: the asset names carry no version, so a link saved today still works after the next one. No Windows build yet, and saying so is cheaper than a broken link.
+The current release is v1.35.0. The image is the way to run it in front of traffic; the binaries, since v0.4.3, are for a laptop and a first look: one file, `TOKENFUSE_UPSTREAM` set, and it listens. Each address always serves the newest release: the asset names carry no version, so a link saved today still works after the next one. No Windows build yet, and saying so is cheaper than a broken link.
 
 ## What the gateway gained from 1 to 15 October
 
@@ -191,7 +191,8 @@ The whole stack's fortnight, TokenFuse among it, is in [the October changelog](h
 | v1.32.0 | The loop detector counts results: a call repeated with a new result is work, six calls in a row that were each made before is a loop whatever they returned, and context growth counts from 8,000 tokens. |
 | v1.33.0 | An opt-in door for Amazon Bedrock's Converse API (`TOKENFUSE_WIRE=converse`), so an agent on the AWS SDK gets the same budget stop, secret scan, tool-call judgement and loop stop as on the other two doors. |
 | v1.34.0 | The delegation door polls the Vouchryx revocation list every 3 seconds instead of every 12, so a revoked or quarantined agent is refused within a few seconds of the decision. |
-| main, after v1.34.0 | The Converse door can bill each agent as its own AWS principal: with `TOKENFUSE_CONVERSE_AUTH=assume-role-per-agent` the gateway asks STS for a session of one role per agent and signs each call under it, so the AWS bill names the agent. |
+| v1.35.0 | The Converse door can bill each agent as its own AWS principal: with `TOKENFUSE_CONVERSE_AUTH=assume-role-per-agent` the gateway asks STS for a session of one role per agent and signs each call under it, so the AWS bill names the agent. |
+| v1.35.0 | An operator's Amazon Bedrock Guardrail runs on every Converse call, with its charge reserved before the call and settled in the budget. A key in the identity map may name its own rate and concurrency limits. |
 
 ## What the default install does not do.
 
